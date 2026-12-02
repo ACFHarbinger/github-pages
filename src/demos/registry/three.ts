@@ -21,4 +21,8 @@ const SERVER_STUB: DemoLoader = () => Promise.reject(new Error('3D demos load in
 export const threeLoaders: Partial<Record<DemoId, DemoLoader>> = {
   'research-map-3d':
     typeof window === 'undefined' ? SERVER_STUB : () => import('@/src/frameworks/react/components/three/researchMap/ResearchMap3D'),
+  'loss-landscape-3d':
+    typeof window === 'undefined' ? SERVER_STUB : () => import('@/src/frameworks/react/components/three/lossLandscape/LossLandscape3D'),
+  'nn-architecture-3d':
+    typeof window === 'undefined' ? SERVER_STUB : () => import('@/src/frameworks/react/components/three/nnArchitecture/NNArchitecture3D'),
 };
