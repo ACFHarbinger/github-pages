@@ -25,4 +25,8 @@ export const threeLoaders: Partial<Record<DemoId, DemoLoader>> = {
     typeof window === 'undefined' ? SERVER_STUB : () => import('@/src/frameworks/react/components/three/lossLandscape/LossLandscape3D'),
   'nn-architecture-3d':
     typeof window === 'undefined' ? SERVER_STUB : () => import('@/src/frameworks/react/components/three/nnArchitecture/NNArchitecture3D'),
+  'point-cloud-3d':
+    typeof window === 'undefined' ? SERVER_STUB : () => import('@/src/frameworks/react/components/three/pointCloud/PointCloud3D'),
+  'embedding-space-3d':
+    typeof window === 'undefined' ? SERVER_STUB : () => import('@/src/frameworks/react/components/three/embeddingSpace/EmbeddingSpace3D'),
 };

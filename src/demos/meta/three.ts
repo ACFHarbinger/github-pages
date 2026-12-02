@@ -71,4 +71,48 @@ export const threeMeta: Partial<Record<DemoId, DemoMeta>> = {
       { title: 'Goodfellow, Bengio and Courville (2016), Deep Learning, chapter 9: Convolutional networks', url: 'https://www.deeplearningbook.org/contents/convnets.html' },
     ],
   },
+  'point-cloud-3d': {
+    about: [
+      'Every shape is generated in your browser from a fixed seed: point clouds sampled on a sphere, a torus, a helix, a flat plane and the two-moons toy dataset, plus two triangle meshes (a subdivided icosahedron and a torus). Gaussian noise of adjustable size is added to every coordinate.',
+      'Downsampling keeps a random subset, a farthest-point subset (each new point is the one farthest from those already chosen, the sampling step of PointNet++), or one averaged point per occupied voxel. The summary reports how far any original point is from the nearest kept one, so the coverage of random and farthest-point sampling can be compared directly.',
+      'Normals are estimated by local PCA: take a point and its k nearest neighbours, and use the direction in which they vary least. Where the shape has exact normals, the demo reports the mean angle between the estimate and the truth. Timings are measured in your browser.',
+    ],
+    howTo: [
+      'Pick a shape, the number of points and the noise level. Choose a downsampling method and the number of neighbours used for normals.',
+      'Toggle points, edges (mesh wireframe or kNN graph) and normals above the scene. With the scene focused: N and P change the shape; 1, 2 and 3 toggle the layers; arrow keys rotate, + and - zoom, R resets.',
+      '"2D projections" shows the cloud from the front, top and side as flat scatter plots.',
+    ],
+    references: [
+      {
+        title: 'Qi, Yi, Su and Guibas (2017), PointNet++: Deep Hierarchical Feature Learning on Point Sets in a Metric Space, NeurIPS',
+        url: 'https://arxiv.org/abs/1706.02413',
+      },
+      {
+        title: 'Hoppe, DeRose, Duchamp, McDonald and Stuetzle (1992), Surface reconstruction from unorganized points, SIGGRAPH',
+        url: 'https://doi.org/10.1145/133994.134011',
+      },
+    ],
+  },
+  'embedding-space-3d': {
+    about: [
+      'The words and vectors here are illustrative. They come from a corpus of about seventy short sentences written for this demo, about cooking, weather and the sea, processed in your browser. No trained language model is involved.',
+      'After dropping function words, the demo counts how often two words appear within three words of each other in a sentence, turns the counts into positive pointwise mutual information (PPMI) with context-distribution smoothing, and keeps the twelve strongest components of an eigen-decomposition of that matrix as each word\'s vector. The 3D view shows the first three components.',
+      'Neighbours are ranked by cosine similarity over all twelve components. The theme of each word (and so its colour and shape) was assigned by hand and is not used by the algorithm, which makes it a fair check: most words end up nearest to a word from the same theme.',
+    ],
+    howTo: [
+      'Search for a word and press Enter, click a word, or focus the scene and press N and P to step through words. Escape returns to the overview.',
+      'The cluster buttons (or C in the scene) fly the camera to a theme. Play motion tours the clusters; it is not offered when your system asks for reduced motion, and the camera jumps instead of gliding.',
+      '"2D view and table" shows the first two dimensions as a scatter plot and lists every word with its nearest neighbours.',
+    ],
+    references: [
+      {
+        title: 'Levy, Goldberg and Dagan (2015), Improving Distributional Similarity with Lessons Learned from Word Embeddings, TACL 3',
+        url: 'https://aclanthology.org/Q15-1016/',
+      },
+      {
+        title: 'Church and Hanks (1990), Word Association Norms, Mutual Information, and Lexicography, Computational Linguistics 16(1)',
+        url: 'https://aclanthology.org/J90-1003/',
+      },
+    ],
+  },
 };
