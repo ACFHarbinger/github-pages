@@ -5,6 +5,8 @@ import {
   describeOrbit,
   dragToOrbitAction,
   keyToOrbitAction,
+  narrowViewportFactor,
+  REFERENCE_ASPECT,
   orbitReducer,
   orbitToPosition,
   resolveLimits,
@@ -49,5 +51,21 @@ describe('orbit reducer', () => {
     const action = dragToOrbitAction(100, 0, 1000);
     expect(action.type).toBe('rotate');
     if (action.type === 'rotate') expect(action.azimuth).toBeCloseTo((-100 * 2 * Math.PI) / 1000);
+  });
+});
+
+describe('narrowViewportFactor', () => {
+  it('leaves wide canvases alone and pulls back on narrow ones, capped', () => {
+    expect(narrowViewportFactor(REFERENCE_ASPECT)).toBe(1);
+    expect(narrowViewportFactor(2.4)).toBe(1);
+    expect(narrowViewportFactor(0.95)).toBeCloseTo(Math.sqrt(REFERENCE_ASPECT / 0.95));
+    expect(narrowViewportFactor(0.95)).toBeGreaterThan(narrowViewportFactor(1.3));
+    expect(narrowViewportFactor(0.1)).toBe(1.5);
+  });
+
+  it('ignores degenerate sizes', () => {
+    expect(narrowViewportFactor(Number.NaN)).toBe(1);
+    expect(narrowViewportFactor(0)).toBe(1);
+    expect(narrowViewportFactor(Infinity)).toBe(1);
   });
 });

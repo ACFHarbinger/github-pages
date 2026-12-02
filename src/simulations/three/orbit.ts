@@ -155,3 +155,18 @@ export function describeOrbit(state: OrbitState): string {
   const deg = (rad: number) => Math.round((rad * 180) / Math.PI);
   return `azimuth ${deg(state.azimuth)}°, elevation ${90 - deg(state.polar)}°, distance ${state.distance.toFixed(1)}`;
 }
+
+/** Canvas aspect (width / height) the demos' default distances are tuned for. */
+export const REFERENCE_ASPECT = 1.6;
+const MAX_NARROW_FACTOR = 1.5;
+
+/**
+ * Distance multiplier for canvases narrower than the reference aspect. A
+ * perspective camera's fov is vertical, so a portrait or square canvas crops
+ * the sides of a scene framed for 16:10; this partially compensates (square
+ * root, capped) so phones see the whole scene without it shrinking too much.
+ */
+export function narrowViewportFactor(aspect: number): number {
+  if (!Number.isFinite(aspect) || aspect <= 0 || aspect >= REFERENCE_ASPECT) return 1;
+  return Math.min(MAX_NARROW_FACTOR, Math.sqrt(REFERENCE_ASPECT / aspect));
+}
