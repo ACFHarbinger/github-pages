@@ -1,4 +1,9 @@
 import React from 'react';
+import type { Metadata } from 'next';
+import { getRecord } from '@/lib/content/loader';
+import { getContentMetadata } from '@/lib/content/metadata';
+import { getSectionStaticParams } from '@/lib/content/routes';
+import ContentArticlePage from '@/src/frameworks/react/components/content/ContentArticlePage';
 import { notFound } from 'next/navigation';
 import { ArrowLeft } from 'lucide-react';
 import Link from 'next/link';
@@ -50,10 +55,13 @@ const REPORTS_DATA: Record<string, { baseName: string; title: string }> = {
   },
 };
 
+// Legacy HTML slugs plus every Markdown record in app/content/reports/*.md.
 export async function generateStaticParams() {
-  return Object.keys(REPORTS_DATA).map((slug) => ({
-    slug: slug,
-  }));
+  return getSectionStaticParams('reports', Object.keys(REPORTS_DATA));
+}
+
+export function generateMetadata({ params }: { params: { slug: string } }): Metadata {
+  return getContentMetadata('reports', params.slug);
 }
 
 interface PageProps {
@@ -173,6 +181,8 @@ function loadReportAssets(baseName: string) {
 
 export default function ReportPage({ params }: PageProps) {
   const { slug } = params;
+  // Markdown records (app/content/reports/*.md) use the shared article layout.
+  if (getRecord('reports', slug)) return <ContentArticlePage section="reports" slug={slug} />;
   const reportConfig = REPORTS_DATA[slug];
 
   if (!reportConfig) {

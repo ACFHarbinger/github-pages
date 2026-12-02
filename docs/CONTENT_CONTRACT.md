@@ -73,3 +73,17 @@ The content engine (`lib/content/*`, section `[slug]` routes) parses front matte
 - the client search index at `/search-index.json` (`src/interfaces/search.ts`)
 
 It mounts demo embeds through `src/demos/DemoEmbed.tsx`.
+
+### Engine modules
+
+| Module | Purpose |
+| --- | --- |
+| `lib/content/loader.ts` | `getAllContent`, `getPublishedContent`, `getSectionContent`, `getRecord`; validates every file and throws `ContentValidationError` on the first load, so `next build` fails on a bad file. |
+| `lib/content/render.ts` | `renderMarkdown(md, options)` and the memoized `renderEntry(entry, options)` returning HTML, TOC, reading time, cited entries, the bibliography HTML and demo ids. `absoluteUrls: true` produces feed-ready HTML. |
+| `lib/content/bibtex.ts` | BibTeX parser and reference formatter. |
+| `lib/content/site.ts` | Site URL, section labels, URL builders and `CONTENT_FEATURES` switches. |
+| `lib/content/listing.ts` | `ContentCardItem` list data for Markdown records and legacy items. |
+| `lib/content/{series,related,metadata,routes}.ts` | Series navigation, related records, page metadata (drafts get `noindex`) and `generateStaticParams` helpers. |
+| `src/frameworks/react/components/content/` | `ArticleLayout`, `ContentArticlePage`, `DemoHydrator`, `ContentCard`/`ContentList`, `TagList`, `SeriesNav`, `RelatedContent`, `DraftBanner`; `article.css` (callouts, code, math, bibliography) and KaTeX CSS load only on article routes. |
+
+A section with no Markdown file and no legacy page emits a single `__empty__` param (a 404 page) because static export needs at least one param. Feeds, sitemap and search must skip it.
