@@ -2,7 +2,7 @@ import type { Metadata } from 'next';
 import type { ContentSection } from '@/src/interfaces/content';
 import type { ContentEntry } from './loader';
 import { getRecord } from './loader';
-import { CONTENT_FEATURES, OG_IMAGE_SIZE, SITE_AUTHOR, SITE_LOCALE, SITE_NAME, absoluteUrl, ogImagePath } from './site';
+import { CONTENT_FEATURES, OG_IMAGE_SIZE, SITE_AUTHOR, SITE_LOCALE, SITE_NAME, absoluteUrl, feedAlternateTypes, ogImagePath } from './site';
 
 /**
  * Next.js metadata for Markdown records: title, description, canonical URL,
@@ -20,7 +20,7 @@ export function buildEntryMetadata(entry: ContentEntry): Metadata {
     description: entry.excerpt,
     keywords: entry.tags,
     authors: [{ name: SITE_AUTHOR }],
-    alternates: { canonical: url },
+    alternates: { canonical: url, ...(CONTENT_FEATURES.feeds ? { types: feedAlternateTypes() } : {}) },
     robots: entry.isDraft ? { index: false, follow: true, googleBot: { index: false, follow: true } } : { index: true, follow: true },
     openGraph: {
       type: 'article',

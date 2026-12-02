@@ -27,7 +27,7 @@ export const SITE_LANGUAGE = 'en';
 /**
  * Feature switches the worker units flip when their routes exist, so the
  * foundation never links to a page that has not been built yet:
- * - `ogImages` (feeds-seo): `app/og/[section]/[slug]/route.tsx` emits
+ * - `ogImages` (feeds-seo): `app/og/[section]/[file]/route.tsx` emits
  *   `/og/<section>/<slug>.png` for every record; enables `og:image`.
  * - `feeds` (feeds-seo): `/feed.xml` and `/atom.xml` exist; enables
  *   feed links in the article footer.
@@ -36,10 +36,10 @@ export const SITE_LANGUAGE = 'en';
  *   name in the article header becomes a link.
  */
 export const CONTENT_FEATURES = {
-  ogImages: false,
-  feeds: false,
-  tagPages: false,
-  seriesPages: false,
+  ogImages: true,
+  feeds: true,
+  tagPages: true,
+  seriesPages: true,
 } as const;
 
 /** @deprecated use `CONTENT_FEATURES.ogImages`. */
@@ -92,6 +92,18 @@ export function ogImagePath(section: ContentSection, slug: string): string {
 
 /** Feed URLs (no basePath). */
 export const FEED_PATHS = { rss: '/feed.xml', atom: '/atom.xml' } as const;
+
+/**
+ * `alternates.types` for feed autodiscovery (`<link rel="alternate">`), with
+ * absolute URLs. Used by `app/content/layout.tsx` and by record metadata
+ * (a page's own `alternates` replaces the layout's, so records repeat it).
+ */
+export function feedAlternateTypes(): Record<string, string> {
+  return {
+    'application/rss+xml': absoluteUrl(FEED_PATHS.rss),
+    'application/atom+xml': absoluteUrl(FEED_PATHS.atom),
+  };
+}
 
 /**
  * Kebab-case slug for a tag ("Reinforcement Learning" -> "reinforcement-learning",
