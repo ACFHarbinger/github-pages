@@ -115,6 +115,36 @@ describe('LossLandscape3D', () => {
     expect(liveText()).not.toMatch(/Adam/);
   });
 
+  it('condenses embed mode: settings behind a collapsed toggle, icon step buttons, no formula line', async () => {
+    restore = setupThreeEnvironment({ webgl2: true });
+    const user = userEvent.setup();
+    render(<LossLandscape3D mode="embed" />);
+    await screen.findByTestId('r3f-canvas');
+    const settings = screen.getByRole('button', { name: 'Settings' });
+    expect(settings).toHaveAttribute('aria-expanded', 'false');
+    const panel = document.getElementById(settings.getAttribute('aria-controls') ?? '');
+    expect(panel).not.toBeNull();
+    expect(panel).not.toBeVisible();
+    expect(panel).toContainElement(screen.getByTestId('loss-controls'));
+    expect(screen.queryByRole('combobox', { name: 'Surface' })).toBeNull();
+    // Step buttons keep their accessible names while showing only icons.
+    for (const name of ['Step back', 'Step forward', 'Show end']) expect(screen.getByRole('button', { name })).toHaveAttribute('title', name);
+    expect(screen.queryByText(/100·\(y − x²\)²/)).toBeNull();
+    await user.click(settings);
+    expect(settings).toHaveAttribute('aria-expanded', 'true');
+    await user.selectOptions(screen.getByRole('combobox', { name: 'Surface' }), 'himmelblau');
+    expect(liveText()).toMatch(/^Himmelblau/);
+  });
+
+  it('renders the settings inline in full mode', () => {
+    restore = setupThreeEnvironment({ webgl2: true });
+    render(<LossLandscape3D mode="full" />);
+    expect(screen.queryByRole('button', { name: 'Settings' })).toBeNull();
+    expect(screen.getByRole('combobox', { name: 'Surface' })).toBeVisible();
+    expect(screen.getByRole('button', { name: 'Step back' })).not.toHaveAttribute('title');
+    expect(screen.getByText(/100·\(y − x²\)²/)).toBeInTheDocument();
+  });
+
   it('changing the surface resets its start point and step sizes', async () => {
     restore = setupThreeEnvironment({ webgl2: false });
     const user = userEvent.setup();

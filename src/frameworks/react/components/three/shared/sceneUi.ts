@@ -30,6 +30,21 @@ export function sceneToggleClass(pressed: boolean): string {
 
 export const sceneToolbarClass = 'flex flex-wrap items-center gap-2';
 
+/**
+ * Label of a toolbar button in embed mode: visually hidden below the `sm`
+ * breakpoint (the button shows its icon, keeps its accessible name and gets a
+ * `title`), visible from `sm` up. Keeps a 360px-wide embed toolbar to one row.
+ */
+export const sceneCompactLabelClass = 'sr-only sm:not-sr-only';
+
+/** Narrower padding for those icon-only buttons below `sm` (still 40px tall, about 37px wide). */
+export const sceneCompactButtonClass = `${sceneButtonClass} max-sm:px-2.5`;
+
+/** Gap between a demo's blocks: tighter in embed mode. */
+export function sceneStackClass(mode: 'embed' | 'full' | undefined): string {
+  return `flex flex-col ${mode === 'full' ? 'gap-3' : 'gap-2'}`;
+}
+
 /** Panel around a scene, card or fallback list. */
 export const scenePanelClass =
   'rounded-2xl border border-slate-200 bg-white/70 dark:border-slate-800 dark:bg-slate-900/50';
@@ -37,8 +52,11 @@ export const scenePanelClass =
 /** Small secondary text (key help, captions). */
 export const sceneHintClass = 'text-xs leading-relaxed text-slate-500 dark:text-slate-400';
 
-/** Viewport heights per demo mode (embed stays under ~480px including controls). */
+/**
+ * Viewport heights per demo mode. Embed mode also collapses settings and
+ * secondary panels so the whole demo stays near the contract's ~480px.
+ */
 export const SCENE_HEIGHT_CLASS: Record<'embed' | 'full', string> = {
-  embed: 'h-[280px] sm:h-[340px]',
+  embed: 'h-[200px] sm:h-[240px]',
   full: 'h-[360px] sm:h-[500px]',
 };

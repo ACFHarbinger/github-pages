@@ -41,6 +41,11 @@ describe('ResearchMap3D', () => {
     const list = await screen.findByTestId('research-map-list');
     await user.click(await within(list).findByRole('button', { name: 'Notes on RL: An Introduction' }));
     const card = screen.getByTestId('research-map-card');
+    // Embed mode keeps the card in a collapsed disclosure named after the selection.
+    const disclosure = screen.getByTestId('research-map-card-disclosure');
+    expect(disclosure.tagName).toBe('DETAILS');
+    expect(disclosure).toContainElement(card);
+    expect(within(disclosure).getByText('Details: Notes on RL: An Introduction')).toBeInTheDocument();
     expect(within(card).getByText('An RL primer.')).toBeInTheDocument();
     expect(within(card).getByRole('link', { name: /Open Notes on RL: An Introduction/ })).toBeInTheDocument();
     expect(screen.getByText(/Selected article: Notes on RL: An Introduction\. Connected to/)).toBeInTheDocument();

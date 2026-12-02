@@ -5,8 +5,6 @@ import { Box, X } from 'lucide-react';
 import { useEffect, useId, useRef, useState } from 'react';
 import ResearchConstellation from '../graph/ResearchConstellation';
 
-const loadResearchMap3D = () => import('./researchMap/ResearchMap3D');
-
 /** The 3D map is its own chunk, fetched only after the visitor asks for it. */
 const ResearchMap3D = dynamic(() => import('./researchMap/ResearchMap3D'), {
   ssr: false,
@@ -27,7 +25,8 @@ const buttonClass =
  *
  * The SVG constellation is server-rendered and works without JavaScript or
  * WebGL. The three.js scene is a separate chunk loaded only after explicit
- * intent ("Explore in 3D"); hovering or focusing the button warms the chunk.
+ * intent: the chunk is requested only when "Explore in 3D" is clicked (not on
+ * hover or focus, so tabbing past the button downloads nothing).
  * Nothing from three.js or react-three-fiber is in the home page's initial JS.
  */
 export default function ResearchMapHero() {
@@ -39,10 +38,6 @@ export default function ResearchMapHero() {
   useEffect(() => {
     if (open && openedByUser.current) regionRef.current?.focus();
   }, [open]);
-
-  const prefetch = () => {
-    void loadResearchMap3D().catch(() => undefined);
-  };
 
   const toggle = () => {
     openedByUser.current = true;
@@ -59,8 +54,6 @@ export default function ResearchMapHero() {
           aria-expanded={open}
           aria-controls={regionId}
           onClick={toggle}
-          onPointerEnter={prefetch}
-          onFocus={prefetch}
         >
           {open ? <X aria-hidden="true" size={15} /> : <Box aria-hidden="true" size={15} />}
           {open ? 'Close the 3D map' : 'Explore in 3D'}

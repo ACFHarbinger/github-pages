@@ -37,7 +37,12 @@ describe('EmbeddingSpace3D', () => {
     restore = setupThreeEnvironment({ webgl2: false });
     const user = userEvent.setup();
     render(<EmbeddingSpace3D mode="embed" />);
+    const settings = screen.getByRole('button', { name: 'Search and clusters' });
+    expect(settings).toHaveAttribute('aria-expanded', 'false');
+    expect(screen.queryByRole('searchbox', { name: 'Find a word' })).toBeNull();
+    await user.click(settings);
     await user.type(screen.getByRole('searchbox', { name: 'Find a word' }), 'capt{Enter}');
+    expect(screen.getByTestId('embedding-neighbors-disclosure')).toContainElement(screen.getByTestId('embedding-neighbors'));
     const panel = screen.getByTestId('embedding-neighbors');
     expect(within(panel).getByText('captain')).toBeInTheDocument();
     const list = within(panel).getByRole('list', { name: 'Nearest neighbours of captain' });
@@ -52,7 +57,8 @@ describe('EmbeddingSpace3D', () => {
   it('says when nothing matches the search', async () => {
     restore = setupThreeEnvironment({ webgl2: false });
     const user = userEvent.setup();
-    render(<EmbeddingSpace3D mode="embed" />);
+    render(<EmbeddingSpace3D mode="full" />);
+    expect(screen.queryByRole('button', { name: 'Search and clusters' })).toBeNull();
     await user.type(screen.getByRole('searchbox', { name: 'Find a word' }), 'zzz{Enter}');
     expect(screen.getByText('No word matches.')).toBeInTheDocument();
     expect(screen.getByText(/Select a word/)).toBeInTheDocument();

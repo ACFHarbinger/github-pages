@@ -18,8 +18,9 @@ import {
 } from '../../../../../simulations/three/geometry';
 import type { PipelineConfig, PipelineResult, SamplingMethod, ShapeId } from '../../../../../simulations/three/geometry';
 import { cycleId, keyToStep } from '../../../../../simulations/three/selection';
+import { EmbedDisclosure } from '../shared/EmbedDisclosure';
 import { SceneShell } from '../shared/SceneShell';
-import { sceneToggleClass, sceneButtonClass, sceneHintClass, scenePanelClass } from '../shared/sceneUi';
+import { sceneToggleClass, sceneButtonClass, sceneHintClass, scenePanelClass, sceneStackClass, sceneToolbarClass } from '../shared/sceneUi';
 import { PointCloudProjections } from './PointCloudProjections';
 import { PointCloudScene } from './PointCloudScene';
 import type { PointCloudDisplay } from './PointCloudScene';
@@ -140,6 +141,7 @@ export default function PointCloud3D({ mode, preset, params, compute = runPointC
   const info = shapeInfo(config.shape);
   const isMesh = info.kind === 'mesh';
   const Heading = (headingLevel ?? (mode === 'full' ? 2 : 3)) === 2 ? 'h2' : 'h3';
+  const compact = mode !== 'full';
   const edgeLabel = result?.edgeKind === 'mesh' ? 'Wireframe' : 'kNN graph';
   const summary = result ? describePointCloud(result) : 'The point cloud could not be computed.';
 
@@ -197,8 +199,59 @@ export default function PointCloud3D({ mode, preset, params, compute = runPointC
     </div>
   );
 
+  // Layer toggles sit in the toolbar in full mode and inside the settings panel in embed mode.
+  const displayToggles = (['points', 'edges', 'normals'] as const).map((key) => (
+    <button key={key} type="button" aria-pressed={display[key]} className={sceneToggleClass(display[key])} onClick={() => toggle(key)}>
+      {key === 'points' ? 'Points' : key === 'edges' ? edgeLabel : 'Normals'}
+    </button>
+  ));
+
+  const settingsPanel = (
+    <div className={`${scenePanelClass} flex flex-col gap-3 px-4 py-3`} role="group" aria-label="Point cloud settings">
+      <div className="grid gap-3 sm:grid-cols-3">
+        <Field label="Shape" htmlFor={`${id}-shape`}>
+          <select id={`${id}-shape`} className={inputClass} value={config.shape} onChange={(e) => setShape(e.target.value as ShapeId)}>
+            {SHAPES.map((shape) => (
+              <option key={shape.id} value={shape.id}>
+                {shape.label}
+              </option>
+            ))}
+          </select>
+        </Field>
+        <Field label={`Points: ${isMesh ? 'fixed by the mesh' : formatInt(config.count)}`} htmlFor={`${id}-count`}>
+          <input
+            id={`${id}-count`}
+            type="range"
+            min={200}
+            max={2000}
+            step={100}
+            value={config.count}
+            disabled={isMesh}
+            onChange={(e) => update({ count: Number(e.target.value) })}
+            className={rangeClass}
+          />
+        </Field>
+        <Field label={`Noise (σ): ${config.noise.toFixed(2)}`} htmlFor={`${id}-noise`}>
+          <input id={`${id}-noise`} type="range" min={0} max={0.15} step={0.01} value={config.noise} onChange={(e) => update({ noise: Number(e.target.value) })} className={rangeClass} />
+        </Field>
+      </div>
+      <p className={sceneHintClass}>{info.description}</p>
+      {operations}
+      {compact ? (
+        <div className={sceneToolbarClass} role="group" aria-label="Layers shown">
+          {displayToggles}
+        </div>
+      ) : null}
+      <div>
+        <button type="button" className={sceneButtonClass} onClick={() => update({ seed: config.seed + 1 })}>
+          New random draw
+        </button>
+      </div>
+    </div>
+  );
+
   return (
-    <section className="flex flex-col gap-3" aria-labelledby={titleId} data-demo="point-cloud-3d">
+    <section className={sceneStackClass(mode)} aria-labelledby={titleId} data-demo="point-cloud-3d">
       <header className="space-y-1">
         <Heading id={titleId} className="text-lg font-semibold text-slate-900 dark:text-white">
           Point clouds and meshes
@@ -208,49 +261,7 @@ export default function PointCloud3D({ mode, preset, params, compute = runPointC
         </p>
       </header>
 
-      <div className={`${scenePanelClass} flex flex-col gap-3 px-4 py-3`} role="group" aria-label="Point cloud settings">
-        <div className="grid gap-3 sm:grid-cols-3">
-          <Field label="Shape" htmlFor={`${id}-shape`}>
-            <select id={`${id}-shape`} className={inputClass} value={config.shape} onChange={(e) => setShape(e.target.value as ShapeId)}>
-              {SHAPES.map((shape) => (
-                <option key={shape.id} value={shape.id}>
-                  {shape.label}
-                </option>
-              ))}
-            </select>
-          </Field>
-          <Field label={`Points: ${isMesh ? 'fixed by the mesh' : formatInt(config.count)}`} htmlFor={`${id}-count`}>
-            <input
-              id={`${id}-count`}
-              type="range"
-              min={200}
-              max={2000}
-              step={100}
-              value={config.count}
-              disabled={isMesh}
-              onChange={(e) => update({ count: Number(e.target.value) })}
-              className={rangeClass}
-            />
-          </Field>
-          <Field label={`Noise (σ): ${config.noise.toFixed(2)}`} htmlFor={`${id}-noise`}>
-            <input id={`${id}-noise`} type="range" min={0} max={0.15} step={0.01} value={config.noise} onChange={(e) => update({ noise: Number(e.target.value) })} className={rangeClass} />
-          </Field>
-        </div>
-        <p className={sceneHintClass}>{info.description}</p>
-        {mode === 'embed' ? (
-          <details>
-            <summary className="cursor-pointer text-sm font-medium text-slate-700 dark:text-slate-200">Sampling and normals</summary>
-            <div className="pt-3">{operations}</div>
-          </details>
-        ) : (
-          operations
-        )}
-        <div>
-          <button type="button" className={sceneButtonClass} onClick={() => update({ seed: config.seed + 1 })}>
-            New random draw
-          </button>
-        </div>
-      </div>
+      {compact ? null : settingsPanel}
 
       {outcome.error !== null ? (
         <p role="alert" className={`${scenePanelClass} px-4 py-3 text-sm text-slate-700 dark:text-slate-300`}>
@@ -268,27 +279,16 @@ export default function PointCloud3D({ mode, preset, params, compute = runPointC
         onKeyCommand={handleKey}
         keyHelp="N and P change the shape; 1, 2 and 3 toggle points, edges and normals."
         fallbackToggleLabel="2D projections"
-        toolbar={
-          <>
-            {(['points', 'edges', 'normals'] as const).map((key) => (
-              <button
-                key={key}
-                type="button"
-                aria-pressed={display[key]}
-                className={sceneToggleClass(display[key])}
-                onClick={() => toggle(key)}
-              >
-                {key === 'points' ? 'Points' : key === 'edges' ? edgeLabel : 'Normals'}
-              </button>
-            ))}
-          </>
-        }
+        toolbar={compact ? undefined : <>{displayToggles}</>}
+        settings={compact ? settingsPanel : undefined}
+        settingsLabel="Settings and layers"
         fallback={<PointCloudProjections points={result?.points ?? []} labels={result?.labels ?? null} shapeLabel={info.label} />}
       >
         {result ? <PointCloudScene result={result} display={display} /> : null}
       </SceneShell>
 
       {result ? (
+        <EmbedDisclosure mode={mode} summary="Statistics" testId="point-cloud-stats-disclosure">
         <dl className={`${scenePanelClass} grid grid-cols-2 gap-x-4 gap-y-1 px-4 py-3 text-sm sm:grid-cols-4`} data-testid="point-cloud-stats">
           <div>
             <dt className={sceneHintClass}>Source</dt>
@@ -314,6 +314,7 @@ export default function PointCloud3D({ mode, preset, params, compute = runPointC
             </dd>
           </div>
         </dl>
+        </EmbedDisclosure>
       ) : null}
     </section>
   );

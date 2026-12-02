@@ -45,7 +45,7 @@ describe('NNArchitecture3D', () => {
   it('switches architectures and clears the selection', async () => {
     restore = setupThreeEnvironment({ webgl2: false });
     const user = userEvent.setup();
-    render(<NNArchitecture3D mode="embed" />);
+    render(<NNArchitecture3D mode="full" />);
     await user.click(screen.getByRole('button', { name: 'Hidden 2' }));
     const cnnButton = screen.getByRole('button', { name: 'LeNet-like CNN' });
     await user.click(cnnButton);
@@ -86,11 +86,37 @@ describe('NNArchitecture3D', () => {
 
   it('falls back to the MLP for an unknown preset and accepts aliases', () => {
     restore = setupThreeEnvironment({ webgl2: false });
-    const { unmount } = render(<NNArchitecture3D mode="embed" preset="resnet-152" />);
+    const { unmount } = render(<NNArchitecture3D mode="full" preset="resnet-152" />);
     expect(screen.getByRole('button', { name: 'MLP' })).toHaveAttribute('aria-pressed', 'true');
     unmount();
-    render(<NNArchitecture3D mode="embed" preset="lenet" />);
+    render(<NNArchitecture3D mode="full" preset="lenet" />);
     expect(screen.getByRole('button', { name: 'LeNet-like CNN' })).toHaveAttribute('aria-pressed', 'true');
+  });
+
+  it('condenses embed mode: a network select in the toolbar and collapsed legend and layer details', async () => {
+    restore = setupThreeEnvironment({ webgl2: true });
+    const user = userEvent.setup();
+    render(<NNArchitecture3D mode="embed" />);
+    await screen.findByTestId('r3f-canvas');
+    // No toggle row; one labelled select instead.
+    expect(screen.queryByRole('button', { name: 'LeNet-like CNN' })).toBeNull();
+    const select = screen.getByRole('combobox', { name: 'Network' });
+    expect(select).toHaveValue('mlp');
+    await user.selectOptions(select, 'cnn');
+    expect(liveText()).toMatch(/^LeNet-like convolutional network: 9 layers and 61,706 parameters/);
+    const details = screen.getByTestId('nn-details-disclosure');
+    expect(details.tagName).toBe('DETAILS');
+    expect(details).not.toHaveAttribute('open');
+    expect(details).toContainElement(screen.getByTestId('nn-layer-card'));
+    expect(document.querySelector('[data-scene-mode="embed"]')).not.toBeNull();
+  });
+
+  it('keeps the legend and layer card inline in full mode', () => {
+    restore = setupThreeEnvironment({ webgl2: false });
+    render(<NNArchitecture3D mode="full" />);
+    expect(screen.queryByTestId('nn-details-disclosure')).toBeNull();
+    expect(screen.queryByRole('combobox', { name: 'Network' })).toBeNull();
+    expect(screen.getByRole('list', { name: 'Legend' })).toBeVisible();
   });
 
   it('describes a parameter-free layer', () => {

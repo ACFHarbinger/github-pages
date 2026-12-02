@@ -64,6 +64,14 @@ describe('PointCloud3D', () => {
     await screen.findByTestId('r3f-canvas');
     expect(screen.getByRole('heading', { level: 3 })).toBeInTheDocument();
     const viewport = screen.getByRole('application', { name: /Point cloud, 3D view/ });
+    // Embed mode keeps settings and layer toggles behind a collapsed toolbar toggle.
+    const settings = screen.getByRole('button', { name: 'Settings and layers' });
+    expect(settings).toHaveAttribute('aria-expanded', 'false');
+    expect(screen.queryByRole('button', { name: 'Normals' })).toBeNull();
+    expect(screen.queryByRole('combobox', { name: 'Shape' })).toBeNull();
+    fireEvent.click(settings);
+    expect(settings).toHaveAttribute('aria-expanded', 'true');
+    expect(screen.getByRole('combobox', { name: 'Shape' })).toBeVisible();
     const normals = screen.getByRole('button', { name: 'Normals' });
     expect(normals).toHaveAttribute('aria-pressed', 'false');
     fireEvent.keyDown(viewport, { key: '3' });

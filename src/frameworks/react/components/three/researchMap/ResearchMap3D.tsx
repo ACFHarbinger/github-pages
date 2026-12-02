@@ -12,8 +12,9 @@ import type { DemoProps } from '../../../../../demos/types';
 import { countByKind, layoutResearchGraph, neighborIds, NODE_KIND_LABELS } from '../../../../../simulations/three/researchGraph';
 import type { ResearchMapGraph } from '../../../../../simulations/three/researchGraph';
 import { cycleId, keyToStep } from '../../../../../simulations/three/selection';
+import { EmbedDisclosure } from '../shared/EmbedDisclosure';
 import { SceneShell } from '../shared/SceneShell';
-import { sceneHintClass } from '../shared/sceneUi';
+import { sceneHintClass, sceneStackClass } from '../shared/sceneUi';
 import { ResearchMapCard } from './ResearchMapCard';
 import { ResearchMapList } from './ResearchMapList';
 import { ResearchMapScene } from './ResearchMapScene';
@@ -77,7 +78,7 @@ export default function ResearchMap3D({ mode, loadDocs, headingLevel }: Research
   const Heading = (headingLevel ?? (mode === 'full' ? 2 : 3)) === 2 ? 'h2' : 'h3';
 
   return (
-    <section className="flex flex-col gap-3" aria-labelledby={titleId} data-demo="research-map-3d" data-data-status={status}>
+    <section className={sceneStackClass(mode)} aria-labelledby={titleId} data-demo="research-map-3d" data-data-status={status}>
       <header className="space-y-1">
         <Heading id={titleId} className="text-lg font-semibold text-slate-900 dark:text-white">
           Research map in 3D
@@ -113,7 +114,9 @@ export default function ResearchMap3D({ mode, loadDocs, headingLevel }: Research
         <ResearchMapScene graph={graph} positions={positions} selectedId={selectedId} focusIds={focusIds} onSelect={select} />
       </SceneShell>
 
-      <ResearchMapCard node={selected} neighbors={neighbors} onSelect={jump} onClear={clear} />
+      <EmbedDisclosure mode={mode} summary={selected ? `Details: ${selected.label}` : 'Node details'} testId="research-map-card-disclosure">
+        <ResearchMapCard node={selected} neighbors={neighbors} onSelect={jump} onClear={clear} />
+      </EmbedDisclosure>
     </section>
   );
 }

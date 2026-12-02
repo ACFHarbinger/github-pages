@@ -9,7 +9,7 @@
 
 import { Canvas } from '@react-three/fiber';
 import type { RootState } from '@react-three/fiber';
-import { Box, List, Pause, Play, RotateCcw } from 'lucide-react';
+import { Box, List, Pause, Play, RotateCcw, SlidersHorizontal } from 'lucide-react';
 import { useCallback, useEffect, useId, useMemo, useRef, useState } from 'react';
 import type { ComponentProps, CSSProperties, KeyboardEvent, PointerEvent as ReactPointerEvent, ReactNode } from 'react';
 import {
@@ -27,7 +27,16 @@ import { scenePalette } from './palette';
 import { SceneErrorBoundary } from './SceneErrorBoundary';
 import { SceneRuntimeContext } from './SceneRuntime';
 import type { SceneRuntime } from './SceneRuntime';
-import { SCENE_HEIGHT_CLASS, sceneToggleClass, sceneButtonClass, sceneHintClass, scenePanelClass, sceneToolbarClass } from './sceneUi';
+import {
+  SCENE_HEIGHT_CLASS,
+  sceneButtonClass,
+  sceneCompactButtonClass,
+  sceneCompactLabelClass,
+  sceneHintClass,
+  scenePanelClass,
+  sceneToggleClass,
+  sceneToolbarClass,
+} from './sceneUi';
 import { useCapability } from './useCapability';
 import { useInView } from './useInView';
 import { useIsDarkMode } from './useIsDarkMode';
@@ -76,6 +85,14 @@ export interface SceneShellProps {
   keyHelp?: string;
   /** Extra controls appended to the toolbar (use `sceneButtonClass`). */
   toolbar?: ReactNode;
+  /**
+   * Demo settings to tuck behind a collapsed "Settings" toolbar toggle
+   * (`aria-expanded`). Demos pass this in `embed` mode so the embed stays
+   * compact, and render their settings inline in `full` mode.
+   */
+  settings?: ReactNode;
+  /** Accessible label of the settings toggle (default "Settings"). */
+  settingsLabel?: string;
   /** Label for the button that switches to the fallback (default "Text view"). */
   fallbackToggleLabel?: string;
   /** Camera options for the default perspective camera. Read once on mount. */
@@ -160,6 +177,8 @@ export function SceneShell({
   onKeyCommand,
   keyHelp,
   toolbar,
+  settings,
+  settingsLabel = 'Settings',
   fallbackToggleLabel = 'Text view',
   camera,
   onPointerMissed,
@@ -171,6 +190,9 @@ export function SceneShell({
   const baseId = useId();
   const descriptionId = `${baseId}-description`;
   const keysId = `${baseId}-keys`;
+  const settingsId = `${baseId}-settings`;
+  const compact = mode === 'embed' && height === undefined;
+  const [settingsOpen, setSettingsOpen] = useState(false);
 
   const [limits] = useState(() => resolveLimits(orbitLimits));
   const [initial] = useState(() => createOrbit(initialOrbit, orbitLimits));
@@ -364,6 +386,12 @@ export function SceneShell({
   );
 
   const heightClass = height === undefined ? SCENE_HEIGHT_CLASS[mode] : '';
+  /** Button label: icon-only below `sm` in embed mode (accessible name kept). */
+  const buttonLabel = (text: string) => (compact ? <span className={sceneCompactLabelClass}>{text}</span> : text);
+  const tip = (text: string) => (compact ? text : undefined);
+  const toolbarButtonClass = compact ? sceneCompactButtonClass : sceneButtonClass;
+  const pauseText = paused ? 'Play motion' : 'Pause motion';
+  const viewText = viewMode === 'list' ? 'Show 3D view' : fallbackToggleLabel;
   const heightStyle: CSSProperties | undefined = height === undefined ? undefined : { height };
 
   let notice: ReactNode = null;
@@ -377,32 +405,56 @@ export function SceneShell({
 
   return (
     <SceneRuntimeContext.Provider value={runtime}>
-      <div className={cx('flex flex-col gap-3', className)} data-scene-state={state} data-render-tier={capability.tier}>
+      <div
+        className={cx('flex flex-col', compact ? 'gap-2' : 'gap-3', className)}
+        data-scene-state={state}
+        data-render-tier={capability.tier}
+        data-scene-mode={compact ? 'embed' : 'full'}
+      >
         <div className={sceneToolbarClass} role="group" aria-label="View controls">
           {sceneVisible ? (
-            <button type="button" className={sceneButtonClass} onClick={reset}>
-              <RotateCcw aria-hidden="true" size={15} /> Reset view
+            <button type="button" className={toolbarButtonClass} onClick={reset} title={tip('Reset view')}>
+              <RotateCcw aria-hidden="true" size={15} /> {buttonLabel('Reset view')}
             </button>
           ) : null}
           {sceneVisible && hasMotion ? (
-            <button type="button" className={sceneButtonClass} onClick={() => setPaused(!paused)}>
+            <button type="button" className={toolbarButtonClass} onClick={() => setPaused(!paused)} title={tip(pauseText)}>
               {paused ? <Play aria-hidden="true" size={15} /> : <Pause aria-hidden="true" size={15} />}
-              {paused ? 'Play motion' : 'Pause motion'}
+              {buttonLabel(pauseText)}
             </button>
           ) : null}
           {capability.status === 'ready' && capability.webgl2 && failure === null ? (
             <button
               type="button"
-              className={sceneToggleClass(viewMode === 'list')}
+              className={cx(sceneToggleClass(viewMode === 'list'), compact && 'max-sm:px-2.5')}
               aria-pressed={viewMode === 'list'}
               onClick={toggleView}
+              title={tip(viewText)}
             >
               {viewMode === 'list' ? <Box aria-hidden="true" size={15} /> : <List aria-hidden="true" size={15} />}
-              {viewMode === 'list' ? 'Show 3D view' : fallbackToggleLabel}
+              {buttonLabel(viewText)}
+            </button>
+          ) : null}
+          {settings !== undefined ? (
+            <button
+              type="button"
+              className={cx(sceneToggleClass(settingsOpen), compact && 'max-sm:px-2.5')}
+              aria-expanded={settingsOpen}
+              aria-controls={settingsId}
+              onClick={() => setSettingsOpen((open) => !open)}
+              title={tip(settingsLabel)}
+            >
+              <SlidersHorizontal aria-hidden="true" size={15} /> {buttonLabel(settingsLabel)}
             </button>
           ) : null}
           {toolbar}
         </div>
+
+        {settings !== undefined ? (
+          <div id={settingsId} hidden={!settingsOpen} data-testid="scene-settings">
+            {settings}
+          </div>
+        ) : null}
 
         {state === 'pending' ? (
           <div className={cx(heightClass, scenePanelClass, 'grid place-items-center text-sm text-slate-500 dark:text-slate-400')} style={heightStyle} role="status">
@@ -472,12 +524,24 @@ export function SceneShell({
           {description}
         </p>
         {sceneVisible ? (
-          <p id={keysId} className={sceneHintClass}>
-            Drag to rotate; Ctrl + scroll or pinch to zoom. With the scene focused: arrow keys rotate, + and − zoom, R resets.
-            {keyHelp ? ` ${keyHelp}` : ''}
-          </p>
+          <>
+            {/* Embed mode shows one short line; the full help stays in the accessible description. */}
+            <p id={keysId} className={compact ? 'sr-only' : sceneHintClass} data-testid="scene-key-help">
+              Drag to rotate; Ctrl + scroll or pinch to zoom. With the scene focused: arrow keys rotate, + and − zoom, R resets.
+              {keyHelp ? ` ${keyHelp}` : ''}
+            </p>
+            {compact ? (
+              <p aria-hidden="true" className={cx(sceneHintClass, 'truncate')} title={keyHelp}>
+                Drag or arrows rotate · +/− zoom · R resets
+              </p>
+            ) : null}
+          </>
         ) : null}
-        <div aria-live="polite" aria-atomic="true" className="text-sm leading-relaxed text-slate-700 dark:text-slate-300">
+        <div
+          aria-live="polite"
+          aria-atomic="true"
+          className={cx(compact ? 'text-xs' : 'text-sm', 'leading-relaxed text-slate-700 dark:text-slate-300')}
+        >
           {summary}
         </div>
       </div>

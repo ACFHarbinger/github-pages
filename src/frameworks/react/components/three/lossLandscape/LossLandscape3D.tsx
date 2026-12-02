@@ -20,7 +20,7 @@ import { getSurface } from '../../../../../simulations/three/surfaces';
 import type { Surface, SurfaceId } from '../../../../../simulations/three/surfaces';
 import { SceneDataTable } from '../shared/SceneDataTable';
 import { SceneShell } from '../shared/SceneShell';
-import { sceneButtonClass, sceneHintClass } from '../shared/sceneUi';
+import { sceneButtonClass, sceneCompactButtonClass, sceneCompactLabelClass, sceneHintClass, sceneStackClass } from '../shared/sceneUi';
 import { formatPoint, formatValue } from './encoding';
 import { configForSurface, parseLandscapeProps } from './landscapeConfig';
 import type { LandscapeConfig } from './landscapeConfig';
@@ -189,27 +189,34 @@ export default function LossLandscape3D({ mode, preset, params, headingLevel }: 
   });
 
   const Heading = (headingLevel ?? (mode === 'full' ? 2 : 3)) === 2 ? 'h2' : 'h3';
+  const compact = mode !== 'full';
+  // Embed mode: toolbar buttons are icon-only below `sm` (labels stay as sr-only text) so the toolbar fits in fewer rows.
+  const iconOnly = (text: string) => (compact ? <span className={sceneCompactLabelClass}>{text}</span> : text);
+  // Step buttons stay icon-only at every width in embed mode; Play shows its label from `sm` up.
+  const stepLabel = (text: string) => (compact ? <span className="sr-only">{text}</span> : text);
+  const buttonClass = compact ? sceneCompactButtonClass : sceneButtonClass;
+  const playText = playing ? 'Pause motion' : 'Play motion';
 
   const toolbar = (
     <>
-      <button type="button" className={sceneButtonClass} onClick={togglePlay} disabled={end === 0}>
+      <button type="button" className={buttonClass} onClick={togglePlay} disabled={end === 0} title={compact ? playText : undefined}>
         {playing ? <Pause aria-hidden="true" size={15} /> : <Play aria-hidden="true" size={15} />}
-        {playing ? 'Pause motion' : 'Play motion'}
+        {iconOnly(playText)}
       </button>
-      <button type="button" className={sceneButtonClass} onClick={() => stepBy(-1)} disabled={shown === 0}>
-        <ChevronLeft aria-hidden="true" size={15} /> Step back
+      <button type="button" className={buttonClass} onClick={() => stepBy(-1)} disabled={shown === 0} title={compact ? 'Step back' : undefined}>
+        <ChevronLeft aria-hidden="true" size={15} /> {stepLabel('Step back')}
       </button>
-      <button type="button" className={sceneButtonClass} onClick={() => stepBy(1)} disabled={shown >= end}>
-        Step forward <ChevronRight aria-hidden="true" size={15} />
+      <button type="button" className={buttonClass} onClick={() => stepBy(1)} disabled={shown >= end} title={compact ? 'Step forward' : undefined}>
+        {stepLabel('Step forward')} <ChevronRight aria-hidden="true" size={15} />
       </button>
-      <button type="button" className={sceneButtonClass} onClick={showEnd} disabled={shown >= end && !playing}>
-        <SkipForward aria-hidden="true" size={15} /> Show end
+      <button type="button" className={buttonClass} onClick={showEnd} disabled={shown >= end && !playing} title={compact ? 'Show end' : undefined}>
+        <SkipForward aria-hidden="true" size={15} /> {stepLabel('Show end')}
       </button>
     </>
   );
 
   return (
-    <section className="flex flex-col gap-3" aria-labelledby={titleId} data-demo="loss-landscape-3d">
+    <section className={sceneStackClass(mode)} aria-labelledby={titleId} data-demo="loss-landscape-3d">
       <header className="space-y-1">
         <Heading id={titleId} className="text-lg font-semibold text-slate-900 dark:text-white">
           Loss landscapes in 3D
@@ -217,12 +224,14 @@ export default function LossLandscape3D({ mode, preset, params, headingLevel }: 
         <p className="text-sm text-slate-600 dark:text-slate-400">
           Gradient descent, momentum and Adam start from the same point on a classic test surface and take different paths downhill.
         </p>
-        <p className={sceneHintClass}>
-          <span className="font-medium">{surface.formula}.</span> {surface.note}
-        </p>
+        {compact ? null : (
+          <p className={sceneHintClass}>
+            <span className="font-medium">{surface.formula}.</span> {surface.note}
+          </p>
+        )}
       </header>
 
-      <LossControls config={config} surface={surface} compact={mode === 'embed'} onSurface={chooseSurface} onChange={update} />
+      {compact ? null : <LossControls config={config} surface={surface} compact={false} onSurface={chooseSurface} onChange={update} />}
 
       <SceneShell
         mode={mode}
@@ -235,6 +244,7 @@ export default function LossLandscape3D({ mode, preset, params, headingLevel }: 
         onKeyCommand={handleKey}
         keyHelp="N and P step the optimizers (Shift for 10 steps), Home rewinds, End shows the whole run, Space plays or pauses."
         toolbar={toolbar}
+        settings={compact ? <LossControls config={config} surface={surface} compact onSurface={chooseSurface} onChange={update} /> : undefined}
         fallbackToggleLabel="Contour view"
         fallback={
           <div className="flex flex-col gap-3">

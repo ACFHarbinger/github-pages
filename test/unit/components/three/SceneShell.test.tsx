@@ -162,6 +162,38 @@ describe('SceneShell', () => {
     expect(await screen.findByTestId('r3f-canvas')).toBeInTheDocument();
   });
 
+  it('compacts embed mode: shorter viewport, one-line key hint, settings behind a toggle', async () => {
+    restore = setupThreeEnvironment({ webgl2: true });
+    const user = userEvent.setup();
+    render(<Shell mode="embed" keyHelp="N and P step." settings={<label>Speed<input /></label>} />);
+    await screen.findByTestId('r3f-canvas');
+    expect(viewport().className).toContain('h-[200px]');
+    expect(viewport().className).not.toContain('h-[360px]');
+    // The full key help stays in the accessible description but is visually hidden.
+    const help = screen.getByTestId('scene-key-help');
+    expect(help).toHaveClass('sr-only');
+    expect(help).toHaveTextContent(/arrow keys rotate.*N and P step\./);
+    expect(viewport().getAttribute('aria-describedby')).toContain(help.id);
+    const toggle = screen.getByRole('button', { name: 'Settings' });
+    expect(toggle).toHaveAttribute('aria-expanded', 'false');
+    expect(screen.getByTestId('scene-settings')).not.toBeVisible();
+    await user.click(toggle);
+    expect(toggle).toHaveAttribute('aria-expanded', 'true');
+    expect(screen.getByLabelText('Speed')).toBeVisible();
+    // Toolbar labels collapse to icons below `sm` but keep their accessible names.
+    expect(screen.getByRole('button', { name: 'Reset view' })).toHaveAttribute('title', 'Reset view');
+  });
+
+  it('keeps the full key help visible and no settings toggle in full mode', async () => {
+    restore = setupThreeEnvironment({ webgl2: true });
+    render(<Shell mode="full" />);
+    await screen.findByTestId('r3f-canvas');
+    expect(viewport().className).toContain('h-[360px]');
+    expect(screen.getByTestId('scene-key-help')).not.toHaveClass('sr-only');
+    expect(screen.queryByRole('button', { name: 'Settings' })).toBeNull();
+    expect(screen.getByRole('button', { name: 'Reset view' })).not.toHaveAttribute('title');
+  });
+
   it('releases the canvas and listeners on unmount', async () => {
     restore = setupThreeEnvironment({ webgl2: true });
     const removeSpy = vi.spyOn(HTMLElement.prototype, 'removeEventListener');

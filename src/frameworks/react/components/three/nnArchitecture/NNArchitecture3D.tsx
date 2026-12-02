@@ -25,7 +25,8 @@ import { cycleId, keyToStep } from '../../../../../simulations/three/selection';
 import { scenePalette } from '../shared/palette';
 import { SceneDataTable } from '../shared/SceneDataTable';
 import { SceneShell } from '../shared/SceneShell';
-import { sceneToggleClass, sceneButtonClass, sceneHintClass, scenePanelClass, sceneToolbarClass } from '../shared/sceneUi';
+import { EmbedDisclosure } from '../shared/EmbedDisclosure';
+import { sceneToggleClass, sceneButtonClass, sceneHintClass, scenePanelClass, sceneStackClass, sceneToolbarClass } from '../shared/sceneUi';
 import { useIsDarkMode } from '../shared/useIsDarkMode';
 import { FAMILY_ORDER, familyStyle } from './familyStyle';
 import { NNArchitectureScene } from './NNArchitectureScene';
@@ -100,9 +101,44 @@ export default function NNArchitecture3D({ mode, preset, params, headingLevel }:
     : `${architecture.title}: ${order.length} layers and ${plural(architecture.totalParams, 'parameter')} in total. Select a layer to see its shape and parameter count.`;
 
   const Heading = (headingLevel ?? (mode === 'full' ? 2 : 3)) === 2 ? 'h2' : 'h3';
+  const compact = mode !== 'full';
+
+  // Embed mode swaps the toggle row for a compact select in the scene toolbar.
+  const architectureSelect = (
+    <label className="inline-flex items-center gap-2 text-sm text-slate-700 dark:text-slate-300">
+      <span className="sr-only">Network</span>
+      <select
+        className="min-h-[2.5rem] rounded-full border border-slate-300 bg-white px-3 text-sm text-slate-800 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sky-500 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-100"
+        value={archId}
+        onChange={(event) => chooseArchitecture(event.target.value as ArchitectureId)}
+      >
+        {ARCHITECTURE_IDS.map((id) => (
+          <option key={id} value={id}>
+            {SHORT_NAMES[id]}
+          </option>
+        ))}
+      </select>
+    </label>
+  );
+
+  const architecturePicker = (
+    <div className={sceneToolbarClass} role="group" aria-label="Architecture">
+      {ARCHITECTURE_IDS.map((id) => (
+        <button
+          key={id}
+          type="button"
+          aria-pressed={archId === id}
+          className={sceneToggleClass(archId === id)}
+          onClick={() => chooseArchitecture(id)}
+        >
+          {SHORT_NAMES[id]}
+        </button>
+      ))}
+    </div>
+  );
 
   return (
-    <section className="flex flex-col gap-3" aria-labelledby={titleId} data-demo="nn-architecture-3d">
+    <section className={sceneStackClass(mode)} aria-labelledby={titleId} data-demo="nn-architecture-3d">
       <header className="space-y-1">
         <Heading id={titleId} className="text-lg font-semibold text-slate-900 dark:text-white">
           Neural network architecture explorer
@@ -112,20 +148,8 @@ export default function NNArchitecture3D({ mode, preset, params, headingLevel }:
         </p>
       </header>
 
-      <div className={sceneToolbarClass} role="group" aria-label="Architecture">
-        {ARCHITECTURE_IDS.map((id) => (
-          <button
-            key={id}
-            type="button"
-            aria-pressed={archId === id}
-            className={sceneToggleClass(archId === id)}
-            onClick={() => chooseArchitecture(id)}
-          >
-            {SHORT_NAMES[id]}
-          </button>
-        ))}
-      </div>
-      <p className={sceneHintClass}>{architecture.description}</p>
+      {compact ? null : architecturePicker}
+      {compact ? null : <p className={sceneHintClass}>{architecture.description}</p>}
 
       <SceneShell
         mode={mode}
@@ -138,6 +162,7 @@ export default function NNArchitecture3D({ mode, preset, params, headingLevel }:
         onKeyCommand={handleKey}
         keyHelp="N and P step through layers, Home and End jump to the first and last, Escape clears the selection."
         fallbackToggleLabel="Table view"
+        toolbar={compact ? architectureSelect : undefined}
         fallback={
           <SceneDataTable<Layer & { index: number }>
             caption={`${architecture.title}: layers, output shapes and parameters (total ${formatCount(architecture.totalParams)})`}
@@ -171,6 +196,9 @@ export default function NNArchitecture3D({ mode, preset, params, headingLevel }:
         <NNArchitectureScene architecture={architecture} selectedId={selectedId} onSelect={select} />
       </SceneShell>
 
+      <EmbedDisclosure mode={mode} summary="Legend and layer details" testId="nn-details-disclosure">
+      <div className={sceneStackClass(mode)}>
+      {compact ? <p className={sceneHintClass}>{architecture.description}</p> : null}
       <ul className="flex flex-wrap gap-x-4 gap-y-1" aria-label="Legend">
         {families.map((family) => {
           const style = familyStyle(family, palette);
@@ -220,6 +248,8 @@ export default function NNArchitecture3D({ mode, preset, params, headingLevel }:
           Select a layer (click a block, use the table, or focus the scene and press N / P) to see its shape and how its parameters are counted.
         </p>
       )}
+      </div>
+      </EmbedDisclosure>
     </section>
   );
 }
