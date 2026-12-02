@@ -1,0 +1,80 @@
+/*
+ * Colour roles for the optimization demos. Series colours read the site-wide
+ * chart tokens (`--color-chart-1..8`, defined by the design lane) and fall back
+ * to a validated categorical palette (light and dark steps) when those tokens
+ * are absent. Use the roles (`var(--or-series-1)`, `var(--or-feasible)`, ...)
+ * in SVG, never raw hex, so light/dark switch in one place.
+ */
+.root {
+  --or-surface: #ffffff;
+  --or-surface-2: #f6f7f9;
+  --or-ink: #1b1f24;
+  --or-ink-2: #59616b;
+  --or-grid: #e3e6ea;
+  --or-axis: #8a929c;
+  --or-focus: #2563eb;
+
+  --or-series-1: var(--color-chart-1, #257de0);
+  --or-series-2: var(--color-chart-2, #f47230);
+  --or-series-3: var(--color-chart-3, #00b894);
+  --or-series-4: var(--color-chart-4, #f2a600);
+  --or-series-5: var(--color-chart-5, #ee7fac);
+  --or-series-6: var(--color-chart-6, #008a17);
+  --or-series-7: var(--color-chart-7, #6a4ce2);
+  --or-series-8: var(--color-chart-8, #ec4647);
+
+  /* Semantic roles (never reused as "series N"). */
+  --or-feasible: color-mix(in srgb, var(--or-series-1) 16%, transparent);
+  --or-feasible-edge: var(--or-series-1);
+  --or-current: var(--or-series-2);
+  --or-optimal: #0f7a33;
+  --or-infeasible: #c62828;
+  --or-warning: #a15c00;
+
+  color: var(--or-ink);
+}
+
+:global(.dark) .root {
+  --or-surface: #11151b;
+  --or-surface-2: #181d25;
+  --or-ink: #eceff3;
+  --or-ink-2: #a3acb8;
+  --or-grid: #262d37;
+  --or-axis: #6c7684;
+  --or-focus: #7aa7ff;
+
+  --or-series-1: var(--color-chart-1, #338ced);
+  --or-series-2: var(--color-chart-2, #e76624);
+  --or-series-3: var(--color-chart-3, #00a888);
+  --or-series-4: var(--color-chart-4, #d28e05);
+  --or-series-5: var(--color-chart-5, #e24d8b);
+  --or-series-6: var(--color-chart-6, #0aac23);
+  --or-series-7: var(--color-chart-7, #9887ef);
+  --or-series-8: var(--color-chart-8, #eb6263);
+
+  --or-feasible: color-mix(in srgb, var(--or-series-1) 22%, transparent);
+  --or-optimal: #4cc46f;
+  --or-infeasible: #ff6b6b;
+  --or-warning: #f0b04a;
+}
+
+/* Plot text uses ink tokens, never series colours. */
+.plot text {
+  fill: var(--or-ink-2);
+  font-size: 11px;
+  font-variant-numeric: tabular-nums;
+}
+
+.plot :focus-visible {
+  outline: 2px solid var(--or-focus);
+  outline-offset: 2px;
+}
+
+@media (forced-colors: active) {
+  .root {
+    --or-feasible: transparent;
+    --or-feasible-edge: CanvasText;
+    --or-current: Highlight;
+    --or-optimal: CanvasText;
+  }
+}

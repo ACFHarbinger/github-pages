@@ -48,6 +48,7 @@
     "feed": "^5.2.1",
     "framer-motion": "^13.0.0",
     "gray-matter": "^4.0.3",
+    "highs": "^1.16.0",
     "katex": "^0.16.47",
     "lucide-react": "^0.383.0",
     "minisearch": "^7.2.0",
