@@ -1,0 +1,19 @@
+{
+  "notebooks": [
+    {
+      "name": "knowledge-graphs",
+      "title": "Research knowledge graph (notebook)",
+      "description": "A NetworkX knowledge graph of research fields and how they relate, drawn with matplotlib, with degree and betweenness centrality and GEXF/RDF export attempts.",
+      "status": "draft",
+      "stats": {
+        "cells": 10,
+        "codeCells": 10,
+        "markdownCells": 0,
+        "outputs": 8,
+        "images": 1,
+        "errors": 2,
+        "dropped": 0
+      }
+    }
+  ]
+}

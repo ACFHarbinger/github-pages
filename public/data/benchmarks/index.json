@@ -1,0 +1,19 @@
+{
+  "datasets": [
+    {
+      "id": "kool2019-tsp",
+      "file": "kool2019-tsp.json",
+      "title": "Learned vs classical TSP heuristics (Kool et al. 2019)"
+    },
+    {
+      "id": "tsplib-symmetric",
+      "file": "tsplib-symmetric.json",
+      "title": "TSPLIB symmetric TSP optima"
+    },
+    {
+      "id": "national-tsp",
+      "file": "national-tsp.json",
+      "title": "National TSP instances (Waterloo)"
+    }
+  ]
+}
