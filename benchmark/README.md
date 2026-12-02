@@ -58,3 +58,7 @@ The next benchmark milestone will run Playwright or Cypress against Chromium, Fi
 ## Result hygiene
 
 Generated results are ignored by Git. Keep one manually selected baseline in a release note or benchmark report when a roadmap gate is closed. Never commit private URLs, local file paths, cookies, user content, or machine identifiers.
+
+## Quality harness
+
+`budgets.mjs` (per-route first-load JS from the `.next` manifests), `route-budgets.json`, `baseline.json` and `lighthouse-budgets.json` belong to the quality harness. It is described in [docs/QUALITY.md](../docs/QUALITY.md). The asset budgets in `measure.mjs` sum every chunk in `out/`, including lazily loaded ones, so they fail on baseline. Use `npm run quality:budgets` to gate initial JS per route.
