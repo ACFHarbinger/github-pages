@@ -1,0 +1,11 @@
+{
+  "$comment": "Pre-existing uncaught application errors that Cypress would otherwise fail on. support/e2e.js ignores an error only when BOTH the current pathname (basePath stripped, trailing slash removed) equals `path` AND the message matches the `message` regex. Every other uncaught error still fails the test. Fix the cause, then delete the entry. See docs/QUALITY.md.",
+  "entries": [
+    {
+      "path": "/",
+      "message": "Minified React error #(418|423)",
+      "justification": "Home page hydration mismatch present on agent/claude-baseline (b286655): the server HTML differs from the first client render in one of the home-page islands, so React throws #418 (hydration text mismatch) and recovers with #423 (client re-render). Reproduced with tools/shot.mjs (6 page errors on /). Not caused by the quality lane, which changes no feature code.",
+      "owner": "design / integration"
+    }
+  ]
+}

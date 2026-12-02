@@ -1,0 +1,4 @@
+{
+  "$comment": "Pre-existing serious/critical axe violations, allowlisted with a justification so the a11y spec gates new regressions. Fill from a baseline run; see docs/QUALITY.md.",
+  "entries": []
+}
