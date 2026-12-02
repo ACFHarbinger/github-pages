@@ -151,7 +151,7 @@ The static server deliberately sends no `cache-control: no-store`. With that hea
 
 ## Current results (phase B: agent/claude-quality after merging agent/claude-integration)
 
-Measured on 2026-12-02, at HEAD after the phase B fixes. The build has 171 Next routes, 16 static documents and 26 lab demos.
+Measured on 2026-12-02 on the final phase B build (after 79fb352). The a11y, smoke, features, e2e, budgets and links runs were repeated on that build. The build has 171 Next routes, 16 static documents and 26 lab demos.
 
 | Check | Result |
 | --- | --- |
@@ -188,7 +188,7 @@ Best practices is 96 everywhere because of `errors-in-console`: the 404 from Nex
    - **Fix:** the script is now the first child of `<body>`. It still blocks and still runs before any content paints, so there is no theme flash.
 2. **Serious axe violations from new shared code**
    - **Search button:** `label-content-name-mismatch` on every page.
-   - **Markdown articles:** colour-only citation and meta links (`link-in-text-block`, 1,686 nodes on 52 posts); github-dark comment grey at 3.9:1; and, in the light theme, muted text at 4.39:1, callout labels, and the Shiki keyword red and orange.
+   - **Markdown articles:** colour-only citation and meta links (`link-in-text-block`, 1,686 nodes on 52 posts); github-dark comment grey at 3.9:1; and, in the light theme, muted text at 4.39:1, callout labels, the accent colour on callout tints (`#2563eb` changed to `#1d4ed8`), and the Shiki keyword red and orange.
    - **Other pages:** series, about, reports/other index, home cards, reading shelf, hero kicker, research-map caption, tokenizer ids, constellation names and purple project links.
    - **Fix:** style changes only, with no copy changes. After the fixes, a full axe sweep of all 171 routes in the dark theme shows only legacy raw HTML and the allowlisted home legend.
 3. **Layout shift on every `/lab/<id>` page**
@@ -211,9 +211,13 @@ Best practices is 96 everywhere because of `errors-in-console`: the 404 from Nex
 - **Light theme, legacy reports:** these pages are styled for dark only. The light sweep finds black-on-slate and sky-on-grey text, for example on `vrp`, `semantic`, `strategic`, `local-ai` and `audio-signal-proc`. The Cypress light pass audits only 5 key routes, so these are not gated.
 - **Light theme, routes not gated by Cypress:**
   - Tailwind `slate-500` text is 4.39:1 on the light canvas (`#f4f6f9`). This shows on lab demo help text (3D scenes, chart-kit, notebooks), tag counts on `/tags` and some about-page lines.
-  - Links inside callouts on 6 posts are also under 4.5:1.
   - A systemic fix would be one token in the design system: darker muted text, or a lighter canvas. That is a design-lane decision.
-- **Third-party runtime requests (hard-rule violation, present on baseline):** `ReportWrapper` loads `cdn.jsdelivr.net/npm/chart.js`, `cdn.tailwindcss.com` and `cdn.jsdelivr.net/npm/mathjax@3` at runtime on the legacy `/content/reports/*` and `/content/other/*` pages. While these load, inline `onclick` handlers such as math-curriculum's `navigate()` are undefined. Owner decision: self-host these scripts or drop them.
+- **Third-party runtime requests (hard-rule violation, present on baseline):** `ReportWrapper` loads these scripts at runtime on the legacy pages:
+  - `/content/other/*`: `cdn.jsdelivr.net/npm/chart.js` and `cdn.tailwindcss.com`
+  - `/content/reports/*`: Chart.js only
+  - both: MathJax (`cdn.jsdelivr.net/npm/mathjax@3`), which `ReportWrapper` injects
+
+  Until these load, inline `onclick` handlers such as math-curriculum's `navigate()` are undefined. `e2e/other.cy.js` waits up to 30 s for `window.navigate`, so that spec needs network access and fails offline. Owner decision: self-host these scripts or drop them.
 - **`tokenizer-playground` CLS 0.244:** an internal block of the demo moves after mount. ML lane.
 - **Article HTML size:** Markdown posts export 1.3–1.6 MB of HTML each, with KaTeX and Shiki inlined. Lighthouse still scores the largest one at 98, but it is a lot of bytes to transfer on mobile.
 - **Baseline-era issues still standing:**
