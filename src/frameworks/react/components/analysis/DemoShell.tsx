@@ -80,13 +80,13 @@ export interface SelectFieldProps<T extends string> {
 /** Labelled native select (keyboard + mobile friendly). */
 export function SelectField<T extends string>({ label, value, options, onChange, id }: SelectFieldProps<T>) {
   return (
-    <label htmlFor={id} className="flex flex-col gap-1 text-xs font-medium text-slate-700 dark:text-slate-300">
+    <label htmlFor={id} className="flex min-w-0 max-w-full flex-col gap-1 text-xs font-medium text-slate-700 dark:text-slate-300">
       {label}
       <select
         id={id}
         value={value}
         onChange={(e) => onChange(e.target.value as T)}
-        className="min-h-[36px] rounded-md border border-slate-300 bg-white px-2 py-1 text-sm text-slate-900 focus-visible:outline focus-visible:outline-2 focus-visible:outline-sky-500 dark:border-slate-600 dark:bg-slate-900 dark:text-slate-100"
+        className="min-h-[36px] w-full max-w-full rounded-md border border-slate-300 bg-white px-2 py-1 text-sm text-slate-900 focus-visible:outline focus-visible:outline-2 focus-visible:outline-sky-500 dark:border-slate-600 dark:bg-slate-900 dark:text-slate-100"
       >
         {options.map((o) => (
           <option key={o.value} value={o.value}>

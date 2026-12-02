@@ -49,7 +49,7 @@ async function fetchJson(path: string, signal: AbortSignal): Promise<unknown> {
 }
 
 const inputCls =
-  'min-h-[36px] rounded-md border border-slate-300 bg-white px-2 py-1 text-sm text-slate-900 focus-visible:outline focus-visible:outline-2 focus-visible:outline-sky-500 dark:border-slate-600 dark:bg-slate-900 dark:text-slate-100';
+  'min-h-[36px] max-w-full rounded-md border border-slate-300 bg-white px-2 py-1 text-sm text-slate-900 focus-visible:outline focus-visible:outline-2 focus-visible:outline-sky-500 dark:border-slate-600 dark:bg-slate-900 dark:text-slate-100';
 const buttonCls =
   'min-h-[36px] rounded-md border border-slate-300 bg-white px-3 py-1 text-sm font-medium text-slate-800 hover:bg-slate-50 focus-visible:outline focus-visible:outline-2 focus-visible:outline-sky-500 disabled:cursor-not-allowed disabled:opacity-50 dark:border-slate-600 dark:bg-slate-900 dark:text-slate-100 dark:hover:bg-slate-800';
 
@@ -402,7 +402,7 @@ export default function BenchmarkTable({ mode, preset, params }: DemoProps) {
         {summary} Select a column header to sort by it; earlier choices become tie-breakers.
         {Object.keys(best).length > 0 ? ' Bold values marked “best” are the best in their column among the rows shown.' : ''}
       </p>
-      <div role="region" aria-labelledby={captionId} tabIndex={0} className="overflow-x-auto rounded-md border border-slate-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-sky-500 dark:border-slate-700">
+      <div role="region" aria-labelledby={captionId} tabIndex={0} className="relative overflow-x-auto rounded-md border border-slate-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-sky-500 dark:border-slate-700">
         <table className="min-w-full border-collapse text-sm">
           <caption id={captionId} className="sr-only">
             {dataset.title}. {summary}

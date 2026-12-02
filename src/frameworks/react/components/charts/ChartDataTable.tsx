@@ -44,7 +44,7 @@ export function ChartDataTable<Row>({
   }
   const shown = rows.slice(0, maxRows);
   return (
-    <div className={`max-h-80 overflow-auto rounded-md border border-slate-200 dark:border-slate-800 ${className}`}>
+    <div className={`relative max-h-80 overflow-auto rounded-md border border-slate-200 dark:border-slate-800 ${className}`}>
       <table id={id} className="w-full border-collapse text-left text-xs sm:text-sm">
         <caption className="px-2 py-1.5 text-left text-xs text-slate-600 dark:text-slate-400">
           {caption}

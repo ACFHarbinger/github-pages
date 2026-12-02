@@ -166,7 +166,7 @@ export function PcaBiplot({
         }
       />
       {showLoadings ? (
-        <div className="overflow-x-auto">
+        <div className="relative overflow-x-auto">
           <table className="w-full min-w-[16rem] text-left text-xs text-slate-700 dark:text-slate-300">
             <caption className="mb-1 text-left text-xs font-medium text-slate-600 dark:text-slate-400">
               Loadings (unit eigenvector entries) on {pcName(pcX)} and {pcName(pcY)}; arrows in the plot are these scaled by {formatFixed(scale, 2)}.

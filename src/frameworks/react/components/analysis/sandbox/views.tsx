@@ -55,7 +55,7 @@ export function SummaryView({ table, download, announce }: ViewProps) {
   const rows = useMemo(() => summarize(table), [table]);
   return (
     <div className="flex flex-col gap-2">
-      <div className="overflow-x-auto">
+      <div className="relative overflow-x-auto">
         <table className="w-full min-w-[40rem] text-left text-xs text-slate-700 dark:text-slate-300">
           <caption className="mb-1 text-left text-xs text-slate-600 dark:text-slate-400">
             Summary of {table.columns.length} columns over {table.rowCount} rows. Std is the sample standard deviation.
@@ -339,7 +339,7 @@ export function RegressionView({ table, announce, download, idBase }: ViewProps)
             {formatNumber(result.residualStandardError)} on {result.dfResidual} degrees of freedom; F = {formatNumber(result.fStatistic)} (p {result.fPValue < 1e-4 ? '< 0.0001' : `= ${formatFixed(result.fPValue, 4)}`}).
             {fit.dropped > 0 ? ` ${fit.dropped} of ${fit.total} rows with a missing value were left out.` : ''}
           </p>
-          <div className="overflow-x-auto">
+          <div className="relative overflow-x-auto">
             <table className="w-full min-w-[28rem] text-left text-xs text-slate-700 dark:text-slate-300">
               <caption className="mb-1 text-left text-xs text-slate-600 dark:text-slate-400">
                 Ordinary least squares coefficients (n = {result.n}). p-values are two-sided t tests of a zero coefficient.
