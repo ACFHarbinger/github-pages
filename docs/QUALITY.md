@@ -133,9 +133,9 @@ The static server deliberately sends no `cache-control: no-store`. With that hea
 
 | Route | Perf | A11y | Best practices | SEO | Threshold notes |
 | --- | ---: | ---: | ---: | ---: | --- |
-| `/` | 67–70 | 96 | 96 | 91 | Performance ≥ 60. Total blocking time was 2.9–7.4 s across runs, from the home page's many client islands. |
+| `/` | 67–72 | 96 | 96 | 91 | Performance ≥ 60. Total blocking time was 2.9–7.4 s across runs, from the home page's many client islands. |
 | `/content/posts` | 97–98 | 95 | 96 | 91 | Defaults: 85 / 90 / 90 / 90 |
-| `/content/posts/Notes_on_RL_an_Introduction` | 71 | 100 | 96 | 100 | Performance ≥ 60. This is a large legacy KaTeX post. |
+| `/content/posts/Notes_on_RL_an_Introduction` | 70–71 | 100 | 96 | 100 | Performance ≥ 60. This is a large legacy KaTeX post. |
 | `/lab` | 100 | 95 | 96 | 100 | Defaults |
 | `/lab/optimizer-playground` | 100 | 95 | 96 | 60 | SEO is reported only. Unregistered demos are `noindex` by design (`app/lab/[id]/page.tsx`); set the threshold back to 90 once the demo is registered. |
 | `/content/reports` (not in the default list) | 75 | 95 | 96 | 100 | LCP is 105 s because of the 20.8 MB JPG. |
