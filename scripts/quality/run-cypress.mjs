@@ -3,6 +3,7 @@
 //
 //   npm run build && npm run quality:smoke     # = node scripts/quality/run-cypress.mjs --suite smoke
 //   npm run quality:a11y                       # --suite a11y
+//   npm run quality:features                   # --suite features (lab demos, posts, palette, drafts, feeds)
 //   node scripts/quality/run-cypress.mjs --suite e2e [--port 4309]
 //
 // Regenerates test/cypress/fixtures/routes.json from out/, starts the
@@ -19,7 +20,8 @@ const SUITES = {
   smoke: 'smoke/**/*.cy.js',
   a11y: 'a11y/**/*.cy.js',
   e2e: 'e2e/**/*.cy.js',
-  all: 'e2e/**/*.cy.js,smoke/**/*.cy.js,a11y/**/*.cy.js',
+  features: 'features/**/*.cy.js',
+  all: 'e2e/**/*.cy.js,smoke/**/*.cy.js,features/**/*.cy.js,a11y/**/*.cy.js',
 };
 
 const argv = process.argv.slice(2);

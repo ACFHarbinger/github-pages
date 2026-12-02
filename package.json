@@ -25,6 +25,7 @@
     "quality:smoke": "node scripts/quality/run-cypress.mjs --suite smoke",
     "quality:a11y": "node scripts/quality/run-cypress.mjs --suite a11y",
     "quality:e2e": "node scripts/quality/run-cypress.mjs --suite e2e",
+    "quality:features": "node scripts/quality/run-cypress.mjs --suite features",
     "quality:lighthouse": "node scripts/quality/lighthouse.mjs",
     "quality:serve": "node scripts/quality/lib/static-server.mjs",
     "postbuild": "ln -sfn . out/github-pages",
