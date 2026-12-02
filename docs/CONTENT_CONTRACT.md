@@ -73,3 +73,20 @@ The content engine (`lib/content/*`, section `[slug]` routes) parses front matte
 - the client search index at `/search-index.json` (`src/interfaces/search.ts`)
 
 It mounts demo embeds through `src/demos/DemoEmbed.tsx`.
+
+### Engine modules
+
+| Module | Purpose |
+| --- | --- |
+| `lib/content/loader.ts` | `getAllContent`, `getPublishedContent`, `getSectionContent`, `getRecord`; validates every file and throws `ContentValidationError` on the first load, so `next build` fails on a bad file. |
+| `lib/content/render.ts` | `renderMarkdown(md, options)` and the memoized `renderEntry(entry, options)` returning HTML, TOC, reading time, cited entries, the bibliography HTML and demo ids. `absoluteUrls: true` produces feed-ready HTML. |
+| `lib/content/bibtex.ts` | BibTeX parser and reference formatter. |
+| `lib/content/site.ts` | Site URL, section labels, URL builders and `CONTENT_FEATURES` switches. |
+| `lib/content/listing.ts` | `ContentCardItem` list data for Markdown records and legacy items. |
+| `lib/content/{series,related,metadata,routes}.ts` | Series navigation, related records, page metadata (drafts get `noindex`) and `generateStaticParams` helpers. |
+| `lib/content/related.ts` | Related reading: shared tags (3 each), same category (2), same series (1), plus 6 x TF-IDF cosine over title, excerpt, tags and plain-text body. A record needs shared metadata or cosine >= 0.12 to count; ties are broken by status, date, then `section/slug`, so results are deterministic. Top 3 by default, 5 at most. |
+| `lib/content/taxonomy.ts` | Tags grouped by `tagSlug` across Markdown records (drafts flagged) and legacy items, plus ordered series overviews. It drives `/tags`, `/tags/<slug>`, `/series` and `/series/<slug>`, and its static-param helpers emit `__empty__` when there is nothing to build. |
+| `lib/content/search.ts` | `buildSearchIndex()` for `/search-index.json`. It covers section pages, legacy items, every Markdown record (`status` set, body as plain text up to 6000 chars), tag and series pages, and registered demos only. |
+| `src/frameworks/react/components/content/` | `ArticleLayout`, `ContentArticlePage`, `DemoHydrator`, `ContentCard`/`ContentList`, `TagList`, `SeriesNav`, `RelatedContent`, `DraftBanner`; `article.css` (callouts, code, math, bibliography) and KaTeX CSS load only on article routes. |
+
+A section with no Markdown file and no legacy page emits a single `__empty__` param (a 404 page) because static export needs at least one param. Feeds, sitemap and search must skip it.

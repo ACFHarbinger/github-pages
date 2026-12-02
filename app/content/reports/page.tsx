@@ -1,10 +1,10 @@
-'use client';
-
 import React from 'react';
 import Link from 'next/link';
 import { FileText, ExternalLink } from 'lucide-react';
 import SectionHeading from '@/src/frameworks/react/components/ui/SectionHeading';
 import GlassCard from '@/src/frameworks/react/components/ui/GlassCard';
+import ContentList from '@/src/frameworks/react/components/content/ContentList';
+import { getSectionCardItems } from '@/lib/content/listing';
 import pageImage from '@/assets/images/Jinx-League-of-Legends-League-of-Legends-arcane-Netflix-TV-Series-tv-series-video-game-characters-2233556.jpg';
 
 // Note: 'id' matches the keys in page.tsx 'REPORTS_DATA'
@@ -22,6 +22,8 @@ const REPORTS = [
 ];
 
 export default function ReportsIndexPage() {
+  // Markdown reports (app/content/reports/*.md, drafts with a Draft badge), newest first.
+  const markdownReports = getSectionCardItems('reports');
   return (
     <div className="space-y-10 animate-in fade-in duration-500">
       <div className="flex justify-center mb-8">
@@ -39,6 +41,13 @@ export default function ReportsIndexPage() {
         <h1 className="text-4xl font-display font-bold text-slate-900 dark:text-white">Research Reports</h1>
         <p className="text-slate-600 dark:text-slate-400 mt-2">Detailed technical analysis and strategic documents.</p>
       </div>
+
+      {markdownReports.length > 0 ? (
+        <section>
+          <SectionHeading title="Written Reports" icon={<FileText className="text-emerald-500" />} />
+          <ContentList items={markdownReports} />
+        </section>
+      ) : null}
 
       <section>
         <SectionHeading title="Available Reports" icon={<FileText className="text-blue-500" />} />

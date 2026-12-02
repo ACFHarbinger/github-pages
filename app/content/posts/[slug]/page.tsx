@@ -1,4 +1,9 @@
 import React from 'react';
+import type { Metadata } from 'next';
+import { getRecord } from '@/lib/content/loader';
+import { getContentMetadata } from '@/lib/content/metadata';
+import { getSectionStaticParams } from '@/lib/content/routes';
+import ContentArticlePage from '@/src/frameworks/react/components/content/ContentArticlePage';
 import { notFound } from 'next/navigation';
 import Link from 'next/link';
 import { ArrowLeft } from 'lucide-react';
@@ -20,14 +25,19 @@ const POSTS_HTML_MAP: Record<string, string> = {
   'Notes_on_RL_an_Introduction': 'Notes_on_RL_an_Introduction.html',
 };
 
+// Legacy HTML slugs plus every Markdown record in app/content/posts/*.md.
 export async function generateStaticParams() {
-  return Object.keys(POSTS_HTML_MAP).map((slug) => ({
-    slug,
-  }));
+  return getSectionStaticParams('posts', Object.keys(POSTS_HTML_MAP));
+}
+
+export function generateMetadata({ params }: { params: { slug: string } }): Metadata {
+  return getContentMetadata('posts', params.slug);
 }
 
 export default function PostPage({ params }: PostPageProps) {
   const { slug } = params;
+  // Markdown records (app/content/posts/*.md) use the shared article layout.
+  if (getRecord('posts', slug)) return <ContentArticlePage section="posts" slug={slug} />;
   const htmlFileName = POSTS_HTML_MAP[slug];
 
   if (!htmlFileName) {
