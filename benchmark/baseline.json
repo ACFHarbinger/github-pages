@@ -1,0 +1,194 @@
+{
+  "generatedAt": "2026-12-02T16:35:43.162Z",
+  "node": "v26.13.0",
+  "budgets": {
+    "initialJs": 200000,
+    "initialCss": 80000,
+    "homepage": 2000000,
+    "route": 3000000,
+    "largest": 1000000
+  },
+  "totals": {
+    "files": 201,
+    "exportBytes": 40245862,
+    "javascriptBytes": 1791644,
+    "cssBytes": 125172
+  },
+  "responses": [
+    {
+      "path": "/",
+      "status": 200,
+      "bytes": 100689,
+      "milliseconds": 26
+    },
+    {
+      "path": "/content/about/",
+      "status": 200,
+      "bytes": 52245,
+      "milliseconds": 21
+    },
+    {
+      "path": "/content/projects/",
+      "status": 200,
+      "bytes": 64470,
+      "milliseconds": 22
+    },
+    {
+      "path": "/content/reports/",
+      "status": 200,
+      "bytes": 31815,
+      "milliseconds": 22
+    },
+    {
+      "path": "/content/posts/",
+      "status": 200,
+      "bytes": 41974,
+      "milliseconds": 24
+    }
+  ],
+  "largest": [
+    {
+      "path": "_next/static/media/Jinx-League-of-Legends-League-of-Legends-arcane-Netflix-TV-Series-tv-series-video-game-characters-2233556.32c684a7.jpg",
+      "bytes": 20799629
+    },
+    {
+      "path": "docs/IST_UL___MEIC_Thesis___Dissertacao_final__Copy_.pdf",
+      "bytes": 5859855
+    },
+    {
+      "path": "_next/static/media/GcxP4GkXMAAX7az.bc94a3e6.jpeg",
+      "bytes": 4105911
+    },
+    {
+      "path": "_next/static/media/dg7za3r-5c28683b-d2e4-4018-bf8b-eaea55cde631.dadc925f.png",
+      "bytes": 2411007
+    },
+    {
+      "path": "images/workshop_posters/workshop-poster.png",
+      "bytes": 1251749
+    },
+    {
+      "path": "_next/static/chunks/bd904a5c.1379095d7fd24846.js",
+      "bytes": 378032
+    },
+    {
+      "path": "_next/static/chunks/b536a0f1.144ace34ad1658e7.js",
+      "bytes": 339540
+    },
+    {
+      "path": "content/posts/Notes_on_RL_an_Introduction.html",
+      "bytes": 243462
+    },
+    {
+      "path": "_next/static/chunks/fd9d1056-8566061e502b6d96.js",
+      "bytes": 172834
+    },
+    {
+      "path": "_next/static/chunks/framework-f66176bb897dc684.js",
+      "bytes": 139978
+    }
+  ],
+  "checks": {
+    "initialJs": false,
+    "initialCss": false,
+    "homepage": true,
+    "routes": true,
+    "largest": false
+  },
+  "passed": false,
+  "firstLoad": {
+    "$comment": "Per-route first-load sizes (gzip -9 bytes) keyed by app-build-manifest entry. Written by `node benchmark/budgets.mjs --write-baseline`. Every other key in this file is a verbatim copy of the swarm baseline benchmark.",
+    "source": "agent/claude-baseline b286655 (next build, Next 14.2.33); measured on agent/claude-quality before any quality dependency was installed",
+    "metric": {
+      "nextBytes": "page entry JS (what next build prints)",
+      "firstLoadBytes": "page entry + ancestor layout JS",
+      "cssBytes": "page entry + layout CSS"
+    },
+    "entries": {
+      "/_not-found/page": {
+        "route": "/_not-found",
+        "nextBytes": 88441,
+        "firstLoadBytes": 104907,
+        "cssBytes": 13366
+      },
+      "/content/about/page": {
+        "route": "/content/about",
+        "nextBytes": 88204,
+        "firstLoadBytes": 104670,
+        "cssBytes": 13366
+      },
+      "/content/media/page": {
+        "route": "/content/media",
+        "nextBytes": 88169,
+        "firstLoadBytes": 104635,
+        "cssBytes": 13366
+      },
+      "/content/other/[slug]/page": {
+        "route": "/content/other/[slug]",
+        "nextBytes": 97579,
+        "firstLoadBytes": 105343,
+        "cssBytes": 14836
+      },
+      "/content/other/page": {
+        "route": "/content/other",
+        "nextBytes": 98165,
+        "firstLoadBytes": 105929,
+        "cssBytes": 13366
+      },
+      "/content/posts/[slug]/page": {
+        "route": "/content/posts/[slug]",
+        "nextBytes": 97759,
+        "firstLoadBytes": 105523,
+        "cssBytes": 14710
+      },
+      "/content/posts/page": {
+        "route": "/content/posts",
+        "nextBytes": 88186,
+        "firstLoadBytes": 104652,
+        "cssBytes": 13366
+      },
+      "/content/projects/page": {
+        "route": "/content/projects",
+        "nextBytes": 96709,
+        "firstLoadBytes": 104473,
+        "cssBytes": 13366
+      },
+      "/content/reports/[slug]/page": {
+        "route": "/content/reports/[slug]",
+        "nextBytes": 97579,
+        "firstLoadBytes": 105343,
+        "cssBytes": 14836
+      },
+      "/content/reports/page": {
+        "route": "/content/reports",
+        "nextBytes": 98460,
+        "firstLoadBytes": 106224,
+        "cssBytes": 13366
+      },
+      "/content/tools/page": {
+        "route": "/content/tools",
+        "nextBytes": 88208,
+        "firstLoadBytes": 104674,
+        "cssBytes": 13366
+      },
+      "/lab/[id]/page": {
+        "route": "/lab/[id]",
+        "nextBytes": 99244,
+        "firstLoadBytes": 107008,
+        "cssBytes": 13366
+      },
+      "/lab/page": {
+        "route": "/lab",
+        "nextBytes": 96446,
+        "firstLoadBytes": 104210,
+        "cssBytes": 13366
+      },
+      "/page": {
+        "route": "/",
+        "nextBytes": 101689,
+        "firstLoadBytes": 116609,
+        "cssBytes": 13366
+      }
+    }
+  }
+}
