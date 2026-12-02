@@ -5,7 +5,7 @@ import SectionHeading from '../src/frameworks/react/components/ui/SectionHeading
 import Badge from '../src/frameworks/react/components/ui/Badge';
 import { BlogPost, Project } from '../src/interfaces/types';
 import HeroModel from '../src/frameworks/react/components/models/HeroModel';
-import ResearchConstellation from '../src/frameworks/react/components/graph/ResearchConstellation';
+import ResearchMapHero from '../src/frameworks/react/components/three/ResearchMapHero';
 import ConvergenceSimulation from '../src/frameworks/react/components/routes/ConvergenceSimulation';
 import AudioSpectrum from '../src/frameworks/react/components/audio/AudioSpectrum';
 import ResearchShelf from '../src/frameworks/react/components/books/ResearchShelf';
@@ -117,7 +117,7 @@ export default function Home() {
         <HeroModel />
       </section>
 
-      <ResearchConstellation />
+      <ResearchMapHero />
 
       <ConvergenceSimulation />
 
