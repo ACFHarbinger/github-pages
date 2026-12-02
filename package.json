@@ -53,6 +53,7 @@
     "hast-util-to-html": "^9.0.7",
     "hast-util-to-string": "^3.0.1",
     "hastscript": "^9.0.3",
+    "highs": "^1.16.0",
     "katex": "^0.16.47",
     "lucide-react": "^0.383.0",
     "mdast-util-directive": "^3.2.1",
