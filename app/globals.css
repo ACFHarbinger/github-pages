@@ -279,3 +279,12 @@
   background: var(--color-border-strong);
   background-clip: padding-box;
 }
+
+/* /lab/<id>: reserve one viewport of height for the full-mode demo. The
+   interactive demo replaces a short static fallback after hydration and is
+   often taller than the screen; without the reservation the copy below it is
+   pushed down while visible (CLS 0.2-0.65 on every demo page). */
+.lab-demo .demo-embed--full {
+  min-height: 100vh;
+  min-height: 100svh;
+}

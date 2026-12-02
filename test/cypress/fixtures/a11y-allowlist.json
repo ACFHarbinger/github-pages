@@ -70,75 +70,11 @@
       "owner": "content engine / integration"
     },
     {
-      "route": "/lab",
-      "rule": "color-contrast",
-      "target": ".md\\:flex-row > p",
-      "justification": "Shared footer (src/frameworks/react/components/layout/Footer.tsx): copyright line and placeholder href=\"#\" links use slate-500 text that fails 4.5:1 over the /lab page background. Present on agent/claude-baseline; design lane owns the footer and tokens. Keyed on the footer's own selectors so new contrast failures inside demos are still caught.",
-      "owner": "design"
-    },
-    {
-      "route": "/lab",
-      "rule": "color-contrast",
-      "target": ".dark\\:hover\\:text-slate-200.hover\\:text-slate-900[href=\"#\"]:nth-child(1)",
-      "justification": "Shared footer (src/frameworks/react/components/layout/Footer.tsx): copyright line and placeholder href=\"#\" links use slate-500 text that fails 4.5:1 over the /lab page background. Present on agent/claude-baseline; design lane owns the footer and tokens. Keyed on the footer's own selectors so new contrast failures inside demos are still caught.",
-      "owner": "design"
-    },
-    {
-      "route": "/lab",
-      "rule": "color-contrast",
-      "target": ".dark\\:hover\\:text-slate-200.hover\\:text-slate-900[href=\"#\"]:nth-child(2)",
-      "justification": "Shared footer (src/frameworks/react/components/layout/Footer.tsx): copyright line and placeholder href=\"#\" links use slate-500 text that fails 4.5:1 over the /lab page background. Present on agent/claude-baseline; design lane owns the footer and tokens. Keyed on the footer's own selectors so new contrast failures inside demos are still caught.",
-      "owner": "design"
-    },
-    {
-      "route": "/lab",
-      "rule": "color-contrast",
-      "target": ".dark\\:hover\\:text-slate-200.hover\\:text-slate-900[href=\"#\"]:nth-child(3)",
-      "justification": "Shared footer (src/frameworks/react/components/layout/Footer.tsx): copyright line and placeholder href=\"#\" links use slate-500 text that fails 4.5:1 over the /lab page background. Present on agent/claude-baseline; design lane owns the footer and tokens. Keyed on the footer's own selectors so new contrast failures inside demos are still caught.",
-      "owner": "design"
-    },
-    {
-      "route": "/lab/*",
-      "rule": "color-contrast",
-      "target": ".md\\:flex-row > p",
-      "justification": "Shared footer (src/frameworks/react/components/layout/Footer.tsx): copyright line and placeholder href=\"#\" links use slate-500 text that fails 4.5:1 over the /lab page background. Present on agent/claude-baseline; design lane owns the footer and tokens. Keyed on the footer's own selectors so new contrast failures inside demos are still caught.",
-      "owner": "design"
-    },
-    {
-      "route": "/lab/*",
-      "rule": "color-contrast",
-      "target": ".dark\\:hover\\:text-slate-200.hover\\:text-slate-900[href=\"#\"]:nth-child(1)",
-      "justification": "Shared footer (src/frameworks/react/components/layout/Footer.tsx): copyright line and placeholder href=\"#\" links use slate-500 text that fails 4.5:1 over the /lab page background. Present on agent/claude-baseline; design lane owns the footer and tokens. Keyed on the footer's own selectors so new contrast failures inside demos are still caught.",
-      "owner": "design"
-    },
-    {
-      "route": "/lab/*",
-      "rule": "color-contrast",
-      "target": ".dark\\:hover\\:text-slate-200.hover\\:text-slate-900[href=\"#\"]:nth-child(2)",
-      "justification": "Shared footer (src/frameworks/react/components/layout/Footer.tsx): copyright line and placeholder href=\"#\" links use slate-500 text that fails 4.5:1 over the /lab page background. Present on agent/claude-baseline; design lane owns the footer and tokens. Keyed on the footer's own selectors so new contrast failures inside demos are still caught.",
-      "owner": "design"
-    },
-    {
-      "route": "/lab/*",
-      "rule": "color-contrast",
-      "target": ".dark\\:hover\\:text-slate-200.hover\\:text-slate-900[href=\"#\"]:nth-child(3)",
-      "justification": "Shared footer (src/frameworks/react/components/layout/Footer.tsx): copyright line and placeholder href=\"#\" links use slate-500 text that fails 4.5:1 over the /lab page background. Present on agent/claude-baseline; design lane owns the footer and tokens. Keyed on the footer's own selectors so new contrast failures inside demos are still caught.",
-      "owner": "design"
-    },
-    {
       "route": "/content/posts/Attention_Learn_to_Solve_Routing_Problem",
       "rule": "color-contrast",
       "theme": "light",
       "justification": "Legacy post HTML hard-codes link colours (text-blue-500 and inline link styles) tuned for the dark theme; in the light theme they fall below 4.5:1. Targets are positional, so keyed on route + rule + theme. Pre-existing on baseline.",
       "owner": "content engine / design"
-    },
-    {
-      "route": "*",
-      "rule": "color-contrast",
-      "target": ".text-blue-500",
-      "theme": "light",
-      "justification": "Header wordmark (src/frameworks/react/components/layout/Header.tsx: <span class=\"text-blue-500\">ACF</span>): #3b82f6 on the light header is about 3.7:1, below 4.5:1, in the light theme. Pre-existing on baseline, on every page. axe flags it intermittently (it marks the node 'incomplete' while the header's entrance transition runs), so it may log as stale on some runs.",
-      "owner": "design"
     },
     {
       "route": "/content/reports/pcvrp",
