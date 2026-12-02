@@ -1,0 +1,526 @@
+% Optimization foundations: bibliography for the series
+% `optimization-foundations` (convexity, Lagrangian duality and KKT,
+% first-order methods, Newton and quasi-Newton methods, interior-point methods).
+% Every entry was checked against Crossref, arXiv or the publisher's page
+% (title, first author, year) when it was added on 2026-12-02.
+
+% ---------------------------------------------------------------------------
+% Convex analysis and convex optimization (textbooks)
+% ---------------------------------------------------------------------------
+
+@book{boyd2004convex,
+  title     = {Convex Optimization},
+  author    = {Boyd, Stephen and Vandenberghe, Lieven},
+  publisher = {Cambridge University Press},
+  year      = {2004},
+  doi       = {10.1017/CBO9780511804441},
+  url       = {https://web.stanford.edu/~boyd/cvxbook/}
+}
+
+@book{rockafellar1970convex,
+  title     = {Convex Analysis},
+  author    = {Rockafellar, R. Tyrrell},
+  publisher = {Princeton University Press},
+  year      = {1970},
+  doi       = {10.1515/9781400873173}
+}
+
+@article{rockafellar1993lagrange,
+  title   = {Lagrange Multipliers and Optimality},
+  author  = {Rockafellar, R. Tyrrell},
+  journal = {SIAM Review},
+  volume  = {35},
+  number  = {2},
+  pages   = {183--238},
+  year    = {1993},
+  doi     = {10.1137/1035044}
+}
+
+@book{hiriarturruty2001fundamentals,
+  title     = {Fundamentals of Convex Analysis},
+  author    = {Hiriart-Urruty, Jean-Baptiste and Lemar{\'e}chal, Claude},
+  publisher = {Springer},
+  year      = {2001},
+  doi       = {10.1007/978-3-642-56468-0}
+}
+
+@book{nesterov2018lectures,
+  title     = {Lectures on Convex Optimization},
+  author    = {Nesterov, Yurii},
+  publisher = {Springer},
+  series    = {Springer Optimization and Its Applications},
+  edition   = {2},
+  year      = {2018},
+  doi       = {10.1007/978-3-319-91578-4}
+}
+
+@book{bental2001lectures,
+  title     = {Lectures on Modern Convex Optimization: Analysis, Algorithms, and Engineering Applications},
+  author    = {Ben-Tal, Aharon and Nemirovski, Arkadi},
+  publisher = {SIAM},
+  year      = {2001},
+  doi       = {10.1137/1.9780898718829}
+}
+
+@misc{bubeck2015convex,
+  title         = {Convex Optimization: Algorithms and Complexity},
+  author        = {Bubeck, S{\'e}bastien},
+  year          = {2015},
+  eprint        = {1405.4980},
+  archivePrefix = {arXiv},
+  url           = {https://arxiv.org/abs/1405.4980}
+}
+
+@incollection{grant2006disciplined,
+  title     = {Disciplined Convex Programming},
+  author    = {Grant, Michael and Boyd, Stephen and Ye, Yinyu},
+  booktitle = {Global Optimization: From Theory to Implementation},
+  series    = {Nonconvex Optimization and Its Applications},
+  publisher = {Springer},
+  year      = {2006},
+  pages     = {155--210},
+  doi       = {10.1007/0-387-30528-9_7}
+}
+
+@article{diamond2016cvxpy,
+  title         = {{CVXPY}: A Python-Embedded Modeling Language for Convex Optimization},
+  author        = {Diamond, Steven and Boyd, Stephen},
+  journal       = {Journal of Machine Learning Research},
+  volume        = {17},
+  number        = {83},
+  pages         = {1--5},
+  year          = {2016},
+  eprint        = {1603.00943},
+  archivePrefix = {arXiv},
+  url           = {https://arxiv.org/abs/1603.00943}
+}
+
+% ---------------------------------------------------------------------------
+% Nonlinear programming, duality and optimality conditions
+% ---------------------------------------------------------------------------
+
+@book{nocedal2006numerical,
+  title     = {Numerical Optimization},
+  author    = {Nocedal, Jorge and Wright, Stephen J.},
+  publisher = {Springer},
+  series    = {Springer Series in Operations Research and Financial Engineering},
+  edition   = {2},
+  year      = {2006},
+  doi       = {10.1007/978-0-387-40065-5}
+}
+
+@book{bertsekas2016nonlinear,
+  title     = {Nonlinear Programming},
+  author    = {Bertsekas, Dimitri P.},
+  publisher = {Athena Scientific},
+  edition   = {3},
+  year      = {2016},
+  url       = {http://www.athenasc.com/nonlinbook.html}
+}
+
+@book{luenberger2021linear,
+  title     = {Linear and Nonlinear Programming},
+  author    = {Luenberger, David G. and Ye, Yinyu},
+  publisher = {Springer},
+  series    = {International Series in Operations Research \& Management Science},
+  edition   = {5},
+  year      = {2021},
+  doi       = {10.1007/978-3-030-85450-8}
+}
+
+@incollection{karush1939minima,
+  title     = {Minima of Functions of Several Variables with Inequalities as Side Conditions},
+  author    = {Karush, William},
+  booktitle = {Traces and Emergence of Nonlinear Programming},
+  publisher = {Birkh{\"a}user},
+  year      = {1939},
+  note      = {Master's thesis, University of Chicago, 1939; reprinted in Giorgi and Kjeldsen (eds.), 2014},
+  doi       = {10.1007/978-3-0348-0439-4_10}
+}
+
+@incollection{kuhn1951nonlinear,
+  title     = {Nonlinear Programming},
+  author    = {Kuhn, Harold W. and Tucker, Albert W.},
+  booktitle = {Traces and Emergence of Nonlinear Programming},
+  publisher = {Birkh{\"a}user},
+  year      = {1951},
+  note      = {Originally in Proceedings of the Second Berkeley Symposium on Mathematical Statistics and Probability, 1951; reprinted 2014},
+  doi       = {10.1007/978-3-0348-0439-4_11}
+}
+
+@incollection{slater1950lagrange,
+  title     = {Lagrange Multipliers Revisited},
+  author    = {Slater, Morton},
+  booktitle = {Traces and Emergence of Nonlinear Programming},
+  publisher = {Birkh{\"a}user},
+  year      = {1950},
+  note      = {Originally Cowles Commission Discussion Paper Math. 403, 1950; reprinted 2014},
+  doi       = {10.1007/978-3-0348-0439-4_14}
+}
+
+@article{kjeldsen2000contextualized,
+  title   = {A Contextualized Historical Analysis of the {Kuhn--Tucker} Theorem in Nonlinear Programming: The Impact of {World War II}},
+  author  = {Kjeldsen, Tinne Hoff},
+  journal = {Historia Mathematica},
+  volume  = {27},
+  number  = {4},
+  pages   = {331--361},
+  year    = {2000},
+  doi     = {10.1006/hmat.2000.2289}
+}
+
+% ---------------------------------------------------------------------------
+% First-order methods
+% ---------------------------------------------------------------------------
+
+@article{polyak1964some,
+  title   = {Some methods of speeding up the convergence of iteration methods},
+  author  = {Polyak, Boris T.},
+  journal = {USSR Computational Mathematics and Mathematical Physics},
+  volume  = {4},
+  number  = {5},
+  pages   = {1--17},
+  year    = {1964},
+  doi     = {10.1016/0041-5553(64)90137-5}
+}
+
+@article{nesterov1983method,
+  title   = {A method of solving a convex programming problem with convergence rate {$O(1/k^2)$}},
+  author  = {Nesterov, Yurii E.},
+  journal = {Doklady Akademii Nauk SSSR},
+  volume  = {269},
+  number  = {3},
+  pages   = {543--547},
+  year    = {1983},
+  url     = {https://www.mathnet.ru/eng/dan46009}
+}
+
+@inproceedings{sutskever2013importance,
+  title     = {On the importance of initialization and momentum in deep learning},
+  author    = {Sutskever, Ilya and Martens, James and Dahl, George and Hinton, Geoffrey},
+  booktitle = {Proceedings of the 30th International Conference on Machine Learning},
+  series    = {Proceedings of Machine Learning Research},
+  volume    = {28},
+  pages     = {1139--1147},
+  year      = {2013},
+  url       = {https://proceedings.mlr.press/v28/sutskever13.html}
+}
+
+@article{duchi2011adaptive,
+  title   = {Adaptive Subgradient Methods for Online Learning and Stochastic Optimization},
+  author  = {Duchi, John and Hazan, Elad and Singer, Yoram},
+  journal = {Journal of Machine Learning Research},
+  volume  = {12},
+  number  = {61},
+  pages   = {2121--2159},
+  year    = {2011},
+  url     = {https://www.jmlr.org/papers/v12/duchi11a.html}
+}
+
+@misc{hinton2012rmsprop,
+  title  = {Neural Networks for Machine Learning, Lecture 6: Overview of mini-batch gradient descent},
+  author = {Hinton, Geoffrey and Srivastava, Nitish and Swersky, Kevin},
+  year   = {2012},
+  note   = {Lecture 6 slides of the Coursera course Neural Networks for Machine Learning, copy hosted on the University of Toronto CSC321 course page; introduces rmsprop},
+  url    = {https://www.cs.toronto.edu/~tijmen/csc321/slides/lecture_slides_lec6.pdf}
+}
+
+@misc{kingma2014adam,
+  title         = {Adam: A Method for Stochastic Optimization},
+  author        = {Kingma, Diederik P. and Ba, Jimmy},
+  year          = {2014},
+  note          = {Published at ICLR 2015},
+  eprint        = {1412.6980},
+  archivePrefix = {arXiv},
+  url           = {https://arxiv.org/abs/1412.6980}
+}
+
+@misc{loshchilov2017decoupled,
+  title         = {Decoupled Weight Decay Regularization},
+  author        = {Loshchilov, Ilya and Hutter, Frank},
+  year          = {2017},
+  note          = {Published at ICLR 2019},
+  eprint        = {1711.05101},
+  archivePrefix = {arXiv},
+  url           = {https://arxiv.org/abs/1711.05101}
+}
+
+@misc{reddi2018convergence,
+  title         = {On the Convergence of {Adam} and Beyond},
+  author        = {Reddi, Sashank J. and Kale, Satyen and Kumar, Sanjiv},
+  year          = {2018},
+  note          = {Published at ICLR 2018},
+  eprint        = {1904.09237},
+  archivePrefix = {arXiv},
+  url           = {https://arxiv.org/abs/1904.09237}
+}
+
+@article{bottou2018optimization,
+  title         = {Optimization Methods for Large-Scale Machine Learning},
+  author        = {Bottou, L{\'e}on and Curtis, Frank E. and Nocedal, Jorge},
+  journal       = {SIAM Review},
+  volume        = {60},
+  number        = {2},
+  pages         = {223--311},
+  year          = {2018},
+  doi           = {10.1137/16M1080173},
+  eprint        = {1606.04838},
+  archivePrefix = {arXiv}
+}
+
+@article{lessard2016analysis,
+  title         = {Analysis and Design of Optimization Algorithms via Integral Quadratic Constraints},
+  author        = {Lessard, Laurent and Recht, Benjamin and Packard, Andrew},
+  journal       = {SIAM Journal on Optimization},
+  volume        = {26},
+  number        = {1},
+  pages         = {57--95},
+  year          = {2016},
+  doi           = {10.1137/15M1009597},
+  eprint        = {1408.3595},
+  archivePrefix = {arXiv}
+}
+
+@article{goh2017momentum,
+  title   = {Why Momentum Really Works},
+  author  = {Goh, Gabriel},
+  journal = {Distill},
+  year    = {2017},
+  doi     = {10.23915/distill.00006},
+  url     = {https://distill.pub/2017/momentum/}
+}
+
+@misc{ruder2016overview,
+  title         = {An overview of gradient descent optimization algorithms},
+  author        = {Ruder, Sebastian},
+  year          = {2016},
+  eprint        = {1609.04747},
+  archivePrefix = {arXiv},
+  url           = {https://arxiv.org/abs/1609.04747}
+}
+
+% ---------------------------------------------------------------------------
+% Newton and quasi-Newton methods
+% ---------------------------------------------------------------------------
+
+@book{dennis1996numerical,
+  title     = {Numerical Methods for Unconstrained Optimization and Nonlinear Equations},
+  author    = {Dennis, Jr., John E. and Schnabel, Robert B.},
+  publisher = {SIAM},
+  series    = {Classics in Applied Mathematics},
+  year      = {1996},
+  doi       = {10.1137/1.9781611971200}
+}
+
+@article{armijo1966minimization,
+  title   = {Minimization of functions having {Lipschitz} continuous first partial derivatives},
+  author  = {Armijo, Larry},
+  journal = {Pacific Journal of Mathematics},
+  volume  = {16},
+  number  = {1},
+  pages   = {1--3},
+  year    = {1966},
+  doi     = {10.2140/pjm.1966.16.1}
+}
+
+@article{wolfe1969convergence,
+  title   = {Convergence Conditions for Ascent Methods},
+  author  = {Wolfe, Philip},
+  journal = {SIAM Review},
+  volume  = {11},
+  number  = {2},
+  pages   = {226--235},
+  year    = {1969},
+  doi     = {10.1137/1011036}
+}
+
+@article{broyden1970convergence,
+  title   = {The Convergence of a Class of Double-rank Minimization Algorithms 1. General Considerations},
+  author  = {Broyden, Charles G.},
+  journal = {IMA Journal of Applied Mathematics},
+  volume  = {6},
+  number  = {1},
+  pages   = {76--90},
+  year    = {1970},
+  doi     = {10.1093/imamat/6.1.76}
+}
+
+@article{fletcher1970new,
+  title   = {A new approach to variable metric algorithms},
+  author  = {Fletcher, Roger},
+  journal = {The Computer Journal},
+  volume  = {13},
+  number  = {3},
+  pages   = {317--322},
+  year    = {1970},
+  doi     = {10.1093/comjnl/13.3.317}
+}
+
+@article{goldfarb1970family,
+  title   = {A family of variable-metric methods derived by variational means},
+  author  = {Goldfarb, Donald},
+  journal = {Mathematics of Computation},
+  volume  = {24},
+  number  = {109},
+  pages   = {23--26},
+  year    = {1970},
+  doi     = {10.1090/S0025-5718-1970-0258249-6}
+}
+
+@article{shanno1970conditioning,
+  title   = {Conditioning of quasi-{Newton} methods for function minimization},
+  author  = {Shanno, David F.},
+  journal = {Mathematics of Computation},
+  volume  = {24},
+  number  = {111},
+  pages   = {647--656},
+  year    = {1970},
+  doi     = {10.1090/S0025-5718-1970-0274029-X}
+}
+
+@article{nocedal1980updating,
+  title   = {Updating quasi-{Newton} matrices with limited storage},
+  author  = {Nocedal, Jorge},
+  journal = {Mathematics of Computation},
+  volume  = {35},
+  number  = {151},
+  pages   = {773--782},
+  year    = {1980},
+  doi     = {10.1090/S0025-5718-1980-0572855-7}
+}
+
+@article{liu1989limited,
+  title   = {On the limited memory {BFGS} method for large scale optimization},
+  author  = {Liu, Dong C. and Nocedal, Jorge},
+  journal = {Mathematical Programming},
+  volume  = {45},
+  number  = {1--3},
+  pages   = {503--528},
+  year    = {1989},
+  doi     = {10.1007/BF01589116}
+}
+
+@article{byrd1995limited,
+  title   = {A Limited Memory Algorithm for Bound Constrained Optimization},
+  author  = {Byrd, Richard H. and Lu, Peihuang and Nocedal, Jorge and Zhu, Ciyou},
+  journal = {SIAM Journal on Scientific Computing},
+  volume  = {16},
+  number  = {5},
+  pages   = {1190--1208},
+  year    = {1995},
+  doi     = {10.1137/0916069}
+}
+
+@article{virtanen2020scipy,
+  title   = {{SciPy} 1.0: fundamental algorithms for scientific computing in {Python}},
+  author  = {Virtanen, Pauli and Gommers, Ralf and Oliphant, Travis E. and others},
+  journal = {Nature Methods},
+  volume  = {17},
+  pages   = {261--272},
+  year    = {2020},
+  doi     = {10.1038/s41592-019-0686-2}
+}
+
+% ---------------------------------------------------------------------------
+% Linear programming and interior-point methods
+% ---------------------------------------------------------------------------
+
+@book{dantzig1963linear,
+  title     = {Linear Programming and Extensions},
+  author    = {Dantzig, George B.},
+  publisher = {Princeton University Press},
+  year      = {1963},
+  doi       = {10.1515/9781400884179}
+}
+
+@article{karmarkar1984new,
+  title   = {A new polynomial-time algorithm for linear programming},
+  author  = {Karmarkar, Narendra},
+  journal = {Combinatorica},
+  volume  = {4},
+  number  = {4},
+  pages   = {373--395},
+  year    = {1984},
+  doi     = {10.1007/BF02579150}
+}
+
+@article{renegar1988polynomial,
+  title   = {A polynomial-time algorithm, based on {Newton's} method, for linear programming},
+  author  = {Renegar, James},
+  journal = {Mathematical Programming},
+  volume  = {40},
+  number  = {1--3},
+  pages   = {59--93},
+  year    = {1988},
+  doi     = {10.1007/BF01580724}
+}
+
+@incollection{kojima1989primal,
+  title     = {A Primal-Dual Interior Point Algorithm for Linear Programming},
+  author    = {Kojima, Masakazu and Mizuno, Shinji and Yoshise, Akiko},
+  booktitle = {Progress in Mathematical Programming: Interior-Point and Related Methods},
+  publisher = {Springer},
+  pages     = {29--47},
+  year      = {1989},
+  doi       = {10.1007/978-1-4613-9617-8_2}
+}
+
+@article{mehrotra1992implementation,
+  title   = {On the Implementation of a Primal-Dual Interior Point Method},
+  author  = {Mehrotra, Sanjay},
+  journal = {SIAM Journal on Optimization},
+  volume  = {2},
+  number  = {4},
+  pages   = {575--601},
+  year    = {1992},
+  doi     = {10.1137/0802028}
+}
+
+@book{wright1997primal,
+  title     = {Primal-Dual Interior-Point Methods},
+  author    = {Wright, Stephen J.},
+  publisher = {SIAM},
+  year      = {1997},
+  doi       = {10.1137/1.9781611971453}
+}
+
+@book{nesterov1994interior,
+  title     = {Interior-Point Polynomial Algorithms in Convex Programming},
+  author    = {Nesterov, Yurii and Nemirovskii, Arkadii},
+  publisher = {SIAM},
+  series    = {Studies in Applied and Numerical Mathematics},
+  year      = {1994},
+  doi       = {10.1137/1.9781611970791}
+}
+
+@book{fiacco1990nonlinear,
+  title     = {Nonlinear Programming: Sequential Unconstrained Minimization Techniques},
+  author    = {Fiacco, Anthony V. and McCormick, Garth P.},
+  publisher = {SIAM},
+  series    = {Classics in Applied Mathematics},
+  year      = {1990},
+  note      = {Reprint of the 1968 Wiley edition},
+  doi       = {10.1137/1.9781611971316}
+}
+
+@article{gondzio2012interior,
+  title   = {Interior point methods 25 years later},
+  author  = {Gondzio, Jacek},
+  journal = {European Journal of Operational Research},
+  volume  = {218},
+  number  = {3},
+  pages   = {587--601},
+  year    = {2012},
+  doi     = {10.1016/j.ejor.2011.09.017}
+}
+
+@article{spielman2004smoothed,
+  title   = {Smoothed analysis of algorithms: Why the simplex algorithm usually takes polynomial time},
+  author  = {Spielman, Daniel A. and Teng, Shang-Hua},
+  journal = {Journal of the ACM},
+  volume  = {51},
+  number  = {3},
+  pages   = {385--463},
+  year    = {2004},
+  doi     = {10.1145/990308.990310}
+}
