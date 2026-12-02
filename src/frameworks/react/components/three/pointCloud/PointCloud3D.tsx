@@ -19,7 +19,7 @@ import {
 import type { PipelineConfig, PipelineResult, SamplingMethod, ShapeId } from '../../../../../simulations/three/geometry';
 import { cycleId, keyToStep } from '../../../../../simulations/three/selection';
 import { SceneShell } from '../shared/SceneShell';
-import { sceneButtonActiveClass, sceneButtonClass, sceneHintClass, scenePanelClass } from '../shared/sceneUi';
+import { sceneToggleClass, sceneButtonClass, sceneHintClass, scenePanelClass } from '../shared/sceneUi';
 import { PointCloudProjections } from './PointCloudProjections';
 import { PointCloudScene } from './PointCloudScene';
 import type { PointCloudDisplay } from './PointCloudScene';
@@ -275,7 +275,7 @@ export default function PointCloud3D({ mode, preset, params, compute = runPointC
                 key={key}
                 type="button"
                 aria-pressed={display[key]}
-                className={`${sceneButtonClass} ${display[key] ? sceneButtonActiveClass : ''}`}
+                className={sceneToggleClass(display[key])}
                 onClick={() => toggle(key)}
               >
                 {key === 'points' ? 'Points' : key === 'edges' ? edgeLabel : 'Normals'}

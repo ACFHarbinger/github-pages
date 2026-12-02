@@ -21,7 +21,7 @@ import type { EmbeddingSpace } from '../../../../../simulations/three/embeddings
 import { cycleId, keyToStep } from '../../../../../simulations/three/selection';
 import { scenePalette } from '../shared/palette';
 import { SceneShell } from '../shared/SceneShell';
-import { sceneButtonActiveClass, sceneButtonClass, sceneHintClass, scenePanelClass, sceneToolbarClass } from '../shared/sceneUi';
+import { sceneToggleClass, sceneButtonClass, sceneHintClass, scenePanelClass, sceneToolbarClass } from '../shared/sceneUi';
 import { useIsDarkMode } from '../shared/useIsDarkMode';
 import { EmbeddingFallback } from './EmbeddingFallback';
 import { EmbeddingGlyph } from './EmbeddingGlyph';
@@ -208,11 +208,11 @@ export default function EmbeddingSpace3D({ mode, preset, space: spaceProp, headi
         </form>
 
         <div className={sceneToolbarClass} role="group" aria-label="Fly to a cluster">
-          <button type="button" className={`${sceneButtonClass} ${!theme && selectedIndex === null ? sceneButtonActiveClass : ''}`} aria-pressed={!theme && selectedIndex === null} onClick={() => showTheme(null)}>
+          <button type="button" className={sceneToggleClass(!theme && selectedIndex === null)} aria-pressed={!theme && selectedIndex === null} onClick={() => showTheme(null)}>
             Overview
           </button>
           {themes.map((t) => (
-            <button key={t} type="button" className={`${sceneButtonClass} ${theme === t ? sceneButtonActiveClass : ''}`} aria-pressed={theme === t} onClick={() => showTheme(t)}>
+            <button key={t} type="button" className={sceneToggleClass(theme === t)} aria-pressed={theme === t} onClick={() => showTheme(t)}>
               <EmbeddingGlyph theme={t} palette={palette} /> {THEME_LABELS[t]}
             </button>
           ))}

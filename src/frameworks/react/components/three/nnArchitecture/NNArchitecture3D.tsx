@@ -25,7 +25,7 @@ import { cycleId, keyToStep } from '../../../../../simulations/three/selection';
 import { scenePalette } from '../shared/palette';
 import { SceneDataTable } from '../shared/SceneDataTable';
 import { SceneShell } from '../shared/SceneShell';
-import { sceneButtonActiveClass, sceneButtonClass, sceneHintClass, scenePanelClass, sceneToolbarClass } from '../shared/sceneUi';
+import { sceneToggleClass, sceneButtonClass, sceneHintClass, scenePanelClass, sceneToolbarClass } from '../shared/sceneUi';
 import { useIsDarkMode } from '../shared/useIsDarkMode';
 import { FAMILY_ORDER, familyStyle } from './familyStyle';
 import { NNArchitectureScene } from './NNArchitectureScene';
@@ -118,7 +118,7 @@ export default function NNArchitecture3D({ mode, preset, params, headingLevel }:
             key={id}
             type="button"
             aria-pressed={archId === id}
-            className={cx(sceneButtonClass, archId === id && sceneButtonActiveClass)}
+            className={sceneToggleClass(archId === id)}
             onClick={() => chooseArchitecture(id)}
           >
             {SHORT_NAMES[id]}

@@ -27,7 +27,7 @@ import { scenePalette } from './palette';
 import { SceneErrorBoundary } from './SceneErrorBoundary';
 import { SceneRuntimeContext } from './SceneRuntime';
 import type { SceneRuntime } from './SceneRuntime';
-import { SCENE_HEIGHT_CLASS, sceneButtonActiveClass, sceneButtonClass, sceneHintClass, scenePanelClass, sceneToolbarClass } from './sceneUi';
+import { SCENE_HEIGHT_CLASS, sceneToggleClass, sceneButtonClass, sceneHintClass, scenePanelClass, sceneToolbarClass } from './sceneUi';
 import { useCapability } from './useCapability';
 import { useInView } from './useInView';
 import { useIsDarkMode } from './useIsDarkMode';
@@ -393,7 +393,7 @@ export function SceneShell({
           {capability.status === 'ready' && capability.webgl2 && failure === null ? (
             <button
               type="button"
-              className={cx(sceneButtonClass, viewMode === 'list' && sceneButtonActiveClass)}
+              className={sceneToggleClass(viewMode === 'list')}
               aria-pressed={viewMode === 'list'}
               onClick={toggleView}
             >
