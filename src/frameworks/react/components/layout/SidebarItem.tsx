@@ -5,33 +5,42 @@ interface SidebarItemProps {
   href: string;
   icon: React.ReactNode;
   label: string;
-  active: boolean;
+  /** Shorthand for `current="page"`. */
+  active?: boolean;
+  /** aria-current value: `page` for this page, `true` for a parent section. */
+  current?: 'page' | 'true';
   isCollapsed: boolean;
+  prefetch?: boolean;
 }
 
-const SidebarItem: React.FC<SidebarItemProps> = ({ 
-  href, 
-  icon, 
-  label, 
-  active, 
-  isCollapsed 
-}) => {
+/**
+ * Sidebar navigation link. When the sidebar is collapsed the label stays in
+ * the accessibility tree (visually hidden) and doubles as a tooltip.
+ */
+const SidebarItem: React.FC<SidebarItemProps> = ({ href, icon, label, active = false, current, isCollapsed, prefetch }) => {
+  const ariaCurrent = current ?? (active ? 'page' : undefined);
+  const isCurrent = Boolean(ariaCurrent);
+
   return (
-    <Link 
+    <Link
       href={href}
-      className={`flex items-center gap-3 p-3 rounded-lg transition-colors group ${
-        active 
-          ? 'bg-blue-50 text-blue-600 dark:bg-blue-900/20 dark:text-blue-400' 
-          : 'text-slate-500 hover:text-slate-900 dark:text-slate-400 dark:hover:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800'
-      } ${isCollapsed ? 'justify-center' : ''}`}
+      prefetch={prefetch === false ? false : undefined}
+      aria-current={ariaCurrent}
+      title={isCollapsed ? label : undefined}
+      data-active={isCurrent ? '' : undefined}
+      className={`group relative flex min-h-11 items-center gap-3 rounded-lg px-3 text-[0.94rem] transition-colors ${
+        isCollapsed ? 'justify-center' : ''
+      } ${
+        isCurrent
+          ? 'bg-accent-soft font-semibold text-accent'
+          : 'font-medium text-muted hover:bg-sunken hover:text-ink'
+      }`}
     >
-      <div className={`transition-colors ${active ? 'text-blue-600 dark:text-blue-400' : 'group-hover:text-slate-900 dark:group-hover:text-slate-200'}`}>
+      {isCurrent ? <span aria-hidden="true" className="absolute inset-y-2 left-0 w-[3px] rounded-full bg-accent" /> : null}
+      <span aria-hidden="true" className={`flex shrink-0 ${isCurrent ? 'text-accent' : 'text-subtle group-hover:text-ink'}`}>
         {icon}
-      </div>
-      
-      {!isCollapsed && (
-        <span className="font-medium truncate">{label}</span>
-      )}
+      </span>
+      <span className={isCollapsed ? 'sr-only' : 'truncate'}>{label}</span>
     </Link>
   );
 };

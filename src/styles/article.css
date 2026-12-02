@@ -1,0 +1,280 @@
+/*
+ * Long-form article typography
+ * ============================
+ * Wrap rendered Markdown in `<div class="prose-article">` (content engine,
+ * lane 2). Legacy HTML posts keep `.post-container` (src/styles/content.css),
+ * which shares the same reading metrics.
+ *
+ * Rhythm: serif body at 1.125rem / 1.72 on a ~68ch measure; sans headings in a
+ * major-third scale; code and math sized relative to the body so they sit on
+ * the same line height; anything wider than the measure (code, display math,
+ * tables) scrolls inside its own box instead of the page.
+ */
+
+.prose-article {
+  --prose-gap: 1.15em;
+  max-width: var(--measure);
+  color: var(--color-text);
+  font-family: var(--font-family-reading);
+  font-size: var(--reading-size);
+  font-optical-sizing: auto;
+  line-height: var(--reading-leading);
+  overflow-wrap: break-word;
+  hanging-punctuation: first allow-end;
+  text-wrap: pretty;
+}
+
+@media (max-width: 640px) {
+  .prose-article {
+    --reading-size: 1.0625rem;
+    --reading-leading: 1.68;
+  }
+}
+
+.prose-article > * + * {
+  margin-top: var(--prose-gap);
+}
+
+/* Headings: sans, tight, with more space above than below. */
+.prose-article :is(h2, h3, h4, h5, h6) {
+  color: var(--color-text);
+  font-family: var(--font-family-sans);
+  font-weight: 700;
+  line-height: 1.22;
+  letter-spacing: -0.01em;
+  text-wrap: balance;
+  scroll-margin-top: calc(var(--header-height) + 1rem);
+}
+.prose-article h2 {
+  margin-top: 2.1em;
+  margin-bottom: -0.35em;
+  font-size: 1.62em;
+  font-stretch: 108%;
+}
+.prose-article h3 {
+  margin-top: 1.8em;
+  margin-bottom: -0.45em;
+  font-size: 1.3em;
+}
+.prose-article :is(h4, h5, h6) {
+  margin-top: 1.6em;
+  margin-bottom: -0.6em;
+  font-size: 1em;
+}
+.prose-article :is(h2, h3, h4) a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.prose-article p {
+  margin-bottom: 0;
+}
+
+.prose-article a {
+  color: var(--color-accent);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.18em;
+  text-decoration-color: rgb(var(--rgb-accent) / 0.45);
+}
+.prose-article a:hover {
+  text-decoration-color: currentColor;
+}
+
+.prose-article strong {
+  font-weight: 650;
+}
+
+.prose-article :is(ul, ol) {
+  padding-left: 1.4em;
+}
+.prose-article ul {
+  list-style: disc;
+}
+.prose-article ol {
+  list-style: decimal;
+}
+.prose-article li + li {
+  margin-top: 0.35em;
+}
+.prose-article li > :is(ul, ol) {
+  margin-top: 0.35em;
+}
+.prose-article li::marker {
+  color: var(--color-subtle);
+}
+.prose-article li:has(> input[type='checkbox']) {
+  list-style: none;
+  margin-left: -1.4em;
+}
+
+.prose-article blockquote {
+  padding-left: 1.1em;
+  border-left: 3px solid var(--color-border-strong);
+  color: var(--color-muted);
+  font-style: italic;
+}
+
+.prose-article hr {
+  margin: 2.5em auto;
+  width: 30%;
+  border: 0;
+  border-top: 1px solid var(--color-border);
+}
+
+/* Figures and images. */
+.prose-article img,
+.prose-article svg {
+  max-width: 100%;
+  height: auto;
+}
+.prose-article figure {
+  margin-top: 1.8em;
+  margin-bottom: 1.8em;
+}
+.prose-article figcaption {
+  margin-top: 0.6em;
+  color: var(--color-muted);
+  font-family: var(--font-family-sans);
+  font-size: 0.82em;
+  line-height: 1.5;
+}
+
+/* Inline code. */
+.prose-article :not(pre) > code {
+  padding: 0.12em 0.36em;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  background: var(--color-sunken);
+  font-size: 0.84em;
+  overflow-wrap: anywhere;
+}
+
+/* Code blocks, including rehype-pretty-code figures. */
+.prose-article pre {
+  overflow-x: auto;
+  max-width: 100%;
+  padding: 1em 1.15em;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  background: var(--color-sunken);
+  font-size: 0.82em;
+  line-height: 1.65;
+  tab-size: 2;
+  -webkit-overflow-scrolling: touch;
+}
+.prose-article pre code {
+  display: grid;
+  min-width: max-content;
+  background: none;
+  border: 0;
+  padding: 0;
+  font-size: inherit;
+}
+.prose-article [data-rehype-pretty-code-figure] {
+  margin-top: 1.5em;
+  margin-bottom: 1.5em;
+}
+.prose-article [data-rehype-pretty-code-title] {
+  display: inline-block;
+  margin-bottom: -1px;
+  padding: 0.3em 0.9em;
+  border: 1px solid var(--color-border);
+  border-bottom: 0;
+  border-radius: var(--radius-md) var(--radius-md) 0 0;
+  background: var(--color-surface);
+  color: var(--color-muted);
+  font-family: var(--font-family-mono);
+  font-size: 0.75em;
+}
+.prose-article [data-rehype-pretty-code-title] + pre {
+  border-top-left-radius: 0;
+}
+.prose-article [data-highlighted-line] {
+  background: rgb(var(--rgb-accent) / 0.1);
+  box-shadow: inset 2px 0 0 var(--color-accent);
+}
+/* Shiki dual themes: light colours by default, dark ones under .dark. */
+.prose-article [data-rehype-pretty-code-figure] code[data-theme*=' '] span {
+  color: var(--shiki-light);
+}
+.dark .prose-article [data-rehype-pretty-code-figure] code[data-theme*=' '] span {
+  color: var(--shiki-dark);
+}
+
+/* Math (KaTeX). Inline math tracks the serif x-height; display math scrolls. */
+.prose-article .katex {
+  font-size: 1.06em;
+  text-rendering: auto;
+}
+.prose-article .katex-display {
+  margin: 1.4em 0;
+  padding: 0.3em 0.1em;
+  overflow-x: auto;
+  overflow-y: hidden;
+  -webkit-overflow-scrolling: touch;
+}
+.prose-article .katex-display > .katex {
+  font-size: 1.12em;
+  white-space: nowrap;
+}
+
+/* Tables scroll horizontally inside the measure. */
+.prose-article table {
+  display: block;
+  overflow-x: auto;
+  max-width: 100%;
+  border-collapse: collapse;
+  font-family: var(--font-family-sans);
+  font-size: 0.86em;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.45;
+}
+.prose-article :is(th, td) {
+  padding: 0.55em 0.8em;
+  border-bottom: 1px solid var(--color-border);
+  text-align: left;
+  vertical-align: top;
+}
+.prose-article th {
+  border-bottom-color: var(--color-border-strong);
+  font-weight: 650;
+}
+
+/* Footnotes (GFM). */
+.prose-article :is(.footnotes, section[data-footnotes]) {
+  margin-top: 3em;
+  padding-top: 1.2em;
+  border-top: 1px solid var(--color-border);
+  color: var(--color-muted);
+  font-size: 0.86em;
+}
+.prose-article sup a,
+.prose-article a[data-footnote-ref] {
+  text-decoration: none;
+}
+
+/* Callouts: GitHub alert syntax, whichever class convention the renderer emits. */
+.prose-article :is(.callout, .markdown-alert) {
+  --callout: var(--color-accent);
+  padding: 0.9em 1.1em;
+  border: 1px solid var(--color-border);
+  border-left: 3px solid var(--callout);
+  border-radius: var(--radius-md);
+  background: var(--color-surface);
+  font-size: 0.95em;
+}
+.prose-article :is(.callout, .markdown-alert) > * + * {
+  margin-top: 0.6em;
+}
+.prose-article :is(.callout-title, .markdown-alert-title) {
+  color: var(--callout);
+  font-family: var(--font-family-sans);
+  font-size: 0.88em;
+  font-weight: 700;
+}
+.prose-article :is(.callout-tip, .markdown-alert-tip) { --callout: var(--color-success); }
+.prose-article :is(.callout-important, .markdown-alert-important, .callout-theorem, .callout-definition) { --callout: var(--color-chart-7); }
+.prose-article :is(.callout-warning, .markdown-alert-warning) { --callout: var(--color-warning); }
+.prose-article :is(.callout-caution, .markdown-alert-caution) { --callout: var(--color-danger); }
+.prose-article :is(.callout-proof, .callout-example) { --callout: var(--color-muted); }

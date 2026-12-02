@@ -4,21 +4,24 @@ import GlassCard from '../src/frameworks/react/components/ui/GlassCard';
 import SectionHeading from '../src/frameworks/react/components/ui/SectionHeading';
 import Badge from '../src/frameworks/react/components/ui/Badge';
 import { BlogPost, Project } from '../src/interfaces/types';
-import HeroModel from '../src/frameworks/react/components/models/HeroModel';
 import ResearchMapHero from '../src/frameworks/react/components/three/ResearchMapHero';
 import ConvergenceSimulation from '../src/frameworks/react/components/routes/ConvergenceSimulation';
-import AudioSpectrum from '../src/frameworks/react/components/audio/AudioSpectrum';
 import ResearchShelf from '../src/frameworks/react/components/books/ResearchShelf';
-import FleetRouteCanvas from '../src/frameworks/react/components/canvas/FleetRouteCanvas';
 import PrototypeCard from '../src/frameworks/react/components/games/PrototypeCard';
 import MediaMosaic from '../src/frameworks/react/components/image/MediaMosaic';
-import FleetRouteMap from '../src/frameworks/react/components/maps/FleetRouteMap';
-import MediaReel from '../src/frameworks/react/components/video/MediaReel';
-import { StarfieldWrapper } from '../src/frameworks/astro/components/StarfieldWrapper';
-import { AureliaWrapper } from '../src/frameworks/aurelia/components/AureliaWrapper';
-import { WebGPUExperiment } from '../src/frameworks/react/components/canvas/WebGPUExperiment';
-import { WebXRExperiment } from '../src/frameworks/react/components/canvas/WebXRExperiment';
-import { GaussianSplatGallery } from '../src/frameworks/react/components/models/GaussianSplatGallery';
+// Heavy or below-the-fold islands load after they scroll into view (see HomeIslands).
+import {
+  AudioSpectrumIsland,
+  AureliaIsland,
+  FleetRouteCanvasIsland,
+  FleetRouteMapIsland,
+  GaussianSplatGalleryIsland,
+  HeroModelIsland,
+  MediaReelIsland,
+  StarfieldIsland,
+  WebGPUExperimentIsland,
+  WebXRExperimentIsland,
+} from './_home/HomeIslands';
 
 /**
  * Mock Data
@@ -114,7 +117,7 @@ export default function Home() {
             <div><dt>Teaching</dt><dd>IST</dd></div>
           </dl>
         </div>
-        <HeroModel />
+        <HeroModelIsland />
       </section>
 
       <ResearchMapHero />
@@ -124,28 +127,30 @@ export default function Home() {
       <section className="mb-20" aria-labelledby="field-notes-title">
         <div className="mb-8"><p className="hero-kicker">Field notes</p><h2 id="field-notes-title" className="mt-2 text-3xl font-black text-slate-900 dark:text-white">Research, play, and the things that keep me curious.</h2></div>
         <div className="grid gap-6 lg:grid-cols-2">
-          <FleetRouteMap />
-          <FleetRouteCanvas />
-          <AudioSpectrum />
+          <FleetRouteMapIsland />
+          <FleetRouteCanvasIsland />
+          <AudioSpectrumIsland />
           <PrototypeCard />
           <ResearchShelf />
           <MediaMosaic />
           <div className="lg:col-span-2">
-            <WebGPUExperiment />
+            <WebGPUExperimentIsland />
           </div>
           <div className="lg:col-span-2">
-            <GaussianSplatGallery />
+            <GaussianSplatGalleryIsland />
           </div>
           <div className="lg:col-span-2">
-            <WebXRExperiment />
+            <WebXRExperimentIsland />
           </div>
           <div className="lg:col-span-2">
-            <StarfieldWrapper />
+            <StarfieldIsland />
           </div>
           <div className="lg:col-span-2">
-            <AureliaWrapper />
+            <AureliaIsland />
           </div>
-          <div className="lg:col-span-2"><MediaReel /></div>
+          <div className="lg:col-span-2">
+            <MediaReelIsland />
+          </div>
         </div>
       </section>
 

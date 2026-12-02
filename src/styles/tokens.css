@@ -1,0 +1,159 @@
+/*
+ * Design tokens
+ * =============
+ * Semantic colour, type and chart tokens for light and dark themes.
+ *
+ * Two forms of every semantic colour exist:
+ *   --rgb-<name>    space-separated RGB channels, used by Tailwind so opacity
+ *                   modifiers work (`bg-surface/80`).
+ *   --color-<name>  a complete colour, for plain CSS, inline SVG and canvas
+ *                   (`fill: var(--color-accent)`).
+ *
+ * The theme is chosen by the `dark` class on <html>, set before first paint by
+ * the inline script in app/layout.tsx (stored choice, else prefers-color-scheme).
+ *
+ * Chart colours (--color-chart-1..8) are a categorical palette in a fixed
+ * order: assign slots in sequence and never cycle them. They were validated
+ * with the dataviz palette checker against the light surface (#ffffff, page
+ * #f4f6f9) and the dark surface (#101827, page #0a0f1a): lightness band, chroma
+ * floor, adjacent-pair CVD separation (worst dE 11.3 light / 10.1 dark),
+ * normal-vision floor and >= 3:1 contrast all pass in both modes. For scatter,
+ * maps and small multiples (any pair can touch) use at most the first three
+ * slots and fold the rest into "Other".
+ */
+
+:root,
+.light {
+  color-scheme: light;
+
+  /* Surfaces: page, card, raised (menus, dialogs, popovers). */
+  --rgb-bg: 244 246 249;
+  --rgb-surface: 255 255 255;
+  --rgb-elevated: 255 255 255;
+  --rgb-sunken: 233 237 243;
+
+  /* Text. */
+  --rgb-text: 17 26 43;
+  --rgb-muted: 74 87 107;
+  --rgb-subtle: 107 120 140;
+
+  /* Hairlines. */
+  --rgb-border: 201 210 222;
+  --rgb-border-strong: 160 173 192;
+
+  /* Blueprint blue: links, the current page, primary actions. */
+  --rgb-accent: 11 92 173;
+  --rgb-accent-soft: 225 236 250;
+  --rgb-accent-contrast: 255 255 255;
+  --rgb-focus: 26 95 208;
+
+  /* Status (text-safe on surface; pair with an icon or label). */
+  --rgb-success: 19 117 58;
+  --rgb-warning: 143 84 0;
+  --rgb-danger: 184 35 42;
+
+  --color-chart-1: #2471d6;
+  --color-chart-2: #d95a1c;
+  --color-chart-3: #00897a;
+  --color-chart-4: #a87300;
+  --color-chart-5: #d0457f;
+  --color-chart-6: #1f7a1f;
+  --color-chart-7: #6a4ce2;
+  --color-chart-8: #d63a3b;
+  --color-chart-grid: #e4e8ee;
+  --color-chart-axis: #a0adc0;
+
+  --shadow-elevated: 0 1px 2px rgb(17 26 43 / 0.06), 0 12px 32px -8px rgb(17 26 43 / 0.18);
+}
+
+.dark {
+  color-scheme: dark;
+
+  --rgb-bg: 10 15 26;
+  --rgb-surface: 16 24 39;
+  --rgb-elevated: 23 34 53;
+  --rgb-sunken: 7 11 19;
+
+  --rgb-text: 231 236 244;
+  --rgb-muted: 154 167 187;
+  --rgb-subtle: 120 134 156;
+
+  --rgb-border: 42 55 80;
+  --rgb-border-strong: 66 82 112;
+
+  --rgb-accent: 114 180 255;
+  --rgb-accent-soft: 20 40 70;
+  --rgb-accent-contrast: 6 16 31;
+  --rgb-focus: 140 196 255;
+
+  --rgb-success: 74 222 128;
+  --rgb-warning: 251 191 36;
+  --rgb-danger: 248 113 113;
+
+  --color-chart-1: #338ced;
+  --color-chart-2: #e76624;
+  --color-chart-3: #00a888;
+  --color-chart-4: #d28e05;
+  --color-chart-5: #e24d8b;
+  --color-chart-6: #0aac23;
+  --color-chart-7: #9887ef;
+  --color-chart-8: #eb6263;
+  --color-chart-grid: #1f2a3e;
+  --color-chart-axis: #4a5a78;
+
+  --shadow-elevated: 0 1px 2px rgb(0 0 0 / 0.4), 0 16px 40px -8px rgb(0 0 0 / 0.6);
+}
+
+/* Complete colours, recomputed wherever the channels change. */
+:root,
+.light,
+.dark {
+  --color-bg: rgb(var(--rgb-bg));
+  --color-surface: rgb(var(--rgb-surface));
+  --color-elevated: rgb(var(--rgb-elevated));
+  --color-sunken: rgb(var(--rgb-sunken));
+  --color-text: rgb(var(--rgb-text));
+  --color-muted: rgb(var(--rgb-muted));
+  --color-subtle: rgb(var(--rgb-subtle));
+  --color-border: rgb(var(--rgb-border));
+  --color-border-strong: rgb(var(--rgb-border-strong));
+  --color-accent: rgb(var(--rgb-accent));
+  --color-accent-soft: rgb(var(--rgb-accent-soft));
+  --color-accent-contrast: rgb(var(--rgb-accent-contrast));
+  --color-focus: rgb(var(--rgb-focus));
+  --color-success: rgb(var(--rgb-success));
+  --color-warning: rgb(var(--rgb-warning));
+  --color-danger: rgb(var(--rgb-danger));
+}
+
+/*
+ * Type scale (major third, 1.25) and long-form reading metrics.
+ * Families come from next/font CSS variables set on <html> in app/layout.tsx.
+ */
+:root {
+  --font-family-sans: var(--font-sans, 'Archivo'), ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-family-display: var(--font-sans, 'Archivo'), ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-family-reading: var(--font-reading, 'Source Serif 4'), 'Iowan Old Style', 'Palatino Linotype', Georgia, serif;
+  --font-family-mono: var(--font-mono, 'JetBrains Mono'), ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace;
+
+  /* Display width for the expanded Archivo cut (wdth axis 62-125). */
+  --display-stretch: 116%;
+
+  --step--1: 0.8rem;
+  --step-0: 1rem;
+  --step-1: 1.25rem;
+  --step-2: 1.5625rem;
+  --step-3: 1.953rem;
+  --step-4: 2.441rem;
+  --step-5: clamp(2.441rem, 1.6rem + 3.2vw, 3.815rem);
+
+  --measure: 68ch;
+  --reading-size: 1.125rem;
+  --reading-leading: 1.72;
+
+  --radius-sm: 0.375rem;
+  --radius-md: 0.625rem;
+  --radius-lg: 1rem;
+
+  --header-height: 4rem;
+}

@@ -1,137 +1,112 @@
+'use client';
+
 import React from 'react';
 import Link from 'next/link';
-import { Home, User, PenTool, Code, Tv, Github, Twitter, Linkedin, Moon, Sun, Wrench, ChevronLeft, FileText, Folder } from 'lucide-react';
+import { ChevronLeft, Github } from 'lucide-react';
 import SidebarItem from './SidebarItem';
+import SearchButton from '../command/SearchButton';
+import { NAV_GROUPS, ariaCurrentFor, getActiveHref } from './navigation';
 import profilePic from '@/assets/images/23041868.jpeg';
 
 interface SidebarProps {
-  activeSection: string;
-  darkMode: boolean;
-  toggleTheme: () => void;
+  /** Current route (without basePath); drives aria-current. */
+  pathname?: string | null;
   isCollapsed: boolean;
   toggleCollapse: () => void;
 }
 
-// Update NAV_ITEMS to include Reports
-const NAV_ITEMS = [
-  { href: '/', label: 'Home', icon: <Home size={20} />, slug: 'home' },
-  { href: '/content/about', label: 'About', icon: <User size={20} />, slug: 'about' },
-  { href: '/content/projects', label: 'Projects', icon: <Code size={20} />, slug: 'projects' },
-  { href: '/content/reports', label: 'Reports', icon: <FileText size={20} />, slug: 'reports' },
-  { href: '/content/tools', label: 'Tools', icon: <Wrench size={20} />, slug: 'tools' },
-  { href: '/content/posts', label: 'Posts', icon: <PenTool size={20} />, slug: 'posts' },
-  { href: '/content/media', label: 'Media', icon: <Tv size={20} />, slug: 'media' },
-  { href: '/content/other', label: 'Other', icon: <Folder size={20} />, slug: 'other' },
-];
-
-const Sidebar: React.FC<SidebarProps> = ({
-  activeSection,
-  darkMode,
-  toggleTheme,
-  isCollapsed,
-  toggleCollapse
-}) => {
-
-  const sidebarWidthClass = isCollapsed ? 'w-20' : 'w-72';
-  const hPaddingClass = isCollapsed ? 'px-4' : 'px-8';
-  const ptClass = isCollapsed ? 'pt-4' : 'pt-8';
-  const pbClass = isCollapsed ? 'pb-14' : 'pb-16';
-
-  // Base Path Logic for Social Links
-  const rawBasePath = process.env.NEXT_PUBLIC_BASE_PATH || '';
-  const basePath = rawBasePath.endsWith('/') && rawBasePath.length > 1
-    ? rawBasePath.slice(0, -1)
-    : rawBasePath;
+/**
+ * Desktop navigation (`lg` and up). Sticky below the header, scrolls on its
+ * own when taller than the viewport, and collapses to an icon rail.
+ */
+const Sidebar: React.FC<SidebarProps> = ({ pathname = null, isCollapsed, toggleCollapse }) => {
+  const activeHref = getActiveHref(pathname);
 
   return (
-    // h-screen sticky top-0 overflow-y-auto is necessary to enable internal scrolling
-    <aside className={`hidden lg:flex flex-col ${sidebarWidthClass} h-screen sticky top-0 overflow-y-auto border-r border-slate-200 dark:border-slate-800 bg-white/50 dark:bg-slate-900/50 backdrop-blur-xl ${hPaddingClass} transition-all duration-300 ease-in-out relative`}>
-
-      {/* Collapse Toggle Button */}
-      <button
-        onClick={toggleCollapse}
-        className={`absolute top-4 -right-3 z-10 p-1 rounded-full bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 hover:bg-slate-200 dark:hover:bg-slate-700 transition-colors hidden lg:block`}
-        aria-label={isCollapsed ? "Expand Sidebar" : "Collapse Sidebar"}
-      >
-        <ChevronLeft size={16} className={`transition-transform duration-300 ${isCollapsed ? 'rotate-180' : ''}`} />
-      </button>
-
-      {/* Applied top padding here */}
-      <div className={ptClass}>
-        {/* Profile / Header Section */}
-        <div>
-          <div className={`relative rounded-full overflow-hidden shadow-lg ring-4 ring-white dark:ring-slate-800 transition-all duration-300 mb-4 bg-slate-200 dark:bg-slate-700 ${isCollapsed ? 'h-12 w-12' : 'h-20 w-20'}`}>
-            <img
-              src={profilePic.src}
-              alt="ACFHarbinger"
-              className="h-full w-full object-cover"
-            />
+    <aside
+      aria-label="Sidebar"
+      className={`sticky top-header flex h-[calc(100vh-var(--header-height))] flex-col overflow-y-auto overscroll-contain border-r border-line transition-[width] duration-200 ease-out motion-reduce:transition-none ${
+        isCollapsed ? 'w-[4.75rem] px-2.5' : 'w-64 px-4'
+      }`}
+    >
+      <div className={`flex items-center gap-3 pt-6 ${isCollapsed ? 'justify-center' : ''}`}>
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img
+          src={profilePic.src}
+          width={isCollapsed ? 40 : 48}
+          height={isCollapsed ? 40 : 48}
+          alt={isCollapsed ? 'ACFHarbinger' : ''}
+          className={`shrink-0 rounded-full border border-line object-cover ${isCollapsed ? 'h-10 w-10' : 'h-12 w-12'}`}
+        />
+        {!isCollapsed && (
+          <div className="min-w-0">
+            <Link href="/" className="block truncate font-display text-base font-bold text-ink hover:text-accent">
+              ACFHarbinger
+            </Link>
+            <p className="text-sm text-muted">Scientist &amp; Engineer</p>
+            <p className="text-xs text-subtle">CSE &amp; Math</p>
           </div>
-
-          {!isCollapsed && (
-            <>
-              <Link href="/" className="font-bold text-xl text-slate-900 dark:text-white flex items-center gap-2">
-                <span className="text-blue-500">ACF</span>
-                <span>Harbinger</span>
-              </Link>
-              <p className="text-sm text-slate-500 dark:text-slate-400 mt-1 font-medium dark:text-white">Scientist & Engineer</p>
-              <p className="text-xs text-slate-400 mt-2 uppercase tracking-wider dark:text-white">CSE & Math</p>
-            </>
-          )}
-        </div>
-
-        {/* Navigation Section */}
-        <nav className="space-y-2 mt-8">
-          {NAV_ITEMS.map(item => (
-            <SidebarItem
-              key={item.slug}
-              href={item.href}
-              icon={item.icon}
-              label={item.label}
-              active={activeSection === item.slug}
-              isCollapsed={isCollapsed}
-            />
-          ))}
-        </nav>
+        )}
       </div>
 
-      {/* This empty div with flex-grow consumes all available vertical space, pushing the social links to the bottom. */}
+      <div className="mt-6">
+        <SearchButton variant={isCollapsed ? 'compact' : 'full'} className={isCollapsed ? 'w-full px-0' : 'w-full justify-start'} />
+      </div>
+
+      <nav aria-label="Main" className="mt-4 pb-4">
+        {NAV_GROUPS.map((group) => (
+          <div key={group.id} className="mt-4 first:mt-0">
+            {group.label ? (
+              isCollapsed ? (
+                <hr className="mx-2 mb-3 border-line" />
+              ) : (
+                <p id={`sidebar-nav-${group.id}`} className="px-3 pb-1.5 text-xs font-semibold text-subtle">
+                  {group.label}
+                </p>
+              )
+            ) : null}
+            <ul aria-labelledby={group.label && !isCollapsed ? `sidebar-nav-${group.id}` : undefined} className="grid gap-0.5">
+              {group.items.map((item) => {
+                const Icon = item.icon;
+                return (
+                  <li key={item.href}>
+                    <SidebarItem
+                      href={item.href}
+                      icon={<Icon size={19} />}
+                      label={item.label}
+                      current={ariaCurrentFor(item.href, pathname, activeHref)}
+                      isCollapsed={isCollapsed}
+                      prefetch={item.prefetch}
+                    />
+                  </li>
+                );
+              })}
+            </ul>
+          </div>
+        ))}
+      </nav>
+
       <div className="flex-grow" />
 
-      {/* Social Links Section (Pinned to the bottom) */}
-      <div className={pbClass}>
-        <div className={`${isCollapsed ? 'grid grid-cols-1 gap-y-3 justify-items-center w-full' : 'flex justify-center space-x-4'} text-slate-400`}>
-
-          <a
-            href="https://github.com/acfharbinger"
-            target="_blank"
-            rel="noopener noreferrer"
-            className={`hover:text-slate-900 dark:hover:text-white transition-colors flex items-center justify-center ${isCollapsed ? 'p-2 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800' : 'p-1'}`}
-            aria-label="Github">
-            <Github size={20} />
-          </a>
-
-          <a
-            href="#"
-            className={`hover:text-blue-400 transition-colors flex items-center justify-center ${isCollapsed ? 'p-2 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800' : 'p-1'}`}
-            aria-label="Twitter">
-            <Twitter size={20} />
-          </a>
-
-          <a
-            href="#"
-            className={`hover:text-blue-600 transition-colors flex items-center justify-center ${isCollapsed ? 'p-2 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800' : 'p-1'}`}
-            aria-label="LinkedIn">
-            <Linkedin size={20} />
-          </a>
-
-          <button
-            onClick={toggleTheme}
-            className={`hover:text-yellow-500 transition-colors flex items-center justify-center border-0 focus:outline-none ${isCollapsed ? 'p-2 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800' : 'p-1'}`}
-            aria-label="Toggle Dark Mode">
-            {darkMode ? <Sun size={20} /> : <Moon size={20} />}
-          </button>
-        </div>
+      <div className={`flex items-center gap-1 border-t border-line py-3 ${isCollapsed ? 'flex-col' : 'justify-between'}`}>
+        <a
+          href="https://github.com/acfharbinger"
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label="GitHub profile (opens in a new tab)"
+          className="inline-flex h-11 w-11 items-center justify-center rounded-lg text-muted transition-colors hover:bg-sunken hover:text-ink"
+        >
+          <Github size={19} aria-hidden="true" />
+        </a>
+        <button
+          type="button"
+          onClick={toggleCollapse}
+          aria-label={isCollapsed ? 'Expand Sidebar' : 'Collapse Sidebar'}
+          aria-expanded={!isCollapsed}
+          className="inline-flex h-11 w-11 items-center justify-center rounded-lg text-muted transition-colors hover:bg-sunken hover:text-ink"
+        >
+          <ChevronLeft size={18} aria-hidden="true" className={`transition-transform duration-200 motion-reduce:transition-none ${isCollapsed ? 'rotate-180' : ''}`} />
+        </button>
       </div>
     </aside>
   );

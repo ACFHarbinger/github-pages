@@ -40,7 +40,7 @@ describe('ClientLayoutWrapper integration', () => {
         expect(screen.getByText(/All rights reserved/)).toBeInTheDocument();
     });
 
-    it('toggling the theme in the Header updates the Footer icon and persists to localStorage', async () => {
+    it('toggling the theme in the Header persists the explicit choice to localStorage', async () => {
         const user = userEvent.setup();
         render(
             <ClientLayoutWrapper>
@@ -48,13 +48,16 @@ describe('ClientLayoutWrapper integration', () => {
             </ClientLayoutWrapper>
         );
 
-        // Starts dark by default (no stored theme).
-        expect(window.localStorage.getItem('theme')).toBe('dark');
+        // No stored choice and no matchMedia in jsdom: resolves to dark, and
+        // nothing is persisted until the visitor chooses.
+        expect(document.documentElement.classList.contains('dark')).toBe(true);
+        expect(window.localStorage.getItem('theme')).toBeNull();
 
         const headerToggle = screen.getByLabelText('Toggle theme');
         await user.click(headerToggle);
 
         expect(window.localStorage.getItem('theme')).toBe('light');
+        expect(document.documentElement.classList.contains('dark')).toBe(false);
     });
 
     it('reads a previously stored light theme on mount', () => {
