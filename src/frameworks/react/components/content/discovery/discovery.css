@@ -1,0 +1,173 @@
+/* Tags and series pages (app/tags/**, app/series/**). Loaded only there. */
+
+/* ---------- Tag index ---------- */
+
+.tag-index {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.5rem 1.25rem;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.tag-index__link {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 0.35rem;
+  border-radius: 0.25rem;
+  color: #1e3a8a;
+  text-decoration: none;
+  text-underline-offset: 0.2em;
+}
+.dark .tag-index__link {
+  color: #bfdbfe;
+}
+.tag-index__link:hover {
+  text-decoration: underline;
+}
+.tag-index__link:focus-visible {
+  outline: 2px solid #2563eb;
+  outline-offset: 2px;
+}
+.tag-index__count {
+  font-size: 0.75rem;
+  font-variant-numeric: tabular-nums;
+  color: #64748b;
+}
+.dark .tag-index__count {
+  color: #94a3b8;
+}
+.tag-index__link[data-weight='1'] { font-size: 0.95rem; font-weight: 400; }
+.tag-index__link[data-weight='2'] { font-size: 1.05rem; font-weight: 500; }
+.tag-index__link[data-weight='3'] { font-size: 1.2rem; font-weight: 500; }
+.tag-index__link[data-weight='4'] { font-size: 1.4rem; font-weight: 600; }
+.tag-index__link[data-weight='5'] { font-size: 1.65rem; font-weight: 700; }
+
+/* ---------- Series progress: one segment per part ---------- */
+
+.series-progress {
+  display: flex;
+  gap: 3px;
+  height: 0.5rem;
+  max-width: 20rem;
+}
+.series-progress__segment {
+  flex: 1 1 0;
+  border-radius: 2px;
+  background: #2563eb;
+}
+.series-progress__segment[data-status='draft'] {
+  background: transparent;
+  border: 1px dashed #b45309;
+}
+.dark .series-progress__segment {
+  background: #60a5fa;
+}
+.dark .series-progress__segment[data-status='draft'] {
+  background: transparent;
+  border-color: #fbbf24;
+}
+
+/* ---------- Series parts as stops on a route ---------- */
+
+.series-route {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  counter-reset: none;
+}
+.series-route__part {
+  position: relative;
+  display: grid;
+  grid-template-columns: 2.25rem minmax(0, 1fr);
+  gap: 0 1rem;
+  padding-bottom: 1.5rem;
+}
+/* Connector from this stop to the next one. */
+.series-route__part:not(:last-child)::before {
+  content: '';
+  position: absolute;
+  left: calc(1.125rem - 1px);
+  top: 2.25rem;
+  bottom: 0;
+  border-left: 2px solid #93c5fd;
+}
+.series-route__part[data-status='draft']:not(:last-child)::before {
+  border-left-style: dashed;
+  border-left-color: #fcd34d;
+}
+.dark .series-route__part:not(:last-child)::before {
+  border-left-color: #1e40af;
+}
+.series-route__stop {
+  display: grid;
+  place-items: center;
+  width: 2.25rem;
+  height: 2.25rem;
+  border-radius: 999px;
+  background: #1d4ed8;
+  color: #fff;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+.series-route__part[data-status='draft'] .series-route__stop {
+  background: #fff;
+  color: #b45309;
+  border: 2px dashed #b45309;
+}
+.dark .series-route__part[data-status='draft'] .series-route__stop {
+  background: #0f172a;
+  color: #fbbf24;
+  border-color: #fbbf24;
+}
+
+@media (max-width: 30rem) {
+  .series-route__part {
+    grid-template-columns: 1.75rem minmax(0, 1fr);
+    gap: 0 0.625rem;
+  }
+  .series-route__stop {
+    width: 1.75rem;
+    height: 1.75rem;
+    font-size: 0.875rem;
+  }
+  .series-route__part:not(:last-child)::before {
+    left: calc(0.875rem - 1px);
+    top: 1.75rem;
+  }
+}
+
+/* ---------- TagList outside the article layout ---------- */
+
+.discovery .tag-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  list-style: none;
+  padding: 0;
+}
+.discovery .tag-list__tag {
+  display: inline-flex;
+  align-items: center;
+  border: 1px solid #cbd5e1;
+  border-radius: 999px;
+  padding: 0.125rem 0.65rem;
+  font-size: 0.8rem;
+  color: #475569;
+  text-decoration: none;
+}
+.dark .discovery .tag-list__tag {
+  border-color: #475569;
+  color: #cbd5e1;
+}
+.discovery a.tag-list__tag:hover,
+.discovery a.tag-list__tag:focus-visible {
+  border-color: #2563eb;
+  color: #1d4ed8;
+}
+.dark .discovery a.tag-list__tag:hover,
+.dark .discovery a.tag-list__tag:focus-visible {
+  border-color: #60a5fa;
+  color: #93c5fd;
+}

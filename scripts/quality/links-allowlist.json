@@ -2,27 +2,6 @@
   "$comment": "Pre-existing broken internal references on agent/claude-baseline (b286655), allowlisted so the link checker can gate new regressions. Each entry matches one source document + one URL + one reason exactly. Fix the cause and delete the entry; the checker prints STALE for entries that no longer match. See docs/QUALITY.md.",
   "entries": [
     {
-      "source": "index.html",
-      "url": "/github-pages/images/Ella-Purnell-Jinx-Arcane-League-of-Legends.webp",
-      "reason": "missing-file",
-      "justification": "Home MediaMosaic (src/frameworks/react/components/image/MediaMosaic.tsx) points at public/images/, but the file only exists in assets/images/. Real visible bug on the home page; fix belongs to the design/integration lane (feature code).",
-      "owner": "design / integration"
-    },
-    {
-      "source": "index.html",
-      "url": "/github-pages/images/maxresdefault.jpg",
-      "reason": "missing-file",
-      "justification": "Same MediaMosaic bug: file lives in assets/images/, not public/images/.",
-      "owner": "design / integration"
-    },
-    {
-      "source": "index.html",
-      "url": "/github-pages/images/knowledge_graph.png",
-      "reason": "missing-file",
-      "justification": "Same MediaMosaic bug: no knowledge_graph.png exists anywhere in the repository.",
-      "owner": "design / integration"
-    },
-    {
       "source": "content/posts/Notes_on_RL_an_Introduction.html",
       "url": "#chapter-8-planning-and-learning-with-tabula-methods",
       "reason": "missing-fragment",

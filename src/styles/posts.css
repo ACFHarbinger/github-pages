@@ -40,9 +40,9 @@
 
 /* Set the default color for unclassed text (variables). 
    We remove !important to allow the spans to override naturally. */
-pre code {
-    font-family: 'Consolas', 'Monaco', 'Andale Mono', 'Ubuntu Mono', monospace;
-    font-size: 14px;
+.post-container pre code {
+    font-family: var(--font-family-mono);
+    font-size: 0.8rem;
     line-height: 1.5;
     display: block;
     
@@ -50,21 +50,24 @@ pre code {
     color: #FF0000; /* RED (NO !important) */
 }
 
-/* Container Style */
-pre {
+/* Container Style (scoped: this file stays loaded after client navigation,
+   so unscoped selectors would leak into every other page's code blocks). */
+.post-container pre {
     background-color: #282c34;
     color: #abb2bf; /* Inherited by elements not inside the <code> block, usually ignored */
     padding: 15px;
     border-radius: 8px;
     overflow-x: auto;
+    max-width: 100%;
     margin: 20px 0;
+    -webkit-overflow-scrolling: touch;
     border: 1px solid #3e4451;
     box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
     position: relative;
 }
 
 /* Python Label */
-pre::before {
+.post-container pre::before {
     content: "Python";
     position: absolute;
     top: 0;
@@ -80,13 +83,13 @@ pre::before {
 }
 
 /* Scrollbar Styling (Webkit browsers like Chrome/Safari) */
-pre::-webkit-scrollbar {
+.post-container pre::-webkit-scrollbar {
     height: 8px;
 }
-pre::-webkit-scrollbar-thumb {
+.post-container pre::-webkit-scrollbar-thumb {
     background: #5c6370;
     border-radius: 4px;
 }
-pre::-webkit-scrollbar-track {
+.post-container pre::-webkit-scrollbar-track {
     background: #282c34;
 }

@@ -1,0 +1,629 @@
+% Bibliography for the series "Deep learning from first principles".
+% Every entry was checked against arXiv, Crossref or the publisher page
+% (title, first author, year) when it was added.
+
+% ---------------------------------------------------------------------------
+% Textbooks and general references
+% ---------------------------------------------------------------------------
+
+@book{goodfellow2016deep,
+  title     = {Deep Learning},
+  author    = {Goodfellow, Ian and Bengio, Yoshua and Courville, Aaron},
+  publisher = {MIT Press},
+  year      = {2016},
+  url       = {https://www.deeplearningbook.org/}
+}
+
+@book{prince2023understanding,
+  title     = {Understanding Deep Learning},
+  author    = {Prince, Simon J. D.},
+  publisher = {MIT Press},
+  year      = {2023},
+  url       = {https://udlbook.github.io/udlbook/}
+}
+
+@book{hastie2009elements,
+  title     = {The Elements of Statistical Learning: Data Mining, Inference, and Prediction},
+  author    = {Hastie, Trevor and Tibshirani, Robert and Friedman, Jerome},
+  publisher = {Springer},
+  series    = {Springer Series in Statistics},
+  edition   = {2},
+  year      = {2009},
+  doi       = {10.1007/978-0-387-84858-7},
+  url       = {https://hastie.su.domains/ElemStatLearn/}
+}
+
+% ---------------------------------------------------------------------------
+% Backpropagation and automatic differentiation
+% ---------------------------------------------------------------------------
+
+@article{rumelhart1986learning,
+  title   = {Learning representations by back-propagating errors},
+  author  = {Rumelhart, David E. and Hinton, Geoffrey E. and Williams, Ronald J.},
+  journal = {Nature},
+  volume  = {323},
+  number  = {6088},
+  pages   = {533--536},
+  year    = {1986},
+  doi     = {10.1038/323533a0}
+}
+
+@article{linnainmaa1976taylor,
+  title   = {Taylor expansion of the accumulated rounding error},
+  author  = {Linnainmaa, Seppo},
+  journal = {BIT Numerical Mathematics},
+  volume  = {16},
+  number  = {2},
+  pages   = {146--160},
+  year    = {1976},
+  doi     = {10.1007/BF01931367}
+}
+
+@article{baydin2018automatic,
+  title         = {Automatic Differentiation in Machine Learning: a Survey},
+  author        = {Baydin, At{\i}l{\i}m G{\"u}ne{\c{s}} and Pearlmutter, Barak A. and Radul, Alexey Andreyevich and Siskind, Jeffrey Mark},
+  journal       = {Journal of Machine Learning Research},
+  volume        = {18},
+  number        = {153},
+  pages         = {1--43},
+  year          = {2018},
+  eprint        = {1502.05767},
+  archivePrefix = {arXiv},
+  url           = {https://jmlr.org/papers/v18/17-468.html}
+}
+
+@book{griewank2008evaluating,
+  title     = {Evaluating Derivatives: Principles and Techniques of Algorithmic Differentiation},
+  author    = {Griewank, Andreas and Walther, Andrea},
+  publisher = {Society for Industrial and Applied Mathematics},
+  edition   = {2},
+  year      = {2008},
+  doi       = {10.1137/1.9780898717761}
+}
+
+@inproceedings{paszke2019pytorch,
+  title         = {PyTorch: An Imperative Style, High-Performance Deep Learning Library},
+  author        = {Paszke, Adam and Gross, Sam and Massa, Francisco and Lerer, Adam and Bradbury, James and Chanan, Gregory and others},
+  booktitle     = {Advances in Neural Information Processing Systems 32},
+  year          = {2019},
+  eprint        = {1912.01703},
+  archivePrefix = {arXiv},
+  url           = {https://arxiv.org/abs/1912.01703}
+}
+
+@misc{chen2016training,
+  title         = {Training Deep Nets with Sublinear Memory Cost},
+  author        = {Chen, Tianqi and Xu, Bing and Zhang, Chiyuan and Guestrin, Carlos},
+  year          = {2016},
+  eprint        = {1604.06174},
+  archivePrefix = {arXiv},
+  url           = {https://arxiv.org/abs/1604.06174}
+}
+
+@misc{karpathy2020micrograd,
+  title  = {micrograd: a tiny scalar-valued autograd engine and a neural net library on top of it},
+  author = {Karpathy, Andrej},
+  year   = {2020},
+  howpublished = {GitHub repository},
+  url    = {https://github.com/karpathy/micrograd}
+}
+
+% ---------------------------------------------------------------------------
+% Attention and the Transformer
+% ---------------------------------------------------------------------------
+
+@inproceedings{vaswani2017attention,
+  title         = {Attention Is All You Need},
+  author        = {Vaswani, Ashish and Shazeer, Noam and Parmar, Niki and Uszkoreit, Jakob and Jones, Llion and Gomez, Aidan N. and Kaiser, {\L}ukasz and Polosukhin, Illia},
+  booktitle     = {Advances in Neural Information Processing Systems 30},
+  year          = {2017},
+  eprint        = {1706.03762},
+  archivePrefix = {arXiv},
+  url           = {https://arxiv.org/abs/1706.03762}
+}
+
+@inproceedings{bahdanau2015neural,
+  title         = {Neural Machine Translation by Jointly Learning to Align and Translate},
+  author        = {Bahdanau, Dzmitry and Cho, Kyunghyun and Bengio, Yoshua},
+  booktitle     = {International Conference on Learning Representations},
+  year          = {2015},
+  eprint        = {1409.0473},
+  archivePrefix = {arXiv},
+  url           = {https://arxiv.org/abs/1409.0473}
+}
+
+@inproceedings{luong2015effective,
+  title         = {Effective Approaches to Attention-based Neural Machine Translation},
+  author        = {Luong, Minh-Thang and Pham, Hieu and Manning, Christopher D.},
+  booktitle     = {Proceedings of the 2015 Conference on Empirical Methods in Natural Language Processing},
+  year          = {2015},
+  eprint        = {1508.04025},
+  archivePrefix = {arXiv},
+  url           = {https://arxiv.org/abs/1508.04025}
+}
+
+@misc{ba2016layer,
+  title         = {Layer Normalization},
+  author        = {Ba, Jimmy Lei and Kiros, Jamie Ryan and Hinton, Geoffrey E.},
+  year          = {2016},
+  eprint        = {1607.06450},
+  archivePrefix = {arXiv},
+  url           = {https://arxiv.org/abs/1607.06450}
+}
+
+@inproceedings{rush2018annotated,
+  title     = {The Annotated Transformer},
+  author    = {Rush, Alexander},
+  booktitle = {Proceedings of Workshop for NLP Open Source Software (NLP-OSS)},
+  pages     = {52--60},
+  year      = {2018},
+  doi       = {10.18653/v1/W18-2509},
+  url       = {https://nlp.seas.harvard.edu/annotated-transformer/}
+}
+
+@inproceedings{sennrich2016neural,
+  title         = {Neural Machine Translation of Rare Words with Subword Units},
+  author        = {Sennrich, Rico and Haddow, Barry and Birch, Alexandra},
+  booktitle     = {Proceedings of the 54th Annual Meeting of the Association for Computational Linguistics},
+  year          = {2016},
+  eprint        = {1508.07909},
+  archivePrefix = {arXiv},
+  url           = {https://arxiv.org/abs/1508.07909}
+}
+
+@inproceedings{szegedy2016rethinking,
+  title         = {Rethinking the Inception Architecture for Computer Vision},
+  author        = {Szegedy, Christian and Vanhoucke, Vincent and Ioffe, Sergey and Shlens, Jonathon and Wojna, Zbigniew},
+  booktitle     = {IEEE Conference on Computer Vision and Pattern Recognition},
+  year          = {2016},
+  eprint        = {1512.00567},
+  archivePrefix = {arXiv},
+  url           = {https://arxiv.org/abs/1512.00567}
+}
+
+@inproceedings{press2017using,
+  title         = {Using the Output Embedding to Improve Language Models},
+  author        = {Press, Ofir and Wolf, Lior},
+  booktitle     = {Proceedings of the 15th Conference of the European Chapter of the Association for Computational Linguistics},
+  year          = {2017},
+  eprint        = {1608.05859},
+  archivePrefix = {arXiv},
+  url           = {https://arxiv.org/abs/1608.05859}
+}
+
+@inproceedings{kingma2015adam,
+  title         = {Adam: A Method for Stochastic Optimization},
+  author        = {Kingma, Diederik P. and Ba, Jimmy},
+  booktitle     = {International Conference on Learning Representations},
+  year          = {2015},
+  eprint        = {1412.6980},
+  archivePrefix = {arXiv},
+  url           = {https://arxiv.org/abs/1412.6980}
+}
+
+@inproceedings{shaw2018self,
+  title         = {Self-Attention with Relative Position Representations},
+  author        = {Shaw, Peter and Uszkoreit, Jakob and Vaswani, Ashish},
+  booktitle     = {Proceedings of NAACL-HLT 2018},
+  year          = {2018},
+  eprint        = {1803.02155},
+  archivePrefix = {arXiv},
+  url           = {https://arxiv.org/abs/1803.02155}
+}
+
+@misc{su2021roformer,
+  title         = {RoFormer: Enhanced Transformer with Rotary Position Embedding},
+  author        = {Su, Jianlin and Lu, Yu and Pan, Shengfeng and Murtadha, Ahmed and Wen, Bo and Liu, Yunfeng},
+  year          = {2021},
+  eprint        = {2104.09864},
+  archivePrefix = {arXiv},
+  url           = {https://arxiv.org/abs/2104.09864}
+}
+
+@inproceedings{xiong2020layer,
+  title         = {On Layer Normalization in the Transformer Architecture},
+  author        = {Xiong, Ruibin and Yang, Yunchang and He, Di and Zheng, Kai and Zheng, Shuxin and Xing, Chen and Zhang, Huishuai and Lan, Yanyan and Wang, Liwei and Liu, Tie-Yan},
+  booktitle     = {Proceedings of the 37th International Conference on Machine Learning},
+  year          = {2020},
+  eprint        = {2002.04745},
+  archivePrefix = {arXiv},
+  url           = {https://arxiv.org/abs/2002.04745}
+}
+
+% ---------------------------------------------------------------------------
+% Trainability: initialization, normalization, residual connections
+% ---------------------------------------------------------------------------
+
+@article{bengio1994learning,
+  title   = {Learning long-term dependencies with gradient descent is difficult},
+  author  = {Bengio, Yoshua and Simard, Patrice and Frasconi, Paolo},
+  journal = {IEEE Transactions on Neural Networks},
+  volume  = {5},
+  number  = {2},
+  pages   = {157--166},
+  year    = {1994},
+  doi     = {10.1109/72.279181}
+}
+
+@inproceedings{pascanu2013difficulty,
+  title         = {On the difficulty of training Recurrent Neural Networks},
+  author        = {Pascanu, Razvan and Mikolov, Tomas and Bengio, Yoshua},
+  booktitle     = {Proceedings of the 30th International Conference on Machine Learning},
+  year          = {2013},
+  eprint        = {1211.5063},
+  archivePrefix = {arXiv},
+  url           = {https://arxiv.org/abs/1211.5063}
+}
+
+@inproceedings{glorot2010understanding,
+  title     = {Understanding the difficulty of training deep feedforward neural networks},
+  author    = {Glorot, Xavier and Bengio, Yoshua},
+  booktitle = {Proceedings of the Thirteenth International Conference on Artificial Intelligence and Statistics},
+  series    = {Proceedings of Machine Learning Research},
+  volume    = {9},
+  pages     = {249--256},
+  year      = {2010},
+  url       = {https://proceedings.mlr.press/v9/glorot10a.html}
+}
+
+@inproceedings{he2015delving,
+  title         = {Delving Deep into Rectifiers: Surpassing Human-Level Performance on ImageNet Classification},
+  author        = {He, Kaiming and Zhang, Xiangyu and Ren, Shaoqing and Sun, Jian},
+  booktitle     = {IEEE International Conference on Computer Vision},
+  year          = {2015},
+  eprint        = {1502.01852},
+  archivePrefix = {arXiv},
+  url           = {https://arxiv.org/abs/1502.01852}
+}
+
+@inproceedings{saxe2014exact,
+  title         = {Exact solutions to the nonlinear dynamics of learning in deep linear neural networks},
+  author        = {Saxe, Andrew M. and McClelland, James L. and Ganguli, Surya},
+  booktitle     = {International Conference on Learning Representations},
+  year          = {2014},
+  eprint        = {1312.6120},
+  archivePrefix = {arXiv},
+  url           = {https://arxiv.org/abs/1312.6120}
+}
+
+@inproceedings{ioffe2015batch,
+  title         = {Batch Normalization: Accelerating Deep Network Training by Reducing Internal Covariate Shift},
+  author        = {Ioffe, Sergey and Szegedy, Christian},
+  booktitle     = {Proceedings of the 32nd International Conference on Machine Learning},
+  year          = {2015},
+  eprint        = {1502.03167},
+  archivePrefix = {arXiv},
+  url           = {https://arxiv.org/abs/1502.03167}
+}
+
+@inproceedings{santurkar2018how,
+  title         = {How Does Batch Normalization Help Optimization?},
+  author        = {Santurkar, Shibani and Tsipras, Dimitris and Ilyas, Andrew and Madry, Aleksander},
+  booktitle     = {Advances in Neural Information Processing Systems 31},
+  year          = {2018},
+  eprint        = {1805.11604},
+  archivePrefix = {arXiv},
+  url           = {https://arxiv.org/abs/1805.11604}
+}
+
+@inproceedings{he2016deep,
+  title         = {Deep Residual Learning for Image Recognition},
+  author        = {He, Kaiming and Zhang, Xiangyu and Ren, Shaoqing and Sun, Jian},
+  booktitle     = {IEEE Conference on Computer Vision and Pattern Recognition},
+  year          = {2016},
+  eprint        = {1512.03385},
+  archivePrefix = {arXiv},
+  url           = {https://arxiv.org/abs/1512.03385}
+}
+
+@inproceedings{he2016identity,
+  title         = {Identity Mappings in Deep Residual Networks},
+  author        = {He, Kaiming and Zhang, Xiangyu and Ren, Shaoqing and Sun, Jian},
+  booktitle     = {European Conference on Computer Vision},
+  year          = {2016},
+  eprint        = {1603.05027},
+  archivePrefix = {arXiv},
+  url           = {https://arxiv.org/abs/1603.05027}
+}
+
+@inproceedings{veit2016residual,
+  title         = {Residual Networks Behave Like Ensembles of Relatively Shallow Networks},
+  author        = {Veit, Andreas and Wilber, Michael and Belongie, Serge},
+  booktitle     = {Advances in Neural Information Processing Systems 29},
+  year          = {2016},
+  eprint        = {1605.06431},
+  archivePrefix = {arXiv},
+  url           = {https://arxiv.org/abs/1605.06431}
+}
+
+@misc{goyal2017accurate,
+  title         = {Accurate, Large Minibatch SGD: Training ImageNet in 1 Hour},
+  author        = {Goyal, Priya and Doll{\'a}r, Piotr and Girshick, Ross and Noordhuis, Pieter and Wesolowski, Lukasz and Kyrola, Aapo and Tulloch, Andrew and Jia, Yangqing and He, Kaiming},
+  year          = {2017},
+  eprint        = {1706.02677},
+  archivePrefix = {arXiv},
+  url           = {https://arxiv.org/abs/1706.02677}
+}
+
+% ---------------------------------------------------------------------------
+% Generalization, regularization and double descent
+% ---------------------------------------------------------------------------
+
+@article{geman1992neural,
+  title   = {Neural Networks and the Bias/Variance Dilemma},
+  author  = {Geman, Stuart and Bienenstock, Elie and Doursat, Ren{\'e}},
+  journal = {Neural Computation},
+  volume  = {4},
+  number  = {1},
+  pages   = {1--58},
+  year    = {1992},
+  doi     = {10.1162/neco.1992.4.1.1}
+}
+
+@inproceedings{krogh1991simple,
+  title     = {A Simple Weight Decay Can Improve Generalization},
+  author    = {Krogh, Anders and Hertz, John A.},
+  booktitle = {Advances in Neural Information Processing Systems 4},
+  year      = {1991},
+  url       = {https://papers.nips.cc/paper/1991/hash/8eefcfdf5990e441f0fb6f3fad709e21-Abstract.html}
+}
+
+@article{srivastava2014dropout,
+  title   = {Dropout: A Simple Way to Prevent Neural Networks from Overfitting},
+  author  = {Srivastava, Nitish and Hinton, Geoffrey and Krizhevsky, Alex and Sutskever, Ilya and Salakhutdinov, Ruslan},
+  journal = {Journal of Machine Learning Research},
+  volume  = {15},
+  number  = {56},
+  pages   = {1929--1958},
+  year    = {2014},
+  url     = {https://jmlr.org/papers/v15/srivastava14a.html}
+}
+
+@inproceedings{loshchilov2019decoupled,
+  title         = {Decoupled Weight Decay Regularization},
+  author        = {Loshchilov, Ilya and Hutter, Frank},
+  booktitle     = {International Conference on Learning Representations},
+  year          = {2019},
+  eprint        = {1711.05101},
+  archivePrefix = {arXiv},
+  url           = {https://arxiv.org/abs/1711.05101}
+}
+
+@inproceedings{zhang2017understanding,
+  title         = {Understanding deep learning requires rethinking generalization},
+  author        = {Zhang, Chiyuan and Bengio, Samy and Hardt, Moritz and Recht, Benjamin and Vinyals, Oriol},
+  booktitle     = {International Conference on Learning Representations},
+  year          = {2017},
+  eprint        = {1611.03530},
+  archivePrefix = {arXiv},
+  url           = {https://arxiv.org/abs/1611.03530}
+}
+
+@misc{neyshabur2015search,
+  title         = {In Search of the Real Inductive Bias: On the Role of Implicit Regularization in Deep Learning},
+  author        = {Neyshabur, Behnam and Tomioka, Ryota and Srebro, Nathan},
+  year          = {2015},
+  eprint        = {1412.6614},
+  archivePrefix = {arXiv},
+  url           = {https://arxiv.org/abs/1412.6614}
+}
+
+@article{soudry2018implicit,
+  title         = {The Implicit Bias of Gradient Descent on Separable Data},
+  author        = {Soudry, Daniel and Hoffer, Elad and Nacson, Mor Shpigel and Gunasekar, Suriya and Srebro, Nathan},
+  journal       = {Journal of Machine Learning Research},
+  volume        = {19},
+  year          = {2018},
+  eprint        = {1710.10345},
+  archivePrefix = {arXiv},
+  url           = {https://arxiv.org/abs/1710.10345}
+}
+
+@article{belkin2019reconciling,
+  title         = {Reconciling modern machine-learning practice and the classical bias--variance trade-off},
+  author        = {Belkin, Mikhail and Hsu, Daniel and Ma, Siyuan and Mandal, Soumik},
+  journal       = {Proceedings of the National Academy of Sciences},
+  volume        = {116},
+  number        = {32},
+  pages         = {15849--15854},
+  year          = {2019},
+  doi           = {10.1073/pnas.1903070116},
+  eprint        = {1812.11118},
+  archivePrefix = {arXiv}
+}
+
+@misc{belkin2020two,
+  title         = {Two models of double descent for weak features},
+  author        = {Belkin, Mikhail and Hsu, Daniel and Xu, Ji},
+  year          = {2019},
+  eprint        = {1903.07571},
+  archivePrefix = {arXiv},
+  url           = {https://arxiv.org/abs/1903.07571}
+}
+
+@article{hastie2022surprises,
+  title         = {Surprises in high-dimensional ridgeless least squares interpolation},
+  author        = {Hastie, Trevor and Montanari, Andrea and Rosset, Saharon and Tibshirani, Ryan J.},
+  journal       = {The Annals of Statistics},
+  volume        = {50},
+  number        = {2},
+  year          = {2022},
+  doi           = {10.1214/21-AOS2133},
+  eprint        = {1903.08560},
+  archivePrefix = {arXiv}
+}
+
+@inproceedings{nakkiran2020deep,
+  title         = {Deep Double Descent: Where Bigger Models and More Data Hurt},
+  author        = {Nakkiran, Preetum and Kaplun, Gal and Bansal, Yamini and Yang, Tristan and Barak, Boaz and Sutskever, Ilya},
+  booktitle     = {International Conference on Learning Representations},
+  year          = {2020},
+  eprint        = {1912.02292},
+  archivePrefix = {arXiv},
+  url           = {https://arxiv.org/abs/1912.02292}
+}
+
+@inproceedings{nakkiran2021optimal,
+  title         = {Optimal Regularization Can Mitigate Double Descent},
+  author        = {Nakkiran, Preetum and Venkat, Prayaag and Kakade, Sham and Ma, Tengyu},
+  booktitle     = {International Conference on Learning Representations},
+  year          = {2021},
+  eprint        = {2003.01897},
+  archivePrefix = {arXiv},
+  url           = {https://arxiv.org/abs/2003.01897}
+}
+
+% ---------------------------------------------------------------------------
+% Generative models
+% ---------------------------------------------------------------------------
+
+@inproceedings{kingma2014auto,
+  title         = {Auto-Encoding Variational Bayes},
+  author        = {Kingma, Diederik P. and Welling, Max},
+  booktitle     = {International Conference on Learning Representations},
+  year          = {2014},
+  eprint        = {1312.6114},
+  archivePrefix = {arXiv},
+  url           = {https://arxiv.org/abs/1312.6114}
+}
+
+@inproceedings{rezende2014stochastic,
+  title         = {Stochastic Backpropagation and Approximate Inference in Deep Generative Models},
+  author        = {Rezende, Danilo Jimenez and Mohamed, Shakir and Wierstra, Daan},
+  booktitle     = {Proceedings of the 31st International Conference on Machine Learning},
+  year          = {2014},
+  eprint        = {1401.4082},
+  archivePrefix = {arXiv},
+  url           = {https://arxiv.org/abs/1401.4082}
+}
+
+@article{kingma2019introduction,
+  title         = {An Introduction to Variational Autoencoders},
+  author        = {Kingma, Diederik P. and Welling, Max},
+  journal       = {Foundations and Trends in Machine Learning},
+  year          = {2019},
+  eprint        = {1906.02691},
+  archivePrefix = {arXiv},
+  url           = {https://arxiv.org/abs/1906.02691}
+}
+
+@inproceedings{bowman2016generating,
+  title         = {Generating Sentences from a Continuous Space},
+  author        = {Bowman, Samuel R. and Vilnis, Luke and Vinyals, Oriol and Dai, Andrew M. and Jozefowicz, Rafal and Bengio, Samy},
+  booktitle     = {Proceedings of the 20th SIGNLL Conference on Computational Natural Language Learning},
+  year          = {2016},
+  eprint        = {1511.06349},
+  archivePrefix = {arXiv},
+  url           = {https://arxiv.org/abs/1511.06349}
+}
+
+@inproceedings{goodfellow2014generative,
+  title         = {Generative Adversarial Nets},
+  author        = {Goodfellow, Ian J. and Pouget-Abadie, Jean and Mirza, Mehdi and Xu, Bing and Warde-Farley, David and Ozair, Sherjil and Courville, Aaron and Bengio, Yoshua},
+  booktitle     = {Advances in Neural Information Processing Systems 27},
+  year          = {2014},
+  eprint        = {1406.2661},
+  archivePrefix = {arXiv},
+  url           = {https://arxiv.org/abs/1406.2661}
+}
+
+@inproceedings{arjovsky2017wasserstein,
+  title         = {Wasserstein Generative Adversarial Networks},
+  author        = {Arjovsky, Martin and Chintala, Soumith and Bottou, L{\'e}on},
+  booktitle     = {Proceedings of the 34th International Conference on Machine Learning},
+  year          = {2017},
+  eprint        = {1701.07875},
+  archivePrefix = {arXiv},
+  url           = {https://arxiv.org/abs/1701.07875}
+}
+
+@inproceedings{sohl2015deep,
+  title         = {Deep Unsupervised Learning using Nonequilibrium Thermodynamics},
+  author        = {Sohl-Dickstein, Jascha and Weiss, Eric A. and Maheswaranathan, Niru and Ganguli, Surya},
+  booktitle     = {Proceedings of the 32nd International Conference on Machine Learning},
+  year          = {2015},
+  eprint        = {1503.03585},
+  archivePrefix = {arXiv},
+  url           = {https://arxiv.org/abs/1503.03585}
+}
+
+@inproceedings{ho2020denoising,
+  title         = {Denoising Diffusion Probabilistic Models},
+  author        = {Ho, Jonathan and Jain, Ajay and Abbeel, Pieter},
+  booktitle     = {Advances in Neural Information Processing Systems 33},
+  year          = {2020},
+  eprint        = {2006.11239},
+  archivePrefix = {arXiv},
+  url           = {https://arxiv.org/abs/2006.11239}
+}
+
+@inproceedings{song2021denoising,
+  title         = {Denoising Diffusion Implicit Models},
+  author        = {Song, Jiaming and Meng, Chenlin and Ermon, Stefano},
+  booktitle     = {International Conference on Learning Representations},
+  year          = {2021},
+  eprint        = {2010.02502},
+  archivePrefix = {arXiv},
+  url           = {https://arxiv.org/abs/2010.02502}
+}
+
+@article{hyvarinen2005estimation,
+  title   = {Estimation of Non-Normalized Statistical Models by Score Matching},
+  author  = {Hyv{\"a}rinen, Aapo},
+  journal = {Journal of Machine Learning Research},
+  volume  = {6},
+  pages   = {695--709},
+  year    = {2005},
+  url     = {https://jmlr.org/papers/v6/hyvarinen05a.html}
+}
+
+@article{vincent2011connection,
+  title   = {A Connection Between Score Matching and Denoising Autoencoders},
+  author  = {Vincent, Pascal},
+  journal = {Neural Computation},
+  volume  = {23},
+  number  = {7},
+  pages   = {1661--1674},
+  year    = {2011},
+  doi     = {10.1162/NECO_a_00142}
+}
+
+@inproceedings{song2019generative,
+  title         = {Generative Modeling by Estimating Gradients of the Data Distribution},
+  author        = {Song, Yang and Ermon, Stefano},
+  booktitle     = {Advances in Neural Information Processing Systems 32},
+  year          = {2019},
+  eprint        = {1907.05600},
+  archivePrefix = {arXiv},
+  url           = {https://arxiv.org/abs/1907.05600}
+}
+
+@inproceedings{song2021score,
+  title         = {Score-Based Generative Modeling through Stochastic Differential Equations},
+  author        = {Song, Yang and Sohl-Dickstein, Jascha and Kingma, Diederik P. and Kumar, Abhishek and Ermon, Stefano and Poole, Ben},
+  booktitle     = {International Conference on Learning Representations},
+  year          = {2021},
+  eprint        = {2011.13456},
+  archivePrefix = {arXiv},
+  url           = {https://arxiv.org/abs/2011.13456}
+}
+
+@article{anderson1982reverse,
+  title   = {Reverse-time diffusion equation models},
+  author  = {Anderson, Brian D. O.},
+  journal = {Stochastic Processes and their Applications},
+  volume  = {12},
+  number  = {3},
+  pages   = {313--326},
+  year    = {1982},
+  doi     = {10.1016/0304-4149(82)90051-5}
+}
+
+@misc{luo2022understanding,
+  title         = {Understanding Diffusion Models: A Unified Perspective},
+  author        = {Luo, Calvin},
+  year          = {2022},
+  eprint        = {2208.11970},
+  archivePrefix = {arXiv},
+  url           = {https://arxiv.org/abs/2208.11970}
+}

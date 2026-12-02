@@ -1,0 +1,663 @@
+% Bibliography for the "multimodal-and-graph-ml" series.
+% Every entry was checked against the arXiv API, Crossref or the publisher page
+% (title, first author and year) on 2026-12-02. Entries in msc_diss_refs.bib
+% (wu2018multimodal, poklukar2022geometric) are reused from that file.
+
+% ---------------------------------------------------------------------------
+% Contrastive learning and CLIP
+% ---------------------------------------------------------------------------
+
+@misc{radford2021learning,
+  title         = {Learning Transferable Visual Models From Natural Language Supervision},
+  author        = {Alec Radford and Jong Wook Kim and Chris Hallacy and Aditya Ramesh and Gabriel Goh and Sandhini Agarwal and Girish Sastry and Amanda Askell and Pamela Mishkin and Jack Clark and Gretchen Krueger and Ilya Sutskever},
+  year          = {2021},
+  eprint        = {2103.00020},
+  archivePrefix = {arXiv},
+  primaryClass  = {cs.CV},
+  url           = {https://arxiv.org/abs/2103.00020}
+}
+
+@misc{jia2021scaling,
+  title         = {Scaling Up Visual and Vision-Language Representation Learning With Noisy Text Supervision},
+  author        = {Chao Jia and Yinfei Yang and Ye Xia and Yi-Ting Chen and Zarana Parekh and Hieu Pham and Quoc V. Le and Yunhsuan Sung and Zhen Li and Tom Duerig},
+  year          = {2021},
+  eprint        = {2102.05918},
+  archivePrefix = {arXiv},
+  primaryClass  = {cs.CV},
+  url           = {https://arxiv.org/abs/2102.05918}
+}
+
+@misc{oord2018representation,
+  title         = {Representation Learning with Contrastive Predictive Coding},
+  author        = {Aaron van den Oord and Yazhe Li and Oriol Vinyals},
+  year          = {2018},
+  eprint        = {1807.03748},
+  archivePrefix = {arXiv},
+  primaryClass  = {cs.LG},
+  url           = {https://arxiv.org/abs/1807.03748}
+}
+
+@inproceedings{gutmann2010noise,
+  title     = {Noise-contrastive estimation: A new estimation principle for unnormalized statistical models},
+  author    = {Michael Gutmann and Aapo Hyvärinen},
+  booktitle = {Proceedings of the Thirteenth International Conference on Artificial Intelligence and Statistics (AISTATS)},
+  series    = {Proceedings of Machine Learning Research},
+  volume    = {9},
+  pages     = {297--304},
+  year      = {2010},
+  url       = {https://proceedings.mlr.press/v9/gutmann10a.html}
+}
+
+@misc{poole2019variational,
+  title         = {On Variational Bounds of Mutual Information},
+  author        = {Ben Poole and Sherjil Ozair and Aaron van den Oord and Alexander A. Alemi and George Tucker},
+  year          = {2019},
+  eprint        = {1905.06922},
+  archivePrefix = {arXiv},
+  primaryClass  = {cs.LG},
+  url           = {https://arxiv.org/abs/1905.06922}
+}
+
+@misc{chen2020simple,
+  title         = {A Simple Framework for Contrastive Learning of Visual Representations},
+  author        = {Ting Chen and Simon Kornblith and Mohammad Norouzi and Geoffrey Hinton},
+  year          = {2020},
+  eprint        = {2002.05709},
+  archivePrefix = {arXiv},
+  primaryClass  = {cs.LG},
+  url           = {https://arxiv.org/abs/2002.05709}
+}
+
+@misc{wang2020understanding,
+  title         = {Understanding Contrastive Representation Learning through Alignment and Uniformity on the Hypersphere},
+  author        = {Tongzhou Wang and Phillip Isola},
+  year          = {2020},
+  eprint        = {2005.10242},
+  archivePrefix = {arXiv},
+  primaryClass  = {cs.LG},
+  url           = {https://arxiv.org/abs/2005.10242}
+}
+
+@misc{zhai2023sigmoid,
+  title         = {Sigmoid Loss for Language Image Pre-Training},
+  author        = {Xiaohua Zhai and Basil Mustafa and Alexander Kolesnikov and Lucas Beyer},
+  year          = {2023},
+  eprint        = {2303.15343},
+  archivePrefix = {arXiv},
+  primaryClass  = {cs.CV},
+  url           = {https://arxiv.org/abs/2303.15343}
+}
+
+@misc{zhou2021learning,
+  title         = {Learning to Prompt for Vision-Language Models},
+  author        = {Kaiyang Zhou and Jingkang Yang and Chen Change Loy and Ziwei Liu},
+  year          = {2021},
+  eprint        = {2109.01134},
+  archivePrefix = {arXiv},
+  primaryClass  = {cs.CV},
+  url           = {https://arxiv.org/abs/2109.01134}
+}
+
+@misc{liang2022mind,
+  title         = {Mind the Gap: Understanding the Modality Gap in Multi-modal Contrastive Representation Learning},
+  author        = {Weixin Liang and Yuhui Zhang and Yongchan Kwon and Serena Yeung and James Zou},
+  year          = {2022},
+  eprint        = {2203.02053},
+  archivePrefix = {arXiv},
+  primaryClass  = {cs.CL},
+  url           = {https://arxiv.org/abs/2203.02053}
+}
+
+@misc{cherti2022reproducible,
+  title         = {Reproducible scaling laws for contrastive language-image learning},
+  author        = {Mehdi Cherti and Romain Beaumont and Ross Wightman and Mitchell Wortsman and Gabriel Ilharco and Cade Gordon and Christoph Schuhmann and Ludwig Schmidt and Jenia Jitsev},
+  year          = {2022},
+  eprint        = {2212.07143},
+  archivePrefix = {arXiv},
+  primaryClass  = {cs.LG},
+  url           = {https://arxiv.org/abs/2212.07143}
+}
+
+@misc{schuhmann2022laion,
+  title         = {LAION-5B: An open large-scale dataset for training next generation image-text models},
+  author        = {Christoph Schuhmann and Romain Beaumont and Richard Vencu and Cade Gordon and Ross Wightman and Mehdi Cherti and Theo Coombes and Aarush Katta and Clayton Mullis and Mitchell Wortsman and Patrick Schramowski and Srivatsa Kundurthy and Katherine Crowson and Ludwig Schmidt and Robert Kaczmarczyk and Jenia Jitsev},
+  year          = {2022},
+  eprint        = {2210.08402},
+  archivePrefix = {arXiv},
+  primaryClass  = {cs.CV},
+  url           = {https://arxiv.org/abs/2210.08402}
+}
+
+@misc{dosovitskiy2020image,
+  title         = {An Image is Worth 16x16 Words: Transformers for Image Recognition at Scale},
+  author        = {Alexey Dosovitskiy and Lucas Beyer and Alexander Kolesnikov and Dirk Weissenborn and Xiaohua Zhai and Thomas Unterthiner and Mostafa Dehghani and Matthias Minderer and Georg Heigold and Sylvain Gelly and Jakob Uszkoreit and Neil Houlsby},
+  year          = {2020},
+  eprint        = {2010.11929},
+  archivePrefix = {arXiv},
+  primaryClass  = {cs.CV},
+  url           = {https://arxiv.org/abs/2010.11929}
+}
+
+@misc{vaswani2017attention,
+  title         = {Attention Is All You Need},
+  author        = {Ashish Vaswani and Noam Shazeer and Niki Parmar and Jakob Uszkoreit and Llion Jones and Aidan N. Gomez and Lukasz Kaiser and Illia Polosukhin},
+  year          = {2017},
+  eprint        = {1706.03762},
+  archivePrefix = {arXiv},
+  primaryClass  = {cs.CL},
+  url           = {https://arxiv.org/abs/1706.03762}
+}
+
+% ---------------------------------------------------------------------------
+% Multimodal fusion
+% ---------------------------------------------------------------------------
+
+@misc{baltrusaitis2017multimodal,
+  title         = {Multimodal Machine Learning: A Survey and Taxonomy},
+  author        = {Tadas Baltrušaitis and Chaitanya Ahuja and Louis-Philippe Morency},
+  year          = {2017},
+  eprint        = {1705.09406},
+  archivePrefix = {arXiv},
+  primaryClass  = {cs.LG},
+  url           = {https://arxiv.org/abs/1705.09406}
+}
+
+@misc{lu2019vilbert,
+  title         = {ViLBERT: Pretraining Task-Agnostic Visiolinguistic Representations for Vision-and-Language Tasks},
+  author        = {Jiasen Lu and Dhruv Batra and Devi Parikh and Stefan Lee},
+  year          = {2019},
+  eprint        = {1908.02265},
+  archivePrefix = {arXiv},
+  primaryClass  = {cs.CV},
+  url           = {https://arxiv.org/abs/1908.02265}
+}
+
+@misc{tan2019lxmert,
+  title         = {LXMERT: Learning Cross-Modality Encoder Representations from Transformers},
+  author        = {Hao Tan and Mohit Bansal},
+  year          = {2019},
+  eprint        = {1908.07490},
+  archivePrefix = {arXiv},
+  primaryClass  = {cs.CL},
+  url           = {https://arxiv.org/abs/1908.07490}
+}
+
+@misc{kim2021vilt,
+  title         = {ViLT: Vision-and-Language Transformer Without Convolution or Region Supervision},
+  author        = {Wonjae Kim and Bokyung Son and Ildoo Kim},
+  year          = {2021},
+  eprint        = {2102.03334},
+  archivePrefix = {arXiv},
+  primaryClass  = {stat.ML},
+  url           = {https://arxiv.org/abs/2102.03334}
+}
+
+@misc{li2021align,
+  title         = {Align before Fuse: Vision and Language Representation Learning with Momentum Distillation},
+  author        = {Junnan Li and Ramprasaath R. Selvaraju and Akhilesh Deepak Gotmare and Shafiq Joty and Caiming Xiong and Steven Hoi},
+  year          = {2021},
+  eprint        = {2107.07651},
+  archivePrefix = {arXiv},
+  primaryClass  = {cs.CV},
+  url           = {https://arxiv.org/abs/2107.07651}
+}
+
+@misc{zadeh2017tensor,
+  title         = {Tensor Fusion Network for Multimodal Sentiment Analysis},
+  author        = {Amir Zadeh and Minghai Chen and Soujanya Poria and Erik Cambria and Louis-Philippe Morency},
+  year          = {2017},
+  eprint        = {1707.07250},
+  archivePrefix = {arXiv},
+  primaryClass  = {cs.CL},
+  url           = {https://arxiv.org/abs/1707.07250}
+}
+
+@misc{perez2017film,
+  title         = {FiLM: Visual Reasoning with a General Conditioning Layer},
+  author        = {Ethan Perez and Florian Strub and Harm de Vries and Vincent Dumoulin and Aaron Courville},
+  year          = {2017},
+  eprint        = {1709.07871},
+  archivePrefix = {arXiv},
+  primaryClass  = {cs.CV},
+  url           = {https://arxiv.org/abs/1709.07871}
+}
+
+@misc{jaegle2021perceiver,
+  title         = {Perceiver: General Perception with Iterative Attention},
+  author        = {Andrew Jaegle and Felix Gimeno and Andrew Brock and Andrew Zisserman and Oriol Vinyals and Joao Carreira},
+  year          = {2021},
+  eprint        = {2103.03206},
+  archivePrefix = {arXiv},
+  primaryClass  = {cs.CV},
+  url           = {https://arxiv.org/abs/2103.03206}
+}
+
+@misc{nagrani2021attention,
+  title         = {Attention Bottlenecks for Multimodal Fusion},
+  author        = {Arsha Nagrani and Shan Yang and Anurag Arnab and Aren Jansen and Cordelia Schmid and Chen Sun},
+  year          = {2021},
+  eprint        = {2107.00135},
+  archivePrefix = {arXiv},
+  primaryClass  = {cs.CV},
+  url           = {https://arxiv.org/abs/2107.00135}
+}
+
+@inproceedings{alayrac2022flamingo,
+  title         = {Flamingo: a Visual Language Model for Few-Shot Learning},
+  author        = {Jean-Baptiste Alayrac and Jeff Donahue and Pauline Luc and Antoine Miech and Iain Barr and Yana Hasson and Karel Lenc and Arthur Mensch and Katie Millican and Malcolm Reynolds and Roman Ring and Eliza Rutherford and Serkan Cabi and Tengda Han and Zhitao Gong and Sina Samangooei and Marianne Monteiro and Jacob Menick and Sebastian Borgeaud and Andrew Brock and Aida Nematzadeh and Sahand Sharifzadeh and Mikolaj Binkowski and Ricardo Barreira and Oriol Vinyals and Andrew Zisserman and Karen Simonyan},
+  booktitle     = {Advances in Neural Information Processing Systems (NeurIPS)},
+  year          = {2022},
+  eprint        = {2204.14198},
+  archivePrefix = {arXiv},
+  primaryClass  = {cs.CV},
+  url           = {https://arxiv.org/abs/2204.14198}
+}
+
+@misc{li2023blip2,
+  title         = {BLIP-2: Bootstrapping Language-Image Pre-training with Frozen Image Encoders and Large Language Models},
+  author        = {Junnan Li and Dongxu Li and Silvio Savarese and Steven Hoi},
+  year          = {2023},
+  eprint        = {2301.12597},
+  archivePrefix = {arXiv},
+  primaryClass  = {cs.CV},
+  url           = {https://arxiv.org/abs/2301.12597}
+}
+
+@inproceedings{liu2023visual,
+  title         = {Visual Instruction Tuning},
+  author        = {Haotian Liu and Chunyuan Li and Qingyang Wu and Yong Jae Lee},
+  booktitle     = {Advances in Neural Information Processing Systems (NeurIPS)},
+  year          = {2023},
+  eprint        = {2304.08485},
+  archivePrefix = {arXiv},
+  primaryClass  = {cs.CV},
+  url           = {https://arxiv.org/abs/2304.08485}
+}
+
+% ---------------------------------------------------------------------------
+% Graph neural networks
+% ---------------------------------------------------------------------------
+
+@misc{gilmer2017neural,
+  title         = {Neural Message Passing for Quantum Chemistry},
+  author        = {Justin Gilmer and Samuel S. Schoenholz and Patrick F. Riley and Oriol Vinyals and George E. Dahl},
+  year          = {2017},
+  eprint        = {1704.01212},
+  archivePrefix = {arXiv},
+  primaryClass  = {cs.LG},
+  url           = {https://arxiv.org/abs/1704.01212}
+}
+
+@article{scarselli2009graph,
+  title   = {The Graph Neural Network Model},
+  author  = {Franco Scarselli and Marco Gori and Ah Chung Tsoi and Markus Hagenbuchner and Gabriele Monfardini},
+  journal = {IEEE Transactions on Neural Networks},
+  volume  = {20},
+  number  = {1},
+  pages   = {61--80},
+  year    = {2009},
+  doi     = {10.1109/TNN.2008.2005605}
+}
+
+@misc{battaglia2018relational,
+  title         = {Relational inductive biases, deep learning, and graph networks},
+  author        = {Peter W. Battaglia and Jessica B. Hamrick and Victor Bapst and Alvaro Sanchez-Gonzalez and Vinicius Zambaldi and Mateusz Malinowski and Andrea Tacchetti and David Raposo and Adam Santoro and Ryan Faulkner and others},
+  year          = {2018},
+  eprint        = {1806.01261},
+  archivePrefix = {arXiv},
+  primaryClass  = {cs.LG},
+  url           = {https://arxiv.org/abs/1806.01261}
+}
+
+@misc{zaheer2017deep,
+  title         = {Deep Sets},
+  author        = {Manzil Zaheer and Satwik Kottur and Siamak Ravanbakhsh and Barnabas Poczos and Ruslan Salakhutdinov and Alexander Smola},
+  year          = {2017},
+  eprint        = {1703.06114},
+  archivePrefix = {arXiv},
+  primaryClass  = {cs.LG},
+  url           = {https://arxiv.org/abs/1703.06114}
+}
+
+@inproceedings{kipf2017semi,
+  title         = {Semi-Supervised Classification with Graph Convolutional Networks},
+  author        = {Thomas N. Kipf and Max Welling},
+  booktitle     = {International Conference on Learning Representations (ICLR)},
+  year          = {2017},
+  eprint        = {1609.02907},
+  archivePrefix = {arXiv},
+  primaryClass  = {cs.LG},
+  url           = {https://arxiv.org/abs/1609.02907}
+}
+
+@inproceedings{hamilton2017inductive,
+  title         = {Inductive Representation Learning on Large Graphs},
+  author        = {William L. Hamilton and Rex Ying and Jure Leskovec},
+  booktitle     = {Advances in Neural Information Processing Systems (NIPS)},
+  year          = {2017},
+  eprint        = {1706.02216},
+  archivePrefix = {arXiv},
+  primaryClass  = {cs.SI},
+  url           = {https://arxiv.org/abs/1706.02216}
+}
+
+@inproceedings{velickovic2018graph,
+  title         = {Graph Attention Networks},
+  author        = {Petar Veličković and Guillem Cucurull and Arantxa Casanova and Adriana Romero and Pietro Liò and Yoshua Bengio},
+  booktitle     = {International Conference on Learning Representations (ICLR)},
+  year          = {2018},
+  eprint        = {1710.10903},
+  archivePrefix = {arXiv},
+  primaryClass  = {stat.ML},
+  url           = {https://arxiv.org/abs/1710.10903}
+}
+
+@misc{li2018deeper,
+  title         = {Deeper Insights into Graph Convolutional Networks for Semi-Supervised Learning},
+  author        = {Qimai Li and Zhichao Han and Xiao-Ming Wu},
+  year          = {2018},
+  eprint        = {1801.07606},
+  archivePrefix = {arXiv},
+  primaryClass  = {cs.LG},
+  url           = {https://arxiv.org/abs/1801.07606}
+}
+
+@misc{oono2019graph,
+  title         = {Graph Neural Networks Exponentially Lose Expressive Power for Node Classification},
+  author        = {Kenta Oono and Taiji Suzuki},
+  year          = {2019},
+  eprint        = {1905.10947},
+  archivePrefix = {arXiv},
+  primaryClass  = {cs.LG},
+  url           = {https://arxiv.org/abs/1905.10947}
+}
+
+@inproceedings{xu2019powerful,
+  title         = {How Powerful are Graph Neural Networks?},
+  author        = {Keyulu Xu and Weihua Hu and Jure Leskovec and Stefanie Jegelka},
+  booktitle     = {International Conference on Learning Representations (ICLR)},
+  year          = {2019},
+  eprint        = {1810.00826},
+  archivePrefix = {arXiv},
+  primaryClass  = {cs.LG},
+  url           = {https://arxiv.org/abs/1810.00826}
+}
+
+@misc{morris2018weisfeiler,
+  title         = {Weisfeiler and Leman Go Neural: Higher-order Graph Neural Networks},
+  author        = {Christopher Morris and Martin Ritzert and Matthias Fey and William L. Hamilton and Jan Eric Lenssen and Gaurav Rattan and Martin Grohe},
+  year          = {2018},
+  eprint        = {1810.02244},
+  archivePrefix = {arXiv},
+  primaryClass  = {cs.LG},
+  url           = {https://arxiv.org/abs/1810.02244}
+}
+
+@article{shervashidze2011weisfeiler,
+  title   = {Weisfeiler-Lehman Graph Kernels},
+  author  = {Nino Shervashidze and Pascal Schweitzer and Erik Jan van Leeuwen and Kurt Mehlhorn and Karsten M. Borgwardt},
+  journal = {Journal of Machine Learning Research},
+  volume  = {12},
+  pages   = {2539--2561},
+  year    = {2011},
+  url     = {https://jmlr.org/papers/v12/shervashidze11a.html}
+}
+
+@misc{bronstein2021geometric,
+  title         = {Geometric Deep Learning: Grids, Groups, Graphs, Geodesics, and Gauges},
+  author        = {Michael M. Bronstein and Joan Bruna and Taco Cohen and Petar Veličković},
+  year          = {2021},
+  eprint        = {2104.13478},
+  archivePrefix = {arXiv},
+  primaryClass  = {cs.LG},
+  url           = {https://arxiv.org/abs/2104.13478}
+}
+
+@book{hamilton2020graph,
+  title     = {Graph Representation Learning},
+  author    = {William L. Hamilton},
+  series    = {Synthesis Lectures on Artificial Intelligence and Machine Learning},
+  publisher = {Morgan \& Claypool},
+  year      = {2020},
+  doi       = {10.2200/S01045ED1V01Y202009AIM046},
+  url       = {https://www.cs.mcgill.ca/~wlh/grl_book/}
+}
+
+@misc{bruna2013spectral,
+  title         = {Spectral Networks and Locally Connected Networks on Graphs},
+  author        = {Joan Bruna and Wojciech Zaremba and Arthur Szlam and Yann LeCun},
+  year          = {2013},
+  eprint        = {1312.6203},
+  archivePrefix = {arXiv},
+  primaryClass  = {cs.LG},
+  url           = {https://arxiv.org/abs/1312.6203}
+}
+
+@inproceedings{defferrard2016convolutional,
+  title         = {Convolutional Neural Networks on Graphs with Fast Localized Spectral Filtering},
+  author        = {Michaël Defferrard and Xavier Bresson and Pierre Vandergheynst},
+  booktitle     = {Advances in Neural Information Processing Systems (NIPS)},
+  year          = {2016},
+  eprint        = {1606.09375},
+  archivePrefix = {arXiv},
+  primaryClass  = {cs.LG},
+  url           = {https://arxiv.org/abs/1606.09375}
+}
+
+@article{hammond2011wavelets,
+  title   = {Wavelets on graphs via spectral graph theory},
+  author  = {David K. Hammond and Pierre Vandergheynst and Rémi Gribonval},
+  journal = {Applied and Computational Harmonic Analysis},
+  volume  = {30},
+  number  = {2},
+  pages   = {129--150},
+  year    = {2011},
+  doi     = {10.1016/j.acha.2010.04.005}
+}
+
+@article{shuman2013emerging,
+  title   = {The emerging field of signal processing on graphs: Extending high-dimensional data analysis to networks and other irregular domains},
+  author  = {David I. Shuman and Sunil K. Narang and Pascal Frossard and Antonio Ortega and Pierre Vandergheynst},
+  journal = {IEEE Signal Processing Magazine},
+  volume  = {30},
+  number  = {3},
+  pages   = {83--98},
+  year    = {2013},
+  doi     = {10.1109/MSP.2012.2235192}
+}
+
+@misc{brody2021attentive,
+  title         = {How Attentive are Graph Attention Networks?},
+  author        = {Shaked Brody and Uri Alon and Eran Yahav},
+  year          = {2021},
+  eprint        = {2105.14491},
+  archivePrefix = {arXiv},
+  primaryClass  = {cs.LG},
+  url           = {https://arxiv.org/abs/2105.14491}
+}
+
+@misc{wu2019simplifying,
+  title         = {Simplifying Graph Convolutional Networks},
+  author        = {Felix Wu and Tianyi Zhang and Amauri Holanda de Souza and Christopher Fifty and Tao Yu and Kilian Q. Weinberger},
+  year          = {2019},
+  eprint        = {1902.07153},
+  archivePrefix = {arXiv},
+  primaryClass  = {cs.LG},
+  url           = {https://arxiv.org/abs/1902.07153}
+}
+
+@article{sen2008collective,
+  title   = {Collective Classification in Network Data},
+  author  = {Prithviraj Sen and Galileo Namata and Mustafa Bilgic and Lise Getoor and Brian Gallagher and Tina Eliassi-Rad},
+  journal = {AI Magazine},
+  volume  = {29},
+  number  = {3},
+  pages   = {93--106},
+  year    = {2008},
+  doi     = {10.1609/aimag.v29i3.2157}
+}
+
+@misc{shchur2018pitfalls,
+  title         = {Pitfalls of Graph Neural Network Evaluation},
+  author        = {Oleksandr Shchur and Maximilian Mumme and Aleksandar Bojchevski and Stephan Günnemann},
+  year          = {2018},
+  eprint        = {1811.05868},
+  archivePrefix = {arXiv},
+  primaryClass  = {cs.LG},
+  url           = {https://arxiv.org/abs/1811.05868}
+}
+
+@misc{hu2020open,
+  title         = {Open Graph Benchmark: Datasets for Machine Learning on Graphs},
+  author        = {Weihua Hu and Matthias Fey and Marinka Zitnik and Yuxiao Dong and Hongyu Ren and Bowen Liu and Michele Catasta and Jure Leskovec},
+  year          = {2020},
+  eprint        = {2005.00687},
+  archivePrefix = {arXiv},
+  primaryClass  = {cs.LG},
+  url           = {https://arxiv.org/abs/2005.00687}
+}
+
+% ---------------------------------------------------------------------------
+% Knowledge graphs and knowledge-graph embeddings
+% ---------------------------------------------------------------------------
+
+@inproceedings{bordes2013translating,
+  title     = {Translating Embeddings for Modeling Multi-relational Data},
+  author    = {Antoine Bordes and Nicolas Usunier and Alberto Garcia-Durán and Jason Weston and Oksana Yakhnenko},
+  booktitle = {Advances in Neural Information Processing Systems 26 (NIPS 2013)},
+  year      = {2013},
+  url       = {https://papers.nips.cc/paper/2013/hash/1cecc7a77928ca8133fa24680a88d2f9-Abstract.html}
+}
+
+@inproceedings{nickel2011three,
+  title     = {A Three-Way Model for Collective Learning on Multi-Relational Data},
+  author    = {Maximilian Nickel and Volker Tresp and Hans-Peter Kriegel},
+  booktitle = {Proceedings of the 28th International Conference on Machine Learning (ICML)},
+  year      = {2011},
+  url       = {https://icml.cc/2011/papers/438_icmlpaper.pdf}
+}
+
+@misc{yang2014embedding,
+  title         = {Embedding Entities and Relations for Learning and Inference in Knowledge Bases},
+  author        = {Bishan Yang and Wen-tau Yih and Xiaodong He and Jianfeng Gao and Li Deng},
+  year          = {2014},
+  eprint        = {1412.6575},
+  archivePrefix = {arXiv},
+  primaryClass  = {cs.CL},
+  url           = {https://arxiv.org/abs/1412.6575}
+}
+
+@misc{trouillon2016complex,
+  title         = {Complex Embeddings for Simple Link Prediction},
+  author        = {Théo Trouillon and Johannes Welbl and Sebastian Riedel and Éric Gaussier and Guillaume Bouchard},
+  year          = {2016},
+  eprint        = {1606.06357},
+  archivePrefix = {arXiv},
+  primaryClass  = {cs.AI},
+  url           = {https://arxiv.org/abs/1606.06357}
+}
+
+@inproceedings{sun2019rotate,
+  title         = {RotatE: Knowledge Graph Embedding by Relational Rotation in Complex Space},
+  author        = {Zhiqing Sun and Zhi-Hong Deng and Jian-Yun Nie and Jian Tang},
+  booktitle     = {International Conference on Learning Representations (ICLR)},
+  year          = {2019},
+  eprint        = {1902.10197},
+  archivePrefix = {arXiv},
+  primaryClass  = {cs.LG},
+  url           = {https://arxiv.org/abs/1902.10197}
+}
+
+@article{nickel2016review,
+  title         = {A Review of Relational Machine Learning for Knowledge Graphs},
+  author        = {Maximilian Nickel and Kevin Murphy and Volker Tresp and Evgeniy Gabrilovich},
+  journal       = {Proceedings of the IEEE},
+  volume        = {104},
+  number        = {1},
+  pages         = {11--33},
+  year          = {2016},
+  doi           = {10.1109/JPROC.2015.2483592},
+  eprint        = {1503.00759},
+  archivePrefix = {arXiv},
+  url           = {https://arxiv.org/abs/1503.00759}
+}
+
+@article{wang2017knowledge,
+  title   = {Knowledge Graph Embedding: A Survey of Approaches and Applications},
+  author  = {Quan Wang and Zhendong Mao and Bin Wang and Li Guo},
+  journal = {IEEE Transactions on Knowledge and Data Engineering},
+  volume  = {29},
+  number  = {12},
+  pages   = {2724--2743},
+  year    = {2017},
+  doi     = {10.1109/TKDE.2017.2754499}
+}
+
+@misc{hogan2020knowledge,
+  title         = {Knowledge Graphs},
+  author        = {Aidan Hogan and Eva Blomqvist and Michael Cochez and Claudia d'Amato and Gerard de Melo and Claudio Gutierrez and others},
+  year          = {2020},
+  eprint        = {2003.02320},
+  archivePrefix = {arXiv},
+  primaryClass  = {cs.AI},
+  url           = {https://arxiv.org/abs/2003.02320}
+}
+
+@inproceedings{toutanova2015observed,
+  title     = {Observed versus latent features for knowledge base and text inference},
+  author    = {Kristina Toutanova and Danqi Chen},
+  booktitle = {Proceedings of the 3rd Workshop on Continuous Vector Space Models and their Compositionality},
+  pages     = {57--66},
+  year      = {2015},
+  doi       = {10.18653/v1/W15-4007}
+}
+
+@misc{dettmers2017convolutional,
+  title         = {Convolutional 2D Knowledge Graph Embeddings},
+  author        = {Tim Dettmers and Pasquale Minervini and Pontus Stenetorp and Sebastian Riedel},
+  year          = {2017},
+  eprint        = {1707.01476},
+  archivePrefix = {arXiv},
+  primaryClass  = {cs.LG},
+  url           = {https://arxiv.org/abs/1707.01476}
+}
+
+@misc{kazemi2018simple,
+  title         = {SimplE Embedding for Link Prediction in Knowledge Graphs},
+  author        = {Seyed Mehran Kazemi and David Poole},
+  year          = {2018},
+  eprint        = {1802.04868},
+  archivePrefix = {arXiv},
+  primaryClass  = {stat.ML},
+  url           = {https://arxiv.org/abs/1802.04868}
+}
+
+@misc{lacroix2018canonical,
+  title         = {Canonical Tensor Decomposition for Knowledge Base Completion},
+  author        = {Timothée Lacroix and Nicolas Usunier and Guillaume Obozinski},
+  year          = {2018},
+  eprint        = {1806.07297},
+  archivePrefix = {arXiv},
+  primaryClass  = {stat.ML},
+  url           = {https://arxiv.org/abs/1806.07297}
+}
+
+@misc{sun2019reevaluation,
+  title         = {A Re-evaluation of Knowledge Graph Completion Methods},
+  author        = {Zhiqing Sun and Shikhar Vashishth and Soumya Sanyal and Partha Talukdar and Yiming Yang},
+  year          = {2019},
+  eprint        = {1911.03903},
+  archivePrefix = {arXiv},
+  primaryClass  = {cs.LG},
+  url           = {https://arxiv.org/abs/1911.03903}
+}
+
+@misc{yao2019kgbert,
+  title         = {KG-BERT: BERT for Knowledge Graph Completion},
+  author        = {Liang Yao and Chengsheng Mao and Yuan Luo},
+  year          = {2019},
+  eprint        = {1909.03193},
+  archivePrefix = {arXiv},
+  primaryClass  = {cs.CL},
+  url           = {https://arxiv.org/abs/1909.03193}
+}

@@ -1,0 +1,736 @@
+% Bibliography for the machine-learning-toolkit series (regression, PCA/SVD,
+% kernel methods and SVMs, the ML/RL/OR glossary and the learning path).
+% Every entry was checked against Crossref, the arXiv API or the publisher /
+% author page (title, first author, year) on 2026-12-02.
+
+% ---------------------------------------------------------------------------
+% Textbooks and course-level references
+% ---------------------------------------------------------------------------
+
+@book{bishop2006prml,
+  title     = {Pattern Recognition and Machine Learning},
+  author    = {Bishop, Christopher M.},
+  year      = {2006},
+  publisher = {Springer},
+  series    = {Information Science and Statistics},
+  isbn      = {978-0-387-31073-2},
+  doi       = {10.1007/978-0-387-45528-0},
+  url       = {https://www.microsoft.com/en-us/research/publication/pattern-recognition-machine-learning/}
+}
+
+@book{hastie2009esl,
+  title     = {The Elements of Statistical Learning: Data Mining, Inference, and Prediction},
+  author    = {Hastie, Trevor and Tibshirani, Robert and Friedman, Jerome},
+  year      = {2009},
+  edition   = {2},
+  publisher = {Springer},
+  series    = {Springer Series in Statistics},
+  doi       = {10.1007/978-0-387-84858-7},
+  url       = {https://hastie.su.domains/ElemStatLearn/}
+}
+
+@book{james2021isl,
+  title     = {An Introduction to Statistical Learning: with Applications in R},
+  author    = {James, Gareth and Witten, Daniela and Hastie, Trevor and Tibshirani, Robert},
+  year      = {2021},
+  edition   = {2},
+  publisher = {Springer},
+  series    = {Springer Texts in Statistics},
+  doi       = {10.1007/978-1-0716-1418-1},
+  url       = {https://www.statlearning.com/}
+}
+
+@book{murphy2022pml,
+  title     = {Probabilistic Machine Learning: An Introduction},
+  author    = {Murphy, Kevin P.},
+  year      = {2022},
+  publisher = {MIT Press},
+  url       = {https://probml.github.io/pml-book/book1.html}
+}
+
+@book{goodfellow2016deep,
+  title     = {Deep Learning},
+  author    = {Goodfellow, Ian and Bengio, Yoshua and Courville, Aaron},
+  year      = {2016},
+  publisher = {MIT Press},
+  url       = {https://www.deeplearningbook.org/}
+}
+
+@book{deisenroth2020mml,
+  title     = {Mathematics for Machine Learning},
+  author    = {Deisenroth, Marc Peter and Faisal, A. Aldo and Ong, Cheng Soon},
+  year      = {2020},
+  publisher = {Cambridge University Press},
+  doi       = {10.1017/9781108679930},
+  url       = {https://mml-book.github.io/}
+}
+
+@misc{zhang2021d2l,
+  title         = {Dive into Deep Learning},
+  author        = {Zhang, Aston and Lipton, Zachary C. and Li, Mu and Smola, Alexander J.},
+  year          = {2021},
+  eprint        = {2106.11342},
+  archivePrefix = {arXiv},
+  url           = {https://d2l.ai/}
+}
+
+@book{hardt2022patterns,
+  title         = {Patterns, Predictions, and Actions: Foundations of Machine Learning},
+  author        = {Hardt, Moritz and Recht, Benjamin},
+  year          = {2022},
+  publisher     = {Princeton University Press},
+  eprint        = {2102.05242},
+  archivePrefix = {arXiv},
+  url           = {https://mlstory.org/}
+}
+
+@book{boyd2004convex,
+  title     = {Convex Optimization},
+  author    = {Boyd, Stephen and Vandenberghe, Lieven},
+  year      = {2004},
+  publisher = {Cambridge University Press},
+  doi       = {10.1017/CBO9780511804441},
+  url       = {https://web.stanford.edu/~boyd/cvxbook/}
+}
+
+@book{nocedal2006numerical,
+  title     = {Numerical Optimization},
+  author    = {Nocedal, Jorge and Wright, Stephen J.},
+  year      = {2006},
+  edition   = {2},
+  publisher = {Springer},
+  series    = {Springer Series in Operations Research and Financial Engineering},
+  doi       = {10.1007/978-0-387-40065-5}
+}
+
+@book{bertsimas1997lo,
+  title     = {Introduction to Linear Optimization},
+  author    = {Bertsimas, Dimitris and Tsitsiklis, John N.},
+  year      = {1997},
+  publisher = {Athena Scientific},
+  isbn      = {978-1-886529-19-9},
+  url       = {http://athenasc.com/linoptbook.html}
+}
+
+@book{wolsey2020ip,
+  title     = {Integer Programming},
+  author    = {Wolsey, Laurence A.},
+  year      = {2020},
+  edition   = {2},
+  publisher = {Wiley},
+  doi       = {10.1002/9781119606475}
+}
+
+@book{korte2018combinatorial,
+  title     = {Combinatorial Optimization: Theory and Algorithms},
+  author    = {Korte, Bernhard and Vygen, Jens},
+  year      = {2018},
+  edition   = {6},
+  publisher = {Springer},
+  series    = {Algorithms and Combinatorics},
+  doi       = {10.1007/978-3-662-56039-6}
+}
+
+@book{williamson2011approx,
+  title     = {The Design of Approximation Algorithms},
+  author    = {Williamson, David P. and Shmoys, David B.},
+  year      = {2011},
+  publisher = {Cambridge University Press},
+  doi       = {10.1017/CBO9780511921735},
+  url       = {https://www.designofapproxalgs.com/}
+}
+
+@book{toth2014vehicle,
+  title     = {Vehicle Routing: Problems, Methods, and Applications},
+  editor    = {Toth, Paolo and Vigo, Daniele},
+  author    = {Toth, Paolo and Vigo, Daniele},
+  year      = {2014},
+  edition   = {2},
+  publisher = {SIAM},
+  series    = {MOS-SIAM Series on Optimization},
+  doi       = {10.1137/1.9781611973594}
+}
+
+@book{sutton2018rl,
+  title     = {Reinforcement Learning: An Introduction},
+  author    = {Sutton, Richard S. and Barto, Andrew G.},
+  year      = {2018},
+  edition   = {2},
+  publisher = {MIT Press},
+  url       = {http://incompleteideas.net/book/the-book-2nd.html}
+}
+
+@book{puterman1994mdp,
+  title     = {Markov Decision Processes: Discrete Stochastic Dynamic Programming},
+  author    = {Puterman, Martin L.},
+  year      = {1994},
+  publisher = {Wiley},
+  series    = {Wiley Series in Probability and Statistics},
+  doi       = {10.1002/9780470316887}
+}
+
+@book{bertsekas2019rl,
+  title     = {Reinforcement Learning and Optimal Control},
+  author    = {Bertsekas, Dimitri P.},
+  year      = {2019},
+  publisher = {Athena Scientific},
+  url       = {https://web.mit.edu/dimitrib/www/RLbook.html}
+}
+
+@book{lattimore2020bandit,
+  title     = {Bandit Algorithms},
+  author    = {Lattimore, Tor and Szepesv{\'a}ri, Csaba},
+  year      = {2020},
+  publisher = {Cambridge University Press},
+  doi       = {10.1017/9781108571401},
+  url       = {https://tor-lattimore.com/downloads/book/book.pdf}
+}
+
+@book{vapnik2000nature,
+  title     = {The Nature of Statistical Learning Theory},
+  author    = {Vapnik, Vladimir N.},
+  year      = {2000},
+  edition   = {2},
+  publisher = {Springer},
+  doi       = {10.1007/978-1-4757-3264-1}
+}
+
+@book{shawetaylor2004kernel,
+  title     = {Kernel Methods for Pattern Analysis},
+  author    = {Shawe-Taylor, John and Cristianini, Nello},
+  year      = {2004},
+  publisher = {Cambridge University Press},
+  doi       = {10.1017/CBO9780511809682}
+}
+
+% ---------------------------------------------------------------------------
+% Regression and generalized linear models
+% ---------------------------------------------------------------------------
+
+@article{hoerl1970ridge,
+  title   = {Ridge Regression: Biased Estimation for Nonorthogonal Problems},
+  author  = {Hoerl, Arthur E. and Kennard, Robert W.},
+  journal = {Technometrics},
+  volume  = {12},
+  number  = {1},
+  pages   = {55--67},
+  year    = {1970},
+  doi     = {10.1080/00401706.1970.10488634}
+}
+
+@article{tibshirani1996lasso,
+  title   = {Regression Shrinkage and Selection via the Lasso},
+  author  = {Tibshirani, Robert},
+  journal = {Journal of the Royal Statistical Society: Series B (Methodological)},
+  volume  = {58},
+  number  = {1},
+  pages   = {267--288},
+  year    = {1996},
+  doi     = {10.1111/j.2517-6161.1996.tb02080.x}
+}
+
+@article{cox1958regression,
+  title   = {The Regression Analysis of Binary Sequences},
+  author  = {Cox, David R.},
+  journal = {Journal of the Royal Statistical Society: Series B (Methodological)},
+  volume  = {20},
+  number  = {2},
+  pages   = {215--232},
+  year    = {1958},
+  doi     = {10.1111/j.2517-6161.1958.tb00292.x}
+}
+
+@article{nelder1972glm,
+  title   = {Generalized Linear Models},
+  author  = {Nelder, John A. and Wedderburn, Robert W. M.},
+  journal = {Journal of the Royal Statistical Society: Series A (General)},
+  volume  = {135},
+  number  = {3},
+  pages   = {370--384},
+  year    = {1972},
+  doi     = {10.2307/2344614}
+}
+
+@article{albert1984existence,
+  title   = {On the Existence of Maximum Likelihood Estimates in Logistic Regression Models},
+  author  = {Albert, A. and Anderson, J. A.},
+  journal = {Biometrika},
+  volume  = {71},
+  number  = {1},
+  pages   = {1--10},
+  year    = {1984},
+  doi     = {10.1093/biomet/71.1.1}
+}
+
+@article{soudry2018implicit,
+  title         = {The Implicit Bias of Gradient Descent on Separable Data},
+  author        = {Soudry, Daniel and Hoffer, Elad and Nacson, Mor Shpigel and Gunasekar, Suriya and Srebro, Nathan},
+  journal       = {Journal of Machine Learning Research},
+  volume        = {19},
+  number        = {70},
+  pages         = {1--57},
+  year          = {2018},
+  eprint        = {1710.10345},
+  archivePrefix = {arXiv},
+  url           = {https://jmlr.org/papers/v19/18-188.html}
+}
+
+% ---------------------------------------------------------------------------
+% PCA, SVD and nonlinear embeddings
+% ---------------------------------------------------------------------------
+
+@article{pearson1901lines,
+  title   = {On Lines and Planes of Closest Fit to Systems of Points in Space},
+  author  = {Pearson, Karl},
+  journal = {The London, Edinburgh, and Dublin Philosophical Magazine and Journal of Science},
+  volume  = {2},
+  number  = {11},
+  pages   = {559--572},
+  year    = {1901},
+  doi     = {10.1080/14786440109462720}
+}
+
+@article{hotelling1933analysis,
+  title   = {Analysis of a Complex of Statistical Variables into Principal Components},
+  author  = {Hotelling, Harold},
+  journal = {Journal of Educational Psychology},
+  volume  = {24},
+  number  = {6},
+  pages   = {417--441},
+  year    = {1933},
+  doi     = {10.1037/h0071325}
+}
+
+@article{eckart1936approximation,
+  title   = {The Approximation of One Matrix by Another of Lower Rank},
+  author  = {Eckart, Carl and Young, Gale},
+  journal = {Psychometrika},
+  volume  = {1},
+  number  = {3},
+  pages   = {211--218},
+  year    = {1936},
+  doi     = {10.1007/BF02288367}
+}
+
+@article{mirsky1960symmetric,
+  title   = {Symmetric Gauge Functions and Unitarily Invariant Norms},
+  author  = {Mirsky, L.},
+  journal = {The Quarterly Journal of Mathematics},
+  volume  = {11},
+  number  = {1},
+  pages   = {50--59},
+  year    = {1960},
+  doi     = {10.1093/qmath/11.1.50}
+}
+
+@article{jolliffe2016pca,
+  title   = {Principal Component Analysis: A Review and Recent Developments},
+  author  = {Jolliffe, Ian T. and Cadima, Jorge},
+  journal = {Philosophical Transactions of the Royal Society A: Mathematical, Physical and Engineering Sciences},
+  volume  = {374},
+  number  = {2065},
+  pages   = {20150202},
+  year    = {2016},
+  doi     = {10.1098/rsta.2015.0202}
+}
+
+@article{tipping1999ppca,
+  title   = {Probabilistic Principal Component Analysis},
+  author  = {Tipping, Michael E. and Bishop, Christopher M.},
+  journal = {Journal of the Royal Statistical Society: Series B (Statistical Methodology)},
+  volume  = {61},
+  number  = {3},
+  pages   = {611--622},
+  year    = {1999},
+  doi     = {10.1111/1467-9868.00196}
+}
+
+@article{halko2011finding,
+  title         = {Finding Structure with Randomness: Probabilistic Algorithms for Constructing Approximate Matrix Decompositions},
+  author        = {Halko, Nathan and Martinsson, Per-Gunnar and Tropp, Joel A.},
+  journal       = {SIAM Review},
+  volume        = {53},
+  number        = {2},
+  pages         = {217--288},
+  year          = {2011},
+  doi           = {10.1137/090771806},
+  eprint        = {0909.4061},
+  archivePrefix = {arXiv}
+}
+
+@article{kessy2018whitening,
+  title         = {Optimal Whitening and Decorrelation},
+  author        = {Kessy, Agnan and Lewin, Alex and Strimmer, Korbinian},
+  journal       = {The American Statistician},
+  volume        = {72},
+  number        = {4},
+  pages         = {309--314},
+  year          = {2018},
+  doi           = {10.1080/00031305.2016.1277159},
+  eprint        = {1512.00809},
+  archivePrefix = {arXiv}
+}
+
+@article{gavish2014optimal,
+  title         = {The Optimal Hard Threshold for Singular Values is $4/\sqrt{3}$},
+  author        = {Gavish, Matan and Donoho, David L.},
+  journal       = {IEEE Transactions on Information Theory},
+  volume        = {60},
+  number        = {8},
+  pages         = {5040--5053},
+  year          = {2014},
+  doi           = {10.1109/TIT.2014.2323359},
+  eprint        = {1305.5870},
+  archivePrefix = {arXiv}
+}
+
+@article{cattell1966scree,
+  title   = {The Scree Test for the Number of Factors},
+  author  = {Cattell, Raymond B.},
+  journal = {Multivariate Behavioral Research},
+  volume  = {1},
+  number  = {2},
+  pages   = {245--276},
+  year    = {1966},
+  doi     = {10.1207/s15327906mbr0102_10}
+}
+
+@article{vandermaaten2008tsne,
+  title   = {Visualizing Data using t-SNE},
+  author  = {van der Maaten, Laurens and Hinton, Geoffrey},
+  journal = {Journal of Machine Learning Research},
+  volume  = {9},
+  number  = {86},
+  pages   = {2579--2605},
+  year    = {2008},
+  url     = {https://jmlr.org/papers/v9/vandermaaten08a.html}
+}
+
+@misc{mcinnes2018umap,
+  title         = {UMAP: Uniform Manifold Approximation and Projection for Dimension Reduction},
+  author        = {McInnes, Leland and Healy, John and Melville, James},
+  year          = {2018},
+  eprint        = {1802.03426},
+  archivePrefix = {arXiv},
+  url           = {https://arxiv.org/abs/1802.03426}
+}
+
+@article{wattenberg2016tsne,
+  title   = {How to Use t-SNE Effectively},
+  author  = {Wattenberg, Martin and Vi{\'e}gas, Fernanda and Johnson, Ian},
+  journal = {Distill},
+  volume  = {1},
+  year    = {2016},
+  doi     = {10.23915/distill.00002},
+  url     = {https://distill.pub/2016/misread-tsne/}
+}
+
+@article{scholkopf1998kpca,
+  title   = {Nonlinear Component Analysis as a Kernel Eigenvalue Problem},
+  author  = {Sch{\"o}lkopf, Bernhard and Smola, Alexander and M{\"u}ller, Klaus-Robert},
+  journal = {Neural Computation},
+  volume  = {10},
+  number  = {5},
+  pages   = {1299--1319},
+  year    = {1998},
+  doi     = {10.1162/089976698300017467}
+}
+
+% ---------------------------------------------------------------------------
+% Kernel methods and support vector machines
+% ---------------------------------------------------------------------------
+
+@article{cortes1995support,
+  title   = {Support-Vector Networks},
+  author  = {Cortes, Corinna and Vapnik, Vladimir},
+  journal = {Machine Learning},
+  volume  = {20},
+  number  = {3},
+  pages   = {273--297},
+  year    = {1995},
+  doi     = {10.1007/BF00994018}
+}
+
+@inproceedings{boser1992training,
+  title     = {A Training Algorithm for Optimal Margin Classifiers},
+  author    = {Boser, Bernhard E. and Guyon, Isabelle M. and Vapnik, Vladimir N.},
+  booktitle = {Proceedings of the Fifth Annual Workshop on Computational Learning Theory (COLT)},
+  pages     = {144--152},
+  year      = {1992},
+  doi       = {10.1145/130385.130401}
+}
+
+@techreport{platt1998smo,
+  title       = {Sequential Minimal Optimization: A Fast Algorithm for Training Support Vector Machines},
+  author      = {Platt, John C.},
+  institution = {Microsoft Research},
+  number      = {MSR-TR-98-14},
+  year        = {1998},
+  url         = {https://www.microsoft.com/en-us/research/publication/sequential-minimal-optimization-a-fast-algorithm-for-training-support-vector-machines/}
+}
+
+@article{keerthi2001improvements,
+  title   = {Improvements to Platt's SMO Algorithm for SVM Classifier Design},
+  author  = {Keerthi, S. S. and Shevade, S. K. and Bhattacharyya, C. and Murthy, K. R. K.},
+  journal = {Neural Computation},
+  volume  = {13},
+  number  = {3},
+  pages   = {637--649},
+  year    = {2001},
+  doi     = {10.1162/089976601300014493}
+}
+
+@article{fan2005working,
+  title   = {Working Set Selection Using Second Order Information for Training Support Vector Machines},
+  author  = {Fan, Rong-En and Chen, Pai-Hsuen and Lin, Chih-Jen},
+  journal = {Journal of Machine Learning Research},
+  volume  = {6},
+  pages   = {1889--1918},
+  year    = {2005},
+  url     = {https://jmlr.org/papers/v6/fan05a.html}
+}
+
+@article{chang2011libsvm,
+  title   = {LIBSVM: A Library for Support Vector Machines},
+  author  = {Chang, Chih-Chung and Lin, Chih-Jen},
+  journal = {ACM Transactions on Intelligent Systems and Technology},
+  volume  = {2},
+  number  = {3},
+  pages   = {1--27},
+  year    = {2011},
+  doi     = {10.1145/1961189.1961199},
+  url     = {https://www.csie.ntu.edu.tw/~cjlin/libsvm/}
+}
+
+@article{mercer1909functions,
+  title   = {Functions of Positive and Negative Type, and their Connection with the Theory of Integral Equations},
+  author  = {Mercer, James},
+  journal = {Philosophical Transactions of the Royal Society of London. Series A},
+  volume  = {209},
+  pages   = {415--446},
+  year    = {1909},
+  doi     = {10.1098/rsta.1909.0016}
+}
+
+@article{aronszajn1950reproducing,
+  title   = {Theory of Reproducing Kernels},
+  author  = {Aronszajn, N.},
+  journal = {Transactions of the American Mathematical Society},
+  volume  = {68},
+  number  = {3},
+  pages   = {337--404},
+  year    = {1950},
+  doi     = {10.1090/S0002-9947-1950-0051437-7}
+}
+
+@inproceedings{scholkopf2001representer,
+  title     = {A Generalized Representer Theorem},
+  author    = {Sch{\"o}lkopf, Bernhard and Herbrich, Ralf and Smola, Alex J.},
+  booktitle = {Computational Learning Theory (COLT 2001)},
+  series    = {Lecture Notes in Computer Science},
+  volume    = {2111},
+  pages     = {416--426},
+  year      = {2001},
+  doi       = {10.1007/3-540-44581-1_27}
+}
+
+@article{burges1998tutorial,
+  title   = {A Tutorial on Support Vector Machines for Pattern Recognition},
+  author  = {Burges, Christopher J. C.},
+  journal = {Data Mining and Knowledge Discovery},
+  volume  = {2},
+  number  = {2},
+  pages   = {121--167},
+  year    = {1998},
+  doi     = {10.1023/A:1009715923555}
+}
+
+@inproceedings{rahimi2007random,
+  title     = {Random Features for Large-Scale Kernel Machines},
+  author    = {Rahimi, Ali and Recht, Benjamin},
+  booktitle = {Advances in Neural Information Processing Systems 20 (NIPS 2007)},
+  year      = {2007},
+  url       = {https://papers.nips.cc/paper/2007/hash/013a006f03dbc5392effeb8f18fda755-Abstract.html}
+}
+
+% ---------------------------------------------------------------------------
+% Origin papers used by the glossary
+% ---------------------------------------------------------------------------
+
+@article{rumelhart1986learning,
+  title   = {Learning Representations by Back-Propagating Errors},
+  author  = {Rumelhart, David E. and Hinton, Geoffrey E. and Williams, Ronald J.},
+  journal = {Nature},
+  volume  = {323},
+  pages   = {533--536},
+  year    = {1986},
+  doi     = {10.1038/323533a0}
+}
+
+@inproceedings{kingma2015adam,
+  title         = {Adam: A Method for Stochastic Optimization},
+  author        = {Kingma, Diederik P. and Ba, Jimmy},
+  booktitle     = {International Conference on Learning Representations (ICLR)},
+  year          = {2015},
+  eprint        = {1412.6980},
+  archivePrefix = {arXiv},
+  url           = {https://arxiv.org/abs/1412.6980}
+}
+
+@inproceedings{vaswani2017attention,
+  title         = {Attention Is All You Need},
+  author        = {Vaswani, Ashish and Shazeer, Noam and Parmar, Niki and Uszkoreit, Jakob and Jones, Llion and Gomez, Aidan N. and Kaiser, {\L}ukasz and Polosukhin, Illia},
+  booktitle     = {Advances in Neural Information Processing Systems 30 (NIPS 2017)},
+  year          = {2017},
+  eprint        = {1706.03762},
+  archivePrefix = {arXiv},
+  url           = {https://arxiv.org/abs/1706.03762}
+}
+
+@article{watkins1992q,
+  title   = {Q-learning},
+  author  = {Watkins, Christopher J. C. H. and Dayan, Peter},
+  journal = {Machine Learning},
+  volume  = {8},
+  number  = {3--4},
+  pages   = {279--292},
+  year    = {1992},
+  doi     = {10.1007/BF00992698}
+}
+
+@article{williams1992simple,
+  title   = {Simple Statistical Gradient-Following Algorithms for Connectionist Reinforcement Learning},
+  author  = {Williams, Ronald J.},
+  journal = {Machine Learning},
+  volume  = {8},
+  number  = {3--4},
+  pages   = {229--256},
+  year    = {1992},
+  doi     = {10.1007/BF00992696}
+}
+
+@article{mnih2015human,
+  title   = {Human-Level Control through Deep Reinforcement Learning},
+  author  = {Mnih, Volodymyr and Kavukcuoglu, Koray and Silver, David and others},
+  journal = {Nature},
+  volume  = {518},
+  pages   = {529--533},
+  year    = {2015},
+  doi     = {10.1038/nature14236}
+}
+
+@misc{schulman2017ppo,
+  title         = {Proximal Policy Optimization Algorithms},
+  author        = {Schulman, John and Wolski, Filip and Dhariwal, Prafulla and Radford, Alec and Klimov, Oleg},
+  year          = {2017},
+  eprint        = {1707.06347},
+  archivePrefix = {arXiv},
+  url           = {https://arxiv.org/abs/1707.06347}
+}
+
+@article{auer2002finite,
+  title   = {Finite-time Analysis of the Multiarmed Bandit Problem},
+  author  = {Auer, Peter and Cesa-Bianchi, Nicol{\`o} and Fischer, Paul},
+  journal = {Machine Learning},
+  volume  = {47},
+  number  = {2--3},
+  pages   = {235--256},
+  year    = {2002},
+  doi     = {10.1023/A:1013689704352}
+}
+
+@article{land1960automatic,
+  title   = {An Automatic Method of Solving Discrete Programming Problems},
+  author  = {Land, A. H. and Doig, A. G.},
+  journal = {Econometrica},
+  volume  = {28},
+  number  = {3},
+  pages   = {497--520},
+  year    = {1960},
+  doi     = {10.2307/1910129}
+}
+
+@article{dantzig1959truck,
+  title   = {The Truck Dispatching Problem},
+  author  = {Dantzig, George B. and Ramser, John H.},
+  journal = {Management Science},
+  volume  = {6},
+  number  = {1},
+  pages   = {80--91},
+  year    = {1959},
+  doi     = {10.1287/mnsc.6.1.80}
+}
+
+@article{kirkpatrick1983sa,
+  title   = {Optimization by Simulated Annealing},
+  author  = {Kirkpatrick, S. and Gelatt, C. D. and Vecchi, M. P.},
+  journal = {Science},
+  volume  = {220},
+  number  = {4598},
+  pages   = {671--680},
+  year    = {1983},
+  doi     = {10.1126/science.220.4598.671}
+}
+
+@article{karmarkar1984new,
+  title   = {A New Polynomial-Time Algorithm for Linear Programming},
+  author  = {Karmarkar, N.},
+  journal = {Combinatorica},
+  volume  = {4},
+  number  = {4},
+  pages   = {373--395},
+  year    = {1984},
+  doi     = {10.1007/BF02579150}
+}
+
+% ---------------------------------------------------------------------------
+% Learning-augmented operations research
+% ---------------------------------------------------------------------------
+
+@article{bengio2021ml4co,
+  title         = {Machine Learning for Combinatorial Optimization: A Methodological Tour d'Horizon},
+  author        = {Bengio, Yoshua and Lodi, Andrea and Prouvost, Antoine},
+  journal       = {European Journal of Operational Research},
+  volume        = {290},
+  number        = {2},
+  pages         = {405--421},
+  year          = {2021},
+  doi           = {10.1016/j.ejor.2020.07.063},
+  eprint        = {1811.06128},
+  archivePrefix = {arXiv}
+}
+
+@article{cappart2023gnnco,
+  title         = {Combinatorial Optimization and Reasoning with Graph Neural Networks},
+  author        = {Cappart, Quentin and Ch{\'e}telat, Didier and Khalil, Elias B. and Lodi, Andrea and Morris, Christopher and Veli{\v{c}}kovi{\'c}, Petar},
+  journal       = {Journal of Machine Learning Research},
+  volume        = {24},
+  number        = {130},
+  pages         = {1--61},
+  year          = {2023},
+  eprint        = {2102.09544},
+  archivePrefix = {arXiv},
+  url           = {https://jmlr.org/papers/v24/21-0449.html}
+}
+
+@article{mazyavkina2021rlco,
+  title         = {Reinforcement Learning for Combinatorial Optimization: A Survey},
+  author        = {Mazyavkina, Nina and Sviridov, Sergey and Ivanov, Sergei and Burnaev, Evgeny},
+  journal       = {Computers \& Operations Research},
+  volume        = {134},
+  pages         = {105400},
+  year          = {2021},
+  doi           = {10.1016/j.cor.2021.105400},
+  eprint        = {2003.03600},
+  archivePrefix = {arXiv}
+}
+
+@inproceedings{kool2019attention,
+  title         = {Attention, Learn to Solve Routing Problems!},
+  author        = {Kool, Wouter and van Hoof, Herke and Welling, Max},
+  booktitle     = {International Conference on Learning Representations (ICLR)},
+  year          = {2019},
+  eprint        = {1803.08475},
+  archivePrefix = {arXiv},
+  url           = {https://arxiv.org/abs/1803.08475}
+}

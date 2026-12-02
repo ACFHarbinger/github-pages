@@ -148,8 +148,8 @@ The static server deliberately sends no `cache-control: no-store`. With that hea
   - The largest asset is a 20.8 MB JPG (`_next/static/media/Jinx-League-of-Legends-...jpg`), against a 1 MB limit. It is imported by `/content/reports`.
 
   The per-route budgets above are the real gate for initial JS.
-- **Home-page hydration mismatch** (React #418 and #423): shows up in every screenshot of `/`.
-- **Home `MediaMosaic` points at three images that do not exist in `public/images/`:** a broken visible image on the home page.
+- **Documented asset exception:** `public/wasm/highs/highs.wasm` (about 3.9 MB, the HiGHS solver for `/lab/lp-solver-wasm`) is listed in `assetExceptions` in `benchmark/measure.mjs`. It is fetched only after the visitor clicks "Load solver and solve", never on first load, so it does not count against the `largest` budget. Whether to keep shipping it is an open owner decision.
+- **Fixed at integration:** the home-page hydration mismatch (React #418/#423, caused by `WebGPUExperiment` reading `navigator.gpu` during render) and the three missing `MediaMosaic` images (now labelled placeholders).
 - **Legacy content issues:**
   - a TOC fragment typo in the RL notes post
   - legacy report `<select>`s without labels
