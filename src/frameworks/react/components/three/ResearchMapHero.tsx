@@ -59,7 +59,7 @@ export default function ResearchMapHero() {
           {open ? 'Close the 3D map' : 'Explore in 3D'}
         </button>
         {!open ? (
-          <span className="text-xs text-slate-500 dark:text-slate-400">Every article, project, demo and tag on the site as a 3D graph.</span>
+          <span className="text-xs text-slate-600 dark:text-slate-400">Every article, project, demo and tag on the site as a 3D graph.</span>
         ) : null}
       </div>
       <div id={regionId} ref={regionRef} tabIndex={-1} className="mt-4 focus:outline-none">

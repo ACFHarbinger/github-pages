@@ -34,6 +34,10 @@
     {
       "path": "/lab/optimizer-playground",
       "note": "All 26 demos are registered after integration, so /lab/<id> pages are indexable again and use the default SEO threshold (90)."
+    },
+    {
+      "path": "/content/posts/kernel-methods-and-svms",
+      "note": "Largest Markdown post in the export (about 1.6 MB of HTML, KaTeX and Shiki inlined). Added in phase B; see docs/QUALITY.md for the measured score."
     }
   ],
   "notes": [

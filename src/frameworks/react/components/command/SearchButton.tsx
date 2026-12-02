@@ -21,7 +21,9 @@ export default function SearchButton({ variant = 'compact', className = '', onBe
     setShortcut(/mac|iphone|ipad/i.test(platform) ? '⌘K' : 'Ctrl K');
   }, []);
 
-  const labelClass = variant === 'compact' ? 'hidden md:inline' : 'inline';
+  // Below md the compact label is visually hidden but still names the button,
+  // so the accessible name always matches the visible text (WCAG 2.5.3).
+  const labelClass = variant === 'compact' ? 'sr-only md:not-sr-only' : 'inline';
 
   return (
     <button
@@ -30,7 +32,6 @@ export default function SearchButton({ variant = 'compact', className = '', onBe
         onBeforeOpen?.();
         open();
       }}
-      aria-label="Search"
       aria-keyshortcuts="Control+K Meta+K"
       aria-haspopup="dialog"
       data-search-trigger=""

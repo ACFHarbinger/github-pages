@@ -38,12 +38,12 @@ export default function OtherIndexPage() {
                             <GlassCard className="p-6 h-full hover:border-blue-500/50 transition-colors cursor-pointer">
                                 <div className="flex justify-between items-start">
                                     <div>
-                                        <span className="text-xs font-bold text-blue-500 uppercase tracking-wider">{item.category}</span>
+                                        <span className="text-xs font-bold text-blue-600 dark:text-blue-400 uppercase tracking-wider">{item.category}</span>
                                         <h3 className="text-xl font-bold text-slate-900 dark:text-white mt-1 group-hover:text-blue-500 transition-colors">{item.title}</h3>
                                     </div>
                                     <ExternalLink size={18} className="text-slate-400 group-hover:text-blue-500" />
                                 </div>
-                                <p className="text-sm text-slate-500 mt-4">Click to view project.</p>
+                                <p className="text-sm text-slate-500 dark:text-slate-400 mt-4">Click to view project.</p>
                             </GlassCard>
                         </Link>
                     ))}

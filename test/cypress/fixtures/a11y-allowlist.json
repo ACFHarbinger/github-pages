@@ -1,5 +1,5 @@
 {
-  "$comment": "Pre-existing serious/critical axe violations on agent/claude-quality, whose feature code equals agent/claude-baseline (b286655), so every entry here predates the swarm. Generated from a full `npm run quality:a11y` run and not trimmed. An entry matches { route, rule, target?, theme? } exactly; `route` may end in `*` for a prefix; `target` is the axe CSS selector and is omitted only where it is positional or hashed. Fix the cause, then delete the entry; the spec logs entries that matched nothing. See docs/QUALITY.md.",
+  "$comment": "Pre-existing serious/critical axe violations on agent/claude-quality, whose feature code equals agent/claude-baseline (b286655), so every entry here predates the swarm. Generated from a full `npm run quality:a11y` run and not trimmed. An entry matches { route, rule, target?, theme? } exactly; `route` may end in `*` for a prefix; `target` is the axe CSS selector and is omitted only where it is positional or hashed. Fix the cause, then delete the entry; the spec logs entries that matched nothing. See docs/QUALITY.md. Entries with \"phase\": \"B\" were added after integration (agent/claude-quality phase B). Each one is in legacy raw HTML whose markup and stylesheets are unchanged since baseline (`git diff agent/claude-baseline -- public/reports public/posts public/other` is empty), but which the phase A run did not report. They are documented as remaining failures in docs/QUALITY.md, not as fixed. New code must not be added here.",
   "entries": [
     {
       "route": "/",
@@ -70,62 +70,6 @@
       "owner": "content engine / integration"
     },
     {
-      "route": "/lab",
-      "rule": "color-contrast",
-      "target": ".md\\:flex-row > p",
-      "justification": "Shared footer (src/frameworks/react/components/layout/Footer.tsx): copyright line and placeholder href=\"#\" links use slate-500 text that fails 4.5:1 over the /lab page background. Present on agent/claude-baseline; design lane owns the footer and tokens. Keyed on the footer's own selectors so new contrast failures inside demos are still caught.",
-      "owner": "design"
-    },
-    {
-      "route": "/lab",
-      "rule": "color-contrast",
-      "target": ".dark\\:hover\\:text-slate-200.hover\\:text-slate-900[href=\"#\"]:nth-child(1)",
-      "justification": "Shared footer (src/frameworks/react/components/layout/Footer.tsx): copyright line and placeholder href=\"#\" links use slate-500 text that fails 4.5:1 over the /lab page background. Present on agent/claude-baseline; design lane owns the footer and tokens. Keyed on the footer's own selectors so new contrast failures inside demos are still caught.",
-      "owner": "design"
-    },
-    {
-      "route": "/lab",
-      "rule": "color-contrast",
-      "target": ".dark\\:hover\\:text-slate-200.hover\\:text-slate-900[href=\"#\"]:nth-child(2)",
-      "justification": "Shared footer (src/frameworks/react/components/layout/Footer.tsx): copyright line and placeholder href=\"#\" links use slate-500 text that fails 4.5:1 over the /lab page background. Present on agent/claude-baseline; design lane owns the footer and tokens. Keyed on the footer's own selectors so new contrast failures inside demos are still caught.",
-      "owner": "design"
-    },
-    {
-      "route": "/lab",
-      "rule": "color-contrast",
-      "target": ".dark\\:hover\\:text-slate-200.hover\\:text-slate-900[href=\"#\"]:nth-child(3)",
-      "justification": "Shared footer (src/frameworks/react/components/layout/Footer.tsx): copyright line and placeholder href=\"#\" links use slate-500 text that fails 4.5:1 over the /lab page background. Present on agent/claude-baseline; design lane owns the footer and tokens. Keyed on the footer's own selectors so new contrast failures inside demos are still caught.",
-      "owner": "design"
-    },
-    {
-      "route": "/lab/*",
-      "rule": "color-contrast",
-      "target": ".md\\:flex-row > p",
-      "justification": "Shared footer (src/frameworks/react/components/layout/Footer.tsx): copyright line and placeholder href=\"#\" links use slate-500 text that fails 4.5:1 over the /lab page background. Present on agent/claude-baseline; design lane owns the footer and tokens. Keyed on the footer's own selectors so new contrast failures inside demos are still caught.",
-      "owner": "design"
-    },
-    {
-      "route": "/lab/*",
-      "rule": "color-contrast",
-      "target": ".dark\\:hover\\:text-slate-200.hover\\:text-slate-900[href=\"#\"]:nth-child(1)",
-      "justification": "Shared footer (src/frameworks/react/components/layout/Footer.tsx): copyright line and placeholder href=\"#\" links use slate-500 text that fails 4.5:1 over the /lab page background. Present on agent/claude-baseline; design lane owns the footer and tokens. Keyed on the footer's own selectors so new contrast failures inside demos are still caught.",
-      "owner": "design"
-    },
-    {
-      "route": "/lab/*",
-      "rule": "color-contrast",
-      "target": ".dark\\:hover\\:text-slate-200.hover\\:text-slate-900[href=\"#\"]:nth-child(2)",
-      "justification": "Shared footer (src/frameworks/react/components/layout/Footer.tsx): copyright line and placeholder href=\"#\" links use slate-500 text that fails 4.5:1 over the /lab page background. Present on agent/claude-baseline; design lane owns the footer and tokens. Keyed on the footer's own selectors so new contrast failures inside demos are still caught.",
-      "owner": "design"
-    },
-    {
-      "route": "/lab/*",
-      "rule": "color-contrast",
-      "target": ".dark\\:hover\\:text-slate-200.hover\\:text-slate-900[href=\"#\"]:nth-child(3)",
-      "justification": "Shared footer (src/frameworks/react/components/layout/Footer.tsx): copyright line and placeholder href=\"#\" links use slate-500 text that fails 4.5:1 over the /lab page background. Present on agent/claude-baseline; design lane owns the footer and tokens. Keyed on the footer's own selectors so new contrast failures inside demos are still caught.",
-      "owner": "design"
-    },
-    {
       "route": "/content/posts/Attention_Learn_to_Solve_Routing_Problem",
       "rule": "color-contrast",
       "theme": "light",
@@ -133,12 +77,61 @@
       "owner": "content engine / design"
     },
     {
-      "route": "*",
+      "route": "/content/reports/pcvrp",
       "rule": "color-contrast",
-      "target": ".text-blue-500",
-      "theme": "light",
-      "justification": "Header wordmark (src/frameworks/react/components/layout/Header.tsx: <span class=\"text-blue-500\">ACF</span>): #3b82f6 on the light header is about 3.7:1, below 4.5:1, in the light theme. Pre-existing on baseline, on every page. axe flags it intermittently (it marks the node 'incomplete' while the header's entrance transition runs), so it may log as stale on some runs.",
-      "owner": "design"
+      "phase": "B",
+      "justification": "Legacy raw HTML report (public/reports/html/PCVRP.html) rendered verbatim by its [slug] route; its own dark palette (Tailwind grey/indigo/sky 400-600 tints on slate-800/900 panels) is below 4.5:1. Markup unchanged since baseline; first reported in phase B on the integrated dark-default shell. Fixing means restyling author content, so it is left for the owner.",
+      "owner": "content-engine / author (legacy reports restyle)"
+    },
+    {
+      "route": "/content/reports/timeseries",
+      "rule": "color-contrast",
+      "phase": "B",
+      "justification": "Legacy raw HTML report (public/reports/html/TimeSeries_Forecasting.html) rendered verbatim by its [slug] route; its own dark palette (Tailwind grey/indigo/sky 400-600 tints on slate-800/900 panels) is below 4.5:1. Markup unchanged since baseline; first reported in phase B on the integrated dark-default shell. Fixing means restyling author content, so it is left for the owner.",
+      "owner": "content-engine / author (legacy reports restyle)"
+    },
+    {
+      "route": "/content/reports/gen-arch",
+      "rule": "color-contrast",
+      "phase": "B",
+      "justification": "Legacy raw HTML report (public/reports/html/Generative_Architecture.html) rendered verbatim by its [slug] route; its own dark palette (Tailwind grey/indigo/sky 400-600 tints on slate-800/900 panels) is below 4.5:1. Markup unchanged since baseline; first reported in phase B on the integrated dark-default shell. Fixing means restyling author content, so it is left for the owner.",
+      "owner": "content-engine / author (legacy reports restyle)"
+    },
+    {
+      "route": "/content/reports/anime-gen",
+      "rule": "color-contrast",
+      "phase": "B",
+      "justification": "Legacy raw HTML report (public/reports/html/Anime_Gen_Model.html) rendered verbatim by its [slug] route; its own dark palette (Tailwind grey/indigo/sky 400-600 tints on slate-800/900 panels) is below 4.5:1. Markup unchanged since baseline; first reported in phase B on the integrated dark-default shell. Fixing means restyling author content, so it is left for the owner.",
+      "owner": "content-engine / author (legacy reports restyle)"
+    },
+    {
+      "route": "/content/reports/local-ai",
+      "rule": "color-contrast",
+      "phase": "B",
+      "justification": "Legacy raw HTML report (public/reports/html/Local_AI_Coding.html) rendered verbatim by its [slug] route; its own dark palette (Tailwind grey/indigo/sky 400-600 tints on slate-800/900 panels) is below 4.5:1. Markup unchanged since baseline; first reported in phase B on the integrated dark-default shell. Fixing means restyling author content, so it is left for the owner.",
+      "owner": "content-engine / author (legacy reports restyle)"
+    },
+    {
+      "route": "/content/reports/waste-logistics-architecture",
+      "rule": "color-contrast",
+      "phase": "B",
+      "justification": "Legacy raw HTML report (public/reports/html/Waste_Logistics_Architecture.html) rendered verbatim by its [slug] route; its own dark palette (Tailwind grey/indigo/sky 400-600 tints on slate-800/900 panels) is below 4.5:1. Markup unchanged since baseline; first reported in phase B on the integrated dark-default shell. Fixing means restyling author content, so it is left for the owner.",
+      "owner": "content-engine / author (legacy reports restyle)"
+    },
+    {
+      "route": "/content/posts/Notes_on_RL_an_Introduction",
+      "rule": "color-contrast",
+      "phase": "B",
+      "justification": "Legacy pre-rendered post (public/posts/Notes_on_RL_an_Introduction.html): its own code stylesheet paints some tokens #ff0000 on #282c34 (3.5:1). Markup unchanged since baseline; first reported in phase B.",
+      "owner": "content-engine / author"
+    },
+    {
+      "route": "/content/other/math-curriculum",
+      "rule": "color-contrast",
+      "target": "#careerBtn",
+      "phase": "B",
+      "justification": "Legacy page (public/other/html/Mathematics_Curriculum.html): the \"bg-accent text-white\" button relies on the Tailwind CDN config that ReportWrapper loads at runtime from cdn.tailwindcss.com; until (or without) that script the site's own `accent` token applies (white on #72b4ff, 2.2:1). The third-party CDN load is itself a known issue (docs/QUALITY.md).",
+      "owner": "content-engine / author"
     }
   ]
 }

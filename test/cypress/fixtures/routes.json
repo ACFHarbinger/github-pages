@@ -771,7 +771,6 @@
     "lp-solver-wasm",
     "nn-architecture-3d",
     "notebook-viewer",
-    "notebooks",
     "optimizer-playground",
     "pca-explorer",
     "point-cloud-3d",

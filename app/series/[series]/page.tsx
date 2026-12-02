@@ -49,7 +49,7 @@ export default function SeriesPage({ params }: PageProps) {
           {first ? (
             <>
               {' '}
-              <Link href={first.href} className="text-blue-700 underline-offset-4 hover:underline dark:text-blue-300">
+              <Link href={first.href} className="text-blue-700 underline underline-offset-4 hover:decoration-2 dark:text-blue-300">
                 Start with part 1
               </Link>
               .

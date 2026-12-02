@@ -7,7 +7,7 @@ const { defineConfig } = require('cypress');
 module.exports = defineConfig({
     e2e: {
         baseUrl: process.env.CYPRESS_BASE_URL || 'http://localhost:3000/github-pages',
-        specPattern: ['e2e/**/*.cy.js', 'smoke/**/*.cy.js', 'a11y/**/*.cy.js'],
+        specPattern: ['e2e/**/*.cy.js', 'smoke/**/*.cy.js', 'features/**/*.cy.js', 'a11y/**/*.cy.js'],
         fixturesFolder: 'fixtures',
         supportFile: 'support/e2e.js',
         screenshotsFolder: 'screenshots',
