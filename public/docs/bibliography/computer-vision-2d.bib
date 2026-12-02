@@ -1,0 +1,750 @@
+% Bibliography for the computer-vision-2d series.
+% Every entry was checked against the arXiv API (title, first author) and/or the Crossref API
+% (DOI, title, first author, year) on 2026-12-02. The year field is the publication-venue year
+% where one exists, otherwise the first arXiv version's year.
+
+% ---------------------------------------------------------------------------
+% Foundations: convolution, receptive fields, early CNNs
+% ---------------------------------------------------------------------------
+
+@article{dumoulin2016guide,
+  title         = {A guide to convolution arithmetic for deep learning},
+  author        = {Dumoulin, Vincent and Visin, Francesco},
+  year          = {2016},
+  journal       = {arXiv preprint arXiv:1603.07285},
+  eprint        = {1603.07285},
+  archivePrefix = {arXiv},
+  url           = {https://arxiv.org/abs/1603.07285}
+}
+
+@article{lecun1998gradient,
+  title   = {Gradient-based learning applied to document recognition},
+  author  = {LeCun, Yann and Bottou, L{\'e}on and Bengio, Yoshua and Haffner, Patrick},
+  year    = {1998},
+  journal = {Proceedings of the IEEE},
+  volume  = {86},
+  number  = {11},
+  pages   = {2278--2324},
+  doi     = {10.1109/5.726791}
+}
+
+@article{lecun1989backpropagation,
+  title   = {Backpropagation Applied to Handwritten Zip Code Recognition},
+  author  = {LeCun, Yann and Boser, Bernhard and Denker, John S. and Henderson, Donnie and Howard, Richard E. and Hubbard, Wayne and Jackel, Lawrence D.},
+  year    = {1989},
+  journal = {Neural Computation},
+  volume  = {1},
+  number  = {4},
+  pages   = {541--551},
+  doi     = {10.1162/neco.1989.1.4.541}
+}
+
+@article{fukushima1980neocognitron,
+  title   = {Neocognitron: A self-organizing neural network model for a mechanism of pattern recognition unaffected by shift in position},
+  author  = {Fukushima, Kunihiko},
+  year    = {1980},
+  journal = {Biological Cybernetics},
+  volume  = {36},
+  number  = {4},
+  pages   = {193--202},
+  doi     = {10.1007/BF00344251}
+}
+
+@article{hubel1962receptive,
+  title   = {Receptive fields, binocular interaction and functional architecture in the cat's visual cortex},
+  author  = {Hubel, David H. and Wiesel, Torsten N.},
+  year    = {1962},
+  journal = {The Journal of Physiology},
+  volume  = {160},
+  number  = {1},
+  pages   = {106--154},
+  doi     = {10.1113/jphysiol.1962.sp006837}
+}
+
+@book{goodfellow2016deep,
+  title     = {Deep Learning},
+  author    = {Goodfellow, Ian and Bengio, Yoshua and Courville, Aaron},
+  year      = {2016},
+  publisher = {MIT Press},
+  url       = {https://www.deeplearningbook.org/}
+}
+
+@book{szeliski2022computer,
+  title     = {Computer Vision: Algorithms and Applications},
+  author    = {Szeliski, Richard},
+  year      = {2022},
+  edition   = {2},
+  publisher = {Springer},
+  series    = {Texts in Computer Science},
+  doi       = {10.1007/978-3-030-34372-9},
+  url       = {https://szeliski.org/Book/}
+}
+
+@inproceedings{chellapilla2006high,
+  title     = {High Performance Convolutional Neural Networks for Document Processing},
+  author    = {Chellapilla, Kumar and Puri, Sidd and Simard, Patrice},
+  year      = {2006},
+  booktitle = {Tenth International Workshop on Frontiers in Handwriting Recognition},
+  url       = {https://inria.hal.science/inria-00112631}
+}
+
+@article{chetlur2014cudnn,
+  title         = {cuDNN: Efficient Primitives for Deep Learning},
+  author        = {Chetlur, Sharan and Woolley, Cliff and Vandermersch, Philippe and Cohen, Jonathan and Tran, John and Catanzaro, Bryan and Shelhamer, Evan},
+  year          = {2014},
+  journal       = {arXiv preprint arXiv:1410.0759},
+  eprint        = {1410.0759},
+  archivePrefix = {arXiv},
+  url           = {https://arxiv.org/abs/1410.0759}
+}
+
+@article{araujo2019computing,
+  title   = {Computing Receptive Fields of Convolutional Neural Networks},
+  author  = {Araujo, Andr{\'e} and Norris, Wade and Sim, Jack},
+  year    = {2019},
+  journal = {Distill},
+  volume  = {4},
+  number  = {11},
+  doi     = {10.23915/distill.00021},
+  url     = {https://distill.pub/2019/computing-receptive-fields/}
+}
+
+@article{luo2017understanding,
+  title         = {Understanding the Effective Receptive Field in Deep Convolutional Neural Networks},
+  author        = {Luo, Wenjie and Li, Yujia and Urtasun, Raquel and Zemel, Richard},
+  year          = {2017},
+  journal       = {arXiv preprint arXiv:1701.04128},
+  eprint        = {1701.04128},
+  archivePrefix = {arXiv},
+  url           = {https://arxiv.org/abs/1701.04128}
+}
+
+@inproceedings{yu2016multiscale,
+  title         = {Multi-Scale Context Aggregation by Dilated Convolutions},
+  author        = {Yu, Fisher and Koltun, Vladlen},
+  year          = {2016},
+  booktitle     = {International Conference on Learning Representations (ICLR)},
+  eprint        = {1511.07122},
+  archivePrefix = {arXiv},
+  url           = {https://arxiv.org/abs/1511.07122}
+}
+
+% ---------------------------------------------------------------------------
+% Classification backbones and residual learning
+% ---------------------------------------------------------------------------
+
+@inproceedings{he2016deep,
+  title         = {Deep Residual Learning for Image Recognition},
+  author        = {He, Kaiming and Zhang, Xiangyu and Ren, Shaoqing and Sun, Jian},
+  year          = {2016},
+  booktitle     = {IEEE Conference on Computer Vision and Pattern Recognition (CVPR)},
+  pages         = {770--778},
+  doi           = {10.1109/CVPR.2016.90},
+  eprint        = {1512.03385},
+  archivePrefix = {arXiv},
+  url           = {https://arxiv.org/abs/1512.03385}
+}
+
+@inproceedings{he2016identity,
+  title         = {Identity Mappings in Deep Residual Networks},
+  author        = {He, Kaiming and Zhang, Xiangyu and Ren, Shaoqing and Sun, Jian},
+  year          = {2016},
+  booktitle     = {European Conference on Computer Vision (ECCV)},
+  eprint        = {1603.05027},
+  archivePrefix = {arXiv},
+  url           = {https://arxiv.org/abs/1603.05027}
+}
+
+@article{srivastava2015highway,
+  title         = {Highway Networks},
+  author        = {Srivastava, Rupesh Kumar and Greff, Klaus and Schmidhuber, J{\"u}rgen},
+  year          = {2015},
+  journal       = {arXiv preprint arXiv:1505.00387},
+  eprint        = {1505.00387},
+  archivePrefix = {arXiv},
+  url           = {https://arxiv.org/abs/1505.00387}
+}
+
+@article{ioffe2015batch,
+  title         = {Batch Normalization: Accelerating Deep Network Training by Reducing Internal Covariate Shift},
+  author        = {Ioffe, Sergey and Szegedy, Christian},
+  year          = {2015},
+  journal       = {arXiv preprint arXiv:1502.03167},
+  eprint        = {1502.03167},
+  archivePrefix = {arXiv},
+  url           = {https://arxiv.org/abs/1502.03167}
+}
+
+@article{simonyan2014very,
+  title         = {Very Deep Convolutional Networks for Large-Scale Image Recognition},
+  author        = {Simonyan, Karen and Zisserman, Andrew},
+  year          = {2014},
+  journal       = {arXiv preprint arXiv:1409.1556},
+  eprint        = {1409.1556},
+  archivePrefix = {arXiv},
+  url           = {https://arxiv.org/abs/1409.1556}
+}
+
+@article{szegedy2014going,
+  title         = {Going Deeper with Convolutions},
+  author        = {Szegedy, Christian and Liu, Wei and Jia, Yangqing and Sermanet, Pierre and Reed, Scott and Anguelov, Dragomir and Erhan, Dumitru and Vanhoucke, Vincent and Rabinovich, Andrew},
+  year          = {2014},
+  journal       = {arXiv preprint arXiv:1409.4842},
+  eprint        = {1409.4842},
+  archivePrefix = {arXiv},
+  url           = {https://arxiv.org/abs/1409.4842}
+}
+
+@article{he2015delving,
+  title         = {Delving Deep into Rectifiers: Surpassing Human-Level Performance on ImageNet Classification},
+  author        = {He, Kaiming and Zhang, Xiangyu and Ren, Shaoqing and Sun, Jian},
+  year          = {2015},
+  journal       = {arXiv preprint arXiv:1502.01852},
+  eprint        = {1502.01852},
+  archivePrefix = {arXiv},
+  url           = {https://arxiv.org/abs/1502.01852}
+}
+
+@article{russakovsky2015imagenet,
+  title         = {ImageNet Large Scale Visual Recognition Challenge},
+  author        = {Russakovsky, Olga and Deng, Jia and Su, Hao and Krause, Jonathan and Satheesh, Sanjeev and Ma, Sean and Huang, Zhiheng and Karpathy, Andrej and Khosla, Aditya and Bernstein, Michael and Berg, Alexander C. and Fei-Fei, Li},
+  year          = {2015},
+  journal       = {International Journal of Computer Vision},
+  volume        = {115},
+  number        = {3},
+  pages         = {211--252},
+  doi           = {10.1007/s11263-015-0816-y},
+  eprint        = {1409.0575},
+  archivePrefix = {arXiv}
+}
+
+@inproceedings{veit2016residual,
+  title         = {Residual Networks Behave Like Ensembles of Relatively Shallow Networks},
+  author        = {Veit, Andreas and Wilber, Michael and Belongie, Serge},
+  year          = {2016},
+  booktitle     = {Advances in Neural Information Processing Systems (NIPS)},
+  eprint        = {1605.06431},
+  archivePrefix = {arXiv},
+  url           = {https://arxiv.org/abs/1605.06431}
+}
+
+@inproceedings{balduzzi2017shattered,
+  title         = {The Shattered Gradients Problem: If resnets are the answer, then what is the question?},
+  author        = {Balduzzi, David and Frean, Marcus and Leary, Lennox and Lewis, JP and Ma, Kurt Wan-Duo and McWilliams, Brian},
+  year          = {2017},
+  booktitle     = {International Conference on Machine Learning (ICML), PMLR volume 70},
+  eprint        = {1702.08591},
+  archivePrefix = {arXiv},
+  url           = {https://arxiv.org/abs/1702.08591}
+}
+
+@inproceedings{xie2017aggregated,
+  title         = {Aggregated Residual Transformations for Deep Neural Networks},
+  author        = {Xie, Saining and Girshick, Ross and Doll{\'a}r, Piotr and Tu, Zhuowen and He, Kaiming},
+  year          = {2017},
+  booktitle     = {IEEE Conference on Computer Vision and Pattern Recognition (CVPR)},
+  eprint        = {1611.05431},
+  archivePrefix = {arXiv},
+  url           = {https://arxiv.org/abs/1611.05431}
+}
+
+@article{zagoruyko2016wide,
+  title         = {Wide Residual Networks},
+  author        = {Zagoruyko, Sergey and Komodakis, Nikos},
+  year          = {2016},
+  journal       = {arXiv preprint arXiv:1605.07146},
+  eprint        = {1605.07146},
+  archivePrefix = {arXiv},
+  url           = {https://arxiv.org/abs/1605.07146}
+}
+
+@inproceedings{huang2017densely,
+  title         = {Densely Connected Convolutional Networks},
+  author        = {Huang, Gao and Liu, Zhuang and van der Maaten, Laurens and Weinberger, Kilian Q.},
+  year          = {2017},
+  booktitle     = {IEEE Conference on Computer Vision and Pattern Recognition (CVPR)},
+  eprint        = {1608.06993},
+  archivePrefix = {arXiv},
+  url           = {https://arxiv.org/abs/1608.06993}
+}
+
+@article{bello2021revisiting,
+  title         = {Revisiting ResNets: Improved Training and Scaling Strategies},
+  author        = {Bello, Irwan and Fedus, William and Du, Xianzhi and Cubuk, Ekin D. and Srinivas, Aravind and Lin, Tsung-Yi and Shlens, Jonathon and Zoph, Barret},
+  year          = {2021},
+  journal       = {arXiv preprint arXiv:2103.07579},
+  eprint        = {2103.07579},
+  archivePrefix = {arXiv},
+  url           = {https://arxiv.org/abs/2103.07579}
+}
+
+@inproceedings{liu2022convnet,
+  title         = {A ConvNet for the 2020s},
+  author        = {Liu, Zhuang and Mao, Hanzi and Wu, Chao-Yuan and Feichtenhofer, Christoph and Darrell, Trevor and Xie, Saining},
+  year          = {2022},
+  booktitle     = {IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR)},
+  eprint        = {2201.03545},
+  archivePrefix = {arXiv},
+  url           = {https://arxiv.org/abs/2201.03545}
+}
+
+% ---------------------------------------------------------------------------
+% Object detection
+% ---------------------------------------------------------------------------
+
+@inproceedings{girshick2014rich,
+  title         = {Rich Feature Hierarchies for Accurate Object Detection and Semantic Segmentation},
+  author        = {Girshick, Ross and Donahue, Jeff and Darrell, Trevor and Malik, Jitendra},
+  year          = {2014},
+  booktitle     = {IEEE Conference on Computer Vision and Pattern Recognition (CVPR)},
+  pages         = {580--587},
+  doi           = {10.1109/CVPR.2014.81},
+  eprint        = {1311.2524},
+  archivePrefix = {arXiv},
+  url           = {https://arxiv.org/abs/1311.2524}
+}
+
+@article{uijlings2013selective,
+  title   = {Selective Search for Object Recognition},
+  author  = {Uijlings, J. R. R. and van de Sande, K. E. A. and Gevers, T. and Smeulders, A. W. M.},
+  year    = {2013},
+  journal = {International Journal of Computer Vision},
+  volume  = {104},
+  number  = {2},
+  pages   = {154--171},
+  doi     = {10.1007/s11263-013-0620-5}
+}
+
+@inproceedings{he2014spatial,
+  title         = {Spatial Pyramid Pooling in Deep Convolutional Networks for Visual Recognition},
+  author        = {He, Kaiming and Zhang, Xiangyu and Ren, Shaoqing and Sun, Jian},
+  year          = {2014},
+  booktitle     = {European Conference on Computer Vision (ECCV)},
+  pages         = {346--361},
+  doi           = {10.1007/978-3-319-10578-9_23},
+  eprint        = {1406.4729},
+  archivePrefix = {arXiv},
+  url           = {https://arxiv.org/abs/1406.4729}
+}
+
+@inproceedings{girshick2015fast,
+  title         = {Fast R-CNN},
+  author        = {Girshick, Ross},
+  year          = {2015},
+  booktitle     = {IEEE International Conference on Computer Vision (ICCV)},
+  pages         = {1440--1448},
+  doi           = {10.1109/ICCV.2015.169},
+  eprint        = {1504.08083},
+  archivePrefix = {arXiv},
+  url           = {https://arxiv.org/abs/1504.08083}
+}
+
+@article{ren2017faster,
+  title         = {Faster R-CNN: Towards Real-Time Object Detection with Region Proposal Networks},
+  author        = {Ren, Shaoqing and He, Kaiming and Girshick, Ross and Sun, Jian},
+  year          = {2017},
+  journal       = {IEEE Transactions on Pattern Analysis and Machine Intelligence},
+  volume        = {39},
+  number        = {6},
+  pages         = {1137--1149},
+  doi           = {10.1109/TPAMI.2016.2577031},
+  eprint        = {1506.01497},
+  archivePrefix = {arXiv},
+  url           = {https://arxiv.org/abs/1506.01497}
+}
+
+@inproceedings{redmon2016you,
+  title         = {You Only Look Once: Unified, Real-Time Object Detection},
+  author        = {Redmon, Joseph and Divvala, Santosh and Girshick, Ross and Farhadi, Ali},
+  year          = {2016},
+  booktitle     = {IEEE Conference on Computer Vision and Pattern Recognition (CVPR)},
+  pages         = {779--788},
+  doi           = {10.1109/CVPR.2016.91},
+  eprint        = {1506.02640},
+  archivePrefix = {arXiv},
+  url           = {https://arxiv.org/abs/1506.02640}
+}
+
+@inproceedings{liu2016ssd,
+  title         = {SSD: Single Shot MultiBox Detector},
+  author        = {Liu, Wei and Anguelov, Dragomir and Erhan, Dumitru and Szegedy, Christian and Reed, Scott and Fu, Cheng-Yang and Berg, Alexander C.},
+  year          = {2016},
+  booktitle     = {European Conference on Computer Vision (ECCV)},
+  pages         = {21--37},
+  doi           = {10.1007/978-3-319-46448-0_2},
+  eprint        = {1512.02325},
+  archivePrefix = {arXiv},
+  url           = {https://arxiv.org/abs/1512.02325}
+}
+
+@inproceedings{lin2017focal,
+  title         = {Focal Loss for Dense Object Detection},
+  author        = {Lin, Tsung-Yi and Goyal, Priya and Girshick, Ross and He, Kaiming and Doll{\'a}r, Piotr},
+  year          = {2017},
+  booktitle     = {IEEE International Conference on Computer Vision (ICCV)},
+  pages         = {2999--3007},
+  doi           = {10.1109/ICCV.2017.324},
+  eprint        = {1708.02002},
+  archivePrefix = {arXiv},
+  url           = {https://arxiv.org/abs/1708.02002}
+}
+
+@inproceedings{lin2017feature,
+  title         = {Feature Pyramid Networks for Object Detection},
+  author        = {Lin, Tsung-Yi and Doll{\'a}r, Piotr and Girshick, Ross and He, Kaiming and Hariharan, Bharath and Belongie, Serge},
+  year          = {2017},
+  booktitle     = {IEEE Conference on Computer Vision and Pattern Recognition (CVPR)},
+  pages         = {936--944},
+  doi           = {10.1109/CVPR.2017.106},
+  eprint        = {1612.03144},
+  archivePrefix = {arXiv},
+  url           = {https://arxiv.org/abs/1612.03144}
+}
+
+@inproceedings{lin2014microsoft,
+  title         = {Microsoft COCO: Common Objects in Context},
+  author        = {Lin, Tsung-Yi and Maire, Michael and Belongie, Serge and Hays, James and Perona, Pietro and Ramanan, Deva and Doll{\'a}r, Piotr and Zitnick, C. Lawrence},
+  year          = {2014},
+  booktitle     = {European Conference on Computer Vision (ECCV)},
+  pages         = {740--755},
+  doi           = {10.1007/978-3-319-10602-1_48},
+  eprint        = {1405.0312},
+  archivePrefix = {arXiv},
+  url           = {https://arxiv.org/abs/1405.0312}
+}
+
+@article{everingham2010pascal,
+  title   = {The Pascal Visual Object Classes (VOC) Challenge},
+  author  = {Everingham, Mark and Van Gool, Luc and Williams, Christopher K. I. and Winn, John and Zisserman, Andrew},
+  year    = {2010},
+  journal = {International Journal of Computer Vision},
+  volume  = {88},
+  number  = {2},
+  pages   = {303--338},
+  doi     = {10.1007/s11263-009-0275-4}
+}
+
+@article{everingham2015pascal,
+  title   = {The Pascal Visual Object Classes Challenge: A Retrospective},
+  author  = {Everingham, Mark and Eslami, S. M. Ali and Van Gool, Luc and Williams, Christopher K. I. and Winn, John and Zisserman, Andrew},
+  year    = {2015},
+  journal = {International Journal of Computer Vision},
+  volume  = {111},
+  pages   = {98--136},
+  doi     = {10.1007/s11263-014-0733-5}
+}
+
+@misc{cocoapi2015,
+  title        = {{COCO API}: cocoeval.py (official detection and segmentation evaluation code)},
+  author       = {{COCO Consortium}},
+  year         = {2015},
+  howpublished = {GitHub repository cocodataset/cocoapi},
+  url          = {https://github.com/cocodataset/cocoapi/blob/master/PythonAPI/pycocotools/cocoeval.py}
+}
+
+@inproceedings{carion2020end,
+  title         = {End-to-End Object Detection with Transformers},
+  author        = {Carion, Nicolas and Massa, Francisco and Synnaeve, Gabriel and Usunier, Nicolas and Kirillov, Alexander and Zagoruyko, Sergey},
+  year          = {2020},
+  booktitle     = {European Conference on Computer Vision (ECCV)},
+  pages         = {213--229},
+  doi           = {10.1007/978-3-030-58452-8_13},
+  eprint        = {2005.12872},
+  archivePrefix = {arXiv},
+  url           = {https://arxiv.org/abs/2005.12872}
+}
+
+@article{kuhn1955hungarian,
+  title   = {The Hungarian method for the assignment problem},
+  author  = {Kuhn, Harold W.},
+  year    = {1955},
+  journal = {Naval Research Logistics Quarterly},
+  volume  = {2},
+  number  = {1-2},
+  pages   = {83--97},
+  doi     = {10.1002/nav.3800020109}
+}
+
+@inproceedings{rezatofighi2019generalized,
+  title         = {Generalized Intersection over Union: A Metric and A Loss for Bounding Box Regression},
+  author        = {Rezatofighi, Hamid and Tsoi, Nathan and Gwak, JunYoung and Sadeghian, Amir and Reid, Ian and Savarese, Silvio},
+  year          = {2019},
+  booktitle     = {IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR)},
+  eprint        = {1902.09630},
+  archivePrefix = {arXiv},
+  url           = {https://arxiv.org/abs/1902.09630}
+}
+
+@inproceedings{zhu2021deformable,
+  title         = {Deformable DETR: Deformable Transformers for End-to-End Object Detection},
+  author        = {Zhu, Xizhou and Su, Weijie and Lu, Lewei and Li, Bin and Wang, Xiaogang and Dai, Jifeng},
+  year          = {2021},
+  booktitle     = {International Conference on Learning Representations (ICLR)},
+  eprint        = {2010.04159},
+  archivePrefix = {arXiv},
+  url           = {https://arxiv.org/abs/2010.04159}
+}
+
+@inproceedings{bodla2017soft,
+  title         = {Soft-NMS -- Improving Object Detection With One Line of Code},
+  author        = {Bodla, Navaneeth and Singh, Bharat and Chellappa, Rama and Davis, Larry S.},
+  year          = {2017},
+  booktitle     = {IEEE International Conference on Computer Vision (ICCV)},
+  eprint        = {1704.04503},
+  archivePrefix = {arXiv},
+  url           = {https://arxiv.org/abs/1704.04503}
+}
+
+% ---------------------------------------------------------------------------
+% Segmentation
+% ---------------------------------------------------------------------------
+
+@inproceedings{long2015fully,
+  title         = {Fully Convolutional Networks for Semantic Segmentation},
+  author        = {Long, Jonathan and Shelhamer, Evan and Darrell, Trevor},
+  year          = {2015},
+  booktitle     = {IEEE Conference on Computer Vision and Pattern Recognition (CVPR)},
+  pages         = {3431--3440},
+  doi           = {10.1109/CVPR.2015.7298965},
+  eprint        = {1411.4038},
+  archivePrefix = {arXiv},
+  url           = {https://arxiv.org/abs/1411.4038}
+}
+
+@inproceedings{ronneberger2015unet,
+  title         = {U-Net: Convolutional Networks for Biomedical Image Segmentation},
+  author        = {Ronneberger, Olaf and Fischer, Philipp and Brox, Thomas},
+  year          = {2015},
+  booktitle     = {Medical Image Computing and Computer-Assisted Intervention (MICCAI)},
+  pages         = {234--241},
+  doi           = {10.1007/978-3-319-24574-4_28},
+  eprint        = {1505.04597},
+  archivePrefix = {arXiv},
+  url           = {https://arxiv.org/abs/1505.04597}
+}
+
+@article{chen2018deeplab,
+  title         = {DeepLab: Semantic Image Segmentation with Deep Convolutional Nets, Atrous Convolution, and Fully Connected CRFs},
+  author        = {Chen, Liang-Chieh and Papandreou, George and Kokkinos, Iasonas and Murphy, Kevin and Yuille, Alan L.},
+  year          = {2018},
+  journal       = {IEEE Transactions on Pattern Analysis and Machine Intelligence},
+  volume        = {40},
+  number        = {4},
+  pages         = {834--848},
+  doi           = {10.1109/TPAMI.2017.2699184},
+  eprint        = {1606.00915},
+  archivePrefix = {arXiv},
+  url           = {https://arxiv.org/abs/1606.00915}
+}
+
+@article{chen2017rethinking,
+  title         = {Rethinking Atrous Convolution for Semantic Image Segmentation},
+  author        = {Chen, Liang-Chieh and Papandreou, George and Schroff, Florian and Adam, Hartwig},
+  year          = {2017},
+  journal       = {arXiv preprint arXiv:1706.05587},
+  eprint        = {1706.05587},
+  archivePrefix = {arXiv},
+  url           = {https://arxiv.org/abs/1706.05587}
+}
+
+@inproceedings{chen2018encoder,
+  title         = {Encoder-Decoder with Atrous Separable Convolution for Semantic Image Segmentation},
+  author        = {Chen, Liang-Chieh and Zhu, Yukun and Papandreou, George and Schroff, Florian and Adam, Hartwig},
+  year          = {2018},
+  booktitle     = {European Conference on Computer Vision (ECCV)},
+  eprint        = {1802.02611},
+  archivePrefix = {arXiv},
+  url           = {https://arxiv.org/abs/1802.02611}
+}
+
+@inproceedings{he2017mask,
+  title         = {Mask R-CNN},
+  author        = {He, Kaiming and Gkioxari, Georgia and Doll{\'a}r, Piotr and Girshick, Ross},
+  year          = {2017},
+  booktitle     = {IEEE International Conference on Computer Vision (ICCV)},
+  pages         = {2980--2988},
+  doi           = {10.1109/ICCV.2017.322},
+  eprint        = {1703.06870},
+  archivePrefix = {arXiv},
+  url           = {https://arxiv.org/abs/1703.06870}
+}
+
+@inproceedings{kirillov2023segment,
+  title         = {Segment Anything},
+  author        = {Kirillov, Alexander and Mintun, Eric and Ravi, Nikhila and Mao, Hanzi and Rolland, Chloe and Gustafson, Laura and Xiao, Tete and Whitehead, Spencer and Berg, Alexander C. and Lo, Wan-Yen and Doll{\'a}r, Piotr and Girshick, Ross},
+  year          = {2023},
+  booktitle     = {IEEE/CVF International Conference on Computer Vision (ICCV)},
+  pages         = {3992--4003},
+  doi           = {10.1109/ICCV51070.2023.00371},
+  eprint        = {2304.02643},
+  archivePrefix = {arXiv},
+  url           = {https://arxiv.org/abs/2304.02643}
+}
+
+@inproceedings{kirillov2019panoptic,
+  title         = {Panoptic Segmentation},
+  author        = {Kirillov, Alexander and He, Kaiming and Girshick, Ross and Rother, Carsten and Doll{\'a}r, Piotr},
+  year          = {2019},
+  booktitle     = {IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR)},
+  eprint        = {1801.00868},
+  archivePrefix = {arXiv},
+  url           = {https://arxiv.org/abs/1801.00868}
+}
+
+@article{cordts2016cityscapes,
+  title         = {The Cityscapes Dataset for Semantic Urban Scene Understanding},
+  author        = {Cordts, Marius and Omran, Mohamed and Ramos, Sebastian and Rehfeld, Timo and Enzweiler, Markus and Benenson, Rodrigo and Franke, Uwe and Roth, Stefan and Schiele, Bernt},
+  year          = {2016},
+  journal       = {arXiv preprint arXiv:1604.01685},
+  eprint        = {1604.01685},
+  archivePrefix = {arXiv},
+  url           = {https://arxiv.org/abs/1604.01685}
+}
+
+@article{milletari2016vnet,
+  title         = {V-Net: Fully Convolutional Neural Networks for Volumetric Medical Image Segmentation},
+  author        = {Milletari, Fausto and Navab, Nassir and Ahmadi, Seyed-Ahmad},
+  year          = {2016},
+  journal       = {arXiv preprint arXiv:1606.04797},
+  eprint        = {1606.04797},
+  archivePrefix = {arXiv},
+  url           = {https://arxiv.org/abs/1606.04797}
+}
+
+@inproceedings{cheng2022masked,
+  title         = {Masked-attention Mask Transformer for Universal Image Segmentation},
+  author        = {Cheng, Bowen and Misra, Ishan and Schwing, Alexander G. and Kirillov, Alexander and Girdhar, Rohit},
+  year          = {2022},
+  booktitle     = {IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR)},
+  eprint        = {2112.01527},
+  archivePrefix = {arXiv},
+  url           = {https://arxiv.org/abs/2112.01527}
+}
+
+% ---------------------------------------------------------------------------
+% Transformers for vision
+% ---------------------------------------------------------------------------
+
+@inproceedings{dosovitskiy2021image,
+  title         = {An Image is Worth 16x16 Words: Transformers for Image Recognition at Scale},
+  author        = {Dosovitskiy, Alexey and Beyer, Lucas and Kolesnikov, Alexander and Weissenborn, Dirk and Zhai, Xiaohua and Unterthiner, Thomas and Dehghani, Mostafa and Minderer, Matthias and Heigold, Georg and Gelly, Sylvain and Uszkoreit, Jakob and Houlsby, Neil},
+  year          = {2021},
+  booktitle     = {International Conference on Learning Representations (ICLR)},
+  eprint        = {2010.11929},
+  archivePrefix = {arXiv},
+  url           = {https://arxiv.org/abs/2010.11929}
+}
+
+@article{touvron2020training,
+  title         = {Training data-efficient image transformers \& distillation through attention},
+  author        = {Touvron, Hugo and Cord, Matthieu and Douze, Matthijs and Massa, Francisco and Sablayrolles, Alexandre and J{\'e}gou, Herv{\'e}},
+  year          = {2020},
+  journal       = {arXiv preprint arXiv:2012.12877},
+  eprint        = {2012.12877},
+  archivePrefix = {arXiv},
+  url           = {https://arxiv.org/abs/2012.12877}
+}
+
+@inproceedings{liu2021swin,
+  title         = {Swin Transformer: Hierarchical Vision Transformer using Shifted Windows},
+  author        = {Liu, Ze and Lin, Yutong and Cao, Yue and Hu, Han and Wei, Yixuan and Zhang, Zheng and Lin, Stephen and Guo, Baining},
+  year          = {2021},
+  booktitle     = {IEEE/CVF International Conference on Computer Vision (ICCV)},
+  pages         = {9992--10002},
+  doi           = {10.1109/ICCV48922.2021.00986},
+  eprint        = {2103.14030},
+  archivePrefix = {arXiv},
+  url           = {https://arxiv.org/abs/2103.14030}
+}
+
+@article{vaswani2017attention,
+  title         = {Attention Is All You Need},
+  author        = {Vaswani, Ashish and Shazeer, Noam and Parmar, Niki and Uszkoreit, Jakob and Jones, Llion and Gomez, Aidan N. and Kaiser, Lukasz and Polosukhin, Illia},
+  year          = {2017},
+  journal       = {arXiv preprint arXiv:1706.03762},
+  eprint        = {1706.03762},
+  archivePrefix = {arXiv},
+  url           = {https://arxiv.org/abs/1706.03762}
+}
+
+@inproceedings{devlin2019bert,
+  title         = {BERT: Pre-training of Deep Bidirectional Transformers for Language Understanding},
+  author        = {Devlin, Jacob and Chang, Ming-Wei and Lee, Kenton and Toutanova, Kristina},
+  year          = {2019},
+  booktitle     = {Proceedings of NAACL-HLT 2019},
+  pages         = {4171--4186},
+  doi           = {10.18653/v1/N19-1423},
+  eprint        = {1810.04805},
+  archivePrefix = {arXiv},
+  url           = {https://arxiv.org/abs/1810.04805}
+}
+
+@inproceedings{cordonnier2020relationship,
+  title         = {On the Relationship between Self-Attention and Convolutional Layers},
+  author        = {Cordonnier, Jean-Baptiste and Loukas, Andreas and Jaggi, Martin},
+  year          = {2020},
+  booktitle     = {International Conference on Learning Representations (ICLR)},
+  eprint        = {1911.03584},
+  archivePrefix = {arXiv},
+  url           = {https://arxiv.org/abs/1911.03584}
+}
+
+@article{raghu2021vision,
+  title         = {Do Vision Transformers See Like Convolutional Neural Networks?},
+  author        = {Raghu, Maithra and Unterthiner, Thomas and Kornblith, Simon and Zhang, Chiyuan and Dosovitskiy, Alexey},
+  year          = {2021},
+  journal       = {arXiv preprint arXiv:2108.08810},
+  eprint        = {2108.08810},
+  archivePrefix = {arXiv},
+  url           = {https://arxiv.org/abs/2108.08810}
+}
+
+@article{steiner2022train,
+  title         = {How to train your ViT? Data, Augmentation, and Regularization in Vision Transformers},
+  author        = {Steiner, Andreas and Kolesnikov, Alexander and Zhai, Xiaohua and Wightman, Ross and Uszkoreit, Jakob and Beyer, Lucas},
+  year          = {2022},
+  journal       = {Transactions on Machine Learning Research},
+  eprint        = {2106.10270},
+  archivePrefix = {arXiv},
+  url           = {https://arxiv.org/abs/2106.10270}
+}
+
+@article{he2021masked,
+  title         = {Masked Autoencoders Are Scalable Vision Learners},
+  author        = {He, Kaiming and Chen, Xinlei and Xie, Saining and Li, Yanghao and Doll{\'a}r, Piotr and Girshick, Ross},
+  year          = {2021},
+  journal       = {arXiv preprint arXiv:2111.06377},
+  eprint        = {2111.06377},
+  archivePrefix = {arXiv},
+  url           = {https://arxiv.org/abs/2111.06377}
+}
+
+@article{caron2021emerging,
+  title         = {Emerging Properties in Self-Supervised Vision Transformers},
+  author        = {Caron, Mathilde and Touvron, Hugo and Misra, Ishan and J{\'e}gou, Herv{\'e} and Mairal, Julien and Bojanowski, Piotr and Joulin, Armand},
+  year          = {2021},
+  journal       = {arXiv preprint arXiv:2104.14294},
+  eprint        = {2104.14294},
+  archivePrefix = {arXiv},
+  url           = {https://arxiv.org/abs/2104.14294}
+}
+
+@article{ba2016layer,
+  title         = {Layer Normalization},
+  author        = {Ba, Jimmy Lei and Kiros, Jamie Ryan and Hinton, Geoffrey E.},
+  year          = {2016},
+  journal       = {arXiv preprint arXiv:1607.06450},
+  eprint        = {1607.06450},
+  archivePrefix = {arXiv},
+  url           = {https://arxiv.org/abs/1607.06450}
+}
+
+@article{shaw2018self,
+  title         = {Self-Attention with Relative Position Representations},
+  author        = {Shaw, Peter and Uszkoreit, Jakob and Vaswani, Ashish},
+  year          = {2018},
+  journal       = {arXiv preprint arXiv:1803.02155},
+  eprint        = {1803.02155},
+  archivePrefix = {arXiv},
+  url           = {https://arxiv.org/abs/1803.02155}
+}
