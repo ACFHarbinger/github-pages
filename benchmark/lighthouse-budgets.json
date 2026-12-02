@@ -11,20 +11,29 @@
   "routes": [
     {
       "path": "/",
-      "thresholds": { "performance": 60 },
+      "thresholds": {
+        "performance": 60
+      },
       "note": "Measured 67 at baseline: 2.9-7.4 s total blocking time across runs from the many client islands mounted on the home page (three.js hero, canvas/audio/WebGPU/WebXR experiments, Astro/Aurelia wrappers). Pre-existing; raise once the design lane lightens the home page."
     },
-    { "path": "/content/posts", "note": "Measured 98." },
+    {
+      "path": "/content/posts",
+      "note": "Measured 98."
+    },
     {
       "path": "/content/posts/Notes_on_RL_an_Introduction",
-      "thresholds": { "performance": 60 },
+      "thresholds": {
+        "performance": 60
+      },
       "note": "Measured 71 at baseline: the legacy post injects a large pre-rendered HTML document with KaTeX output (~2.9 s TBT under mobile throttling). Pre-existing."
     },
-    { "path": "/lab", "note": "Measured 100." },
+    {
+      "path": "/lab",
+      "note": "Measured 100."
+    },
     {
       "path": "/lab/optimizer-playground",
-      "thresholds": { "seo": null },
-      "note": "SEO measured 60 because app/lab/[id]/page.tsx sets robots noindex for demos that have no registered loader yet (true on baseline: no demo is registered). By design; set seo back to 90 in the post-integration phase once the demo is registered and indexable."
+      "note": "All 26 demos are registered after integration, so /lab/<id> pages are indexable again and use the default SEO threshold (90)."
     }
   ],
   "notes": [
