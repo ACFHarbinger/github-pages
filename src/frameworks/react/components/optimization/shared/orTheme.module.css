@@ -10,7 +10,7 @@
   --or-surface-2: #f6f7f9;
   --or-ink: #1b1f24;
   --or-ink-2: #59616b;
-  --or-grid: #e3e6ea;
+  --or-grid: var(--color-chart-grid, #e3e6ea);
   --or-axis: #8a929c;
   --or-focus: #2563eb;
 
@@ -39,7 +39,7 @@
   --or-surface-2: #181d25;
   --or-ink: #eceff3;
   --or-ink-2: #a3acb8;
-  --or-grid: #262d37;
+  --or-grid: var(--color-chart-grid, #262d37);
   --or-axis: #6c7684;
   --or-focus: #7aa7ff;
 
