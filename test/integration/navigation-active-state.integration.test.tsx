@@ -4,7 +4,7 @@ import ClientLayoutWrapper from '@/app/ClientLayoutWrapper';
 
 // Exercises ClientLayoutWrapper's getActiveSection logic together with the
 // Sidebar/SidebarItem it feeds: a pathname change should flow through to
-// the correct nav item being visually marked active. The sidebar starts
+// the correct nav item being marked current (aria-current). The sidebar starts
 // collapsed (icon-only, no text label), so links are queried by href
 // rather than accessible name.
 
@@ -33,7 +33,20 @@ describe('active section integration', () => {
         );
 
         const reportsLink = container.querySelector('aside a[href="/content/reports"]');
-        expect(reportsLink).toHaveClass('bg-blue-50');
+        expect(reportsLink).toHaveAttribute('aria-current', 'page');
+    });
+
+    it('marks the parent section with aria-current="true" on a nested route', () => {
+        currentPathname = '/content/posts/some-post';
+
+        const { container } = render(
+            <ClientLayoutWrapper>
+                <div>Post</div>
+            </ClientLayoutWrapper>
+        );
+
+        expect(container.querySelector('aside a[href="/content/posts"]')).toHaveAttribute('aria-current', 'true');
+        expect(container.querySelector('aside a[href="/"][aria-current]')).toBeNull();
     });
 
     it('marks the Home sidebar item active at the root path', () => {
@@ -45,10 +58,10 @@ describe('active section integration', () => {
             </ClientLayoutWrapper>
         );
 
-        const homeLink = container.querySelector('aside a[href="/"]');
-        expect(homeLink).toHaveClass('bg-blue-50');
+        const homeLink = container.querySelector('aside nav a[href="/"]');
+        expect(homeLink).toHaveAttribute('aria-current', 'page');
 
         const reportsLink = container.querySelector('aside a[href="/content/reports"]');
-        expect(reportsLink).not.toHaveClass('bg-blue-50');
+        expect(reportsLink).not.toHaveAttribute('aria-current');
     });
 });

@@ -18,14 +18,26 @@ describe('SidebarItem', () => {
         expect(screen.getByRole('link')).toHaveAttribute('href', '/test');
     });
 
-    it('applies active styles', () => {
+    it('marks the active item with aria-current and active styles', () => {
         render(<SidebarItem {...defaultProps} active={true} />);
         const link = screen.getByRole('link');
-        expect(link).toHaveClass('bg-blue-50'); // Checking one of the active classes
+        expect(link).toHaveAttribute('aria-current', 'page');
+        expect(link).toHaveClass('bg-accent-soft');
     });
 
-    it('hides label when collapsed', () => {
+    it('uses aria-current="true" for a parent section', () => {
+        render(<SidebarItem {...defaultProps} current="true" />);
+        expect(screen.getByRole('link')).toHaveAttribute('aria-current', 'true');
+    });
+
+    it('has no aria-current when inactive', () => {
+        render(<SidebarItem {...defaultProps} />);
+        expect(screen.getByRole('link')).not.toHaveAttribute('aria-current');
+    });
+
+    it('keeps the label for screen readers when collapsed', () => {
         render(<SidebarItem {...defaultProps} isCollapsed={true} />);
-        expect(screen.queryByText('Test Item')).not.toBeInTheDocument();
+        expect(screen.getByText('Test Item')).toHaveClass('sr-only');
+        expect(screen.getByRole('link', { name: 'Test Item' })).toHaveAttribute('title', 'Test Item');
     });
 });
