@@ -277,3 +277,11 @@
   font-size: 1rem;
   line-height: 1.6;
 }
+
+/* Report dashboards style their own lists with utility classes (nav bars,
+   card grids); only unclassed prose lists keep bullets. */
+.post-container.report-content :is(ul, ol)[class] {
+  list-style: none;
+  padding-left: 0;
+  margin-bottom: 0;
+}

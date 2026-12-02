@@ -13,17 +13,17 @@ const Footer: React.FC = () => (
       <nav aria-label="Footer">
         <ul className="flex flex-wrap items-center gap-x-1 gap-y-1">
           <li>
-            <Link href="/lab" className="inline-flex min-h-11 items-center rounded-md px-2 hover:text-ink">
+            <Link href="/lab" className="inline-flex min-h-11 min-w-11 items-center justify-center rounded-md px-2 hover:text-ink">
               Lab
             </Link>
           </li>
           <li>
-            <a href={withBasePath('/feed.xml')} className="inline-flex min-h-11 items-center rounded-md px-2 hover:text-ink">
+            <a href={withBasePath('/feed.xml')} className="inline-flex min-h-11 min-w-11 items-center justify-center rounded-md px-2 hover:text-ink">
               RSS
             </a>
           </li>
           <li>
-            <a href={withBasePath('/sitemap.xml')} className="inline-flex min-h-11 items-center rounded-md px-2 hover:text-ink">
+            <a href={withBasePath('/sitemap.xml')} className="inline-flex min-h-11 min-w-11 items-center justify-center rounded-md px-2 hover:text-ink">
               Sitemap
             </a>
           </li>
@@ -32,7 +32,7 @@ const Footer: React.FC = () => (
               href="https://github.com/acfharbinger"
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex min-h-11 items-center rounded-md px-2 hover:text-ink"
+              className="inline-flex min-h-11 min-w-11 items-center justify-center rounded-md px-2 hover:text-ink"
             >
               GitHub
             </a>

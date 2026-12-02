@@ -78,7 +78,8 @@ const ClientLayoutContent: React.FC<ClientLayoutWrapperProps> = ({ children }) =
           />
         </div>
 
-        <div className="flex min-w-0 flex-1 flex-col">
+        {/* overflow-x: clip keeps decorative glows from widening the page without breaking sticky. */}
+        <div className="flex min-w-0 flex-1 flex-col [overflow-x:clip]">
           <main
             id="main-content"
             tabIndex={-1}

@@ -17,9 +17,16 @@
     color: var(--color-text);
     font-family: var(--font-family-sans);
     font-feature-settings: 'kern', 'liga', 'calt';
+    /* Archivo's word space is tight at small sizes. */
+    word-spacing: 0.03em;
     text-rendering: optimizeLegibility;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
+  }
+
+  /* A visually hidden table still sizes to its content; make it a box. */
+  table.sr-only {
+    display: block;
   }
 
   ::selection {
@@ -229,11 +236,11 @@
 @keyframes constellation-flow { to { stroke-dashoffset: -48; } }
 
 @media (max-width: 880px) {
-  .hero-observatory { grid-template-columns: 1fr; padding-top: 2rem; }
+  .hero-observatory { grid-template-columns: minmax(0, 1fr); padding-top: 2rem; }
   .hero-title { max-width: 12ch; }
   .hero-model { min-height: 390px; }
   .hero-model canvas, .hero-model__fallback { height: 390px; }
-  .constellation-panel { grid-template-columns: 1fr; }
+  .constellation-panel { grid-template-columns: minmax(0, 1fr); }
   .simulation-header, .simulation-footer { align-items: stretch; flex-direction: column; }
   .simulation-header label { flex-basis: auto; }
 }
