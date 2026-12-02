@@ -117,7 +117,8 @@ export default function BnbTree({
         height={layout.height}
         title="Branch-and-bound tree"
         description={`${layout.all.length} nodes shown, ${processedCount} processed. The node table lists every node.`}
-        style={{ minWidth: Math.round(layout.width * 0.72) }}
+        // Never upscale a small tree (a lone root would render with giant text).
+        style={{ minWidth: Math.round(layout.width * 0.72), maxWidth: layout.width, marginInline: 'auto' }}
       >
         <g transform={`translate(${offsetX},${BOX_H / 2 + 6})`} fontSize={11}>
           {layout.links.map((link) => {

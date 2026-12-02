@@ -65,6 +65,16 @@
   font-variant-numeric: tabular-nums;
 }
 
+/*
+ * Charts use ~480-unit viewBoxes scaled to the container. On a phone that
+ * shrinks 11-unit text to ~7px, so raise it in user units to land near 9-10px.
+ */
+@media (max-width: 640px) {
+  .plot text {
+    font-size: 14px;
+  }
+}
+
 .plot :focus-visible {
   outline: 2px solid var(--or-focus);
   outline-offset: 2px;
