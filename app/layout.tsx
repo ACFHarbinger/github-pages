@@ -58,13 +58,18 @@ export const viewport: Viewport = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    // The head script sets `dark` / colorScheme before hydration, so the class
+    // The init script sets `dark` / colorScheme before hydration, so the class
     // list legitimately differs from the server markup.
     <html lang="en" className={`${sans.variable} ${reading.variable} ${mono.variable}`} suppressHydrationWarning>
-      <head>
-        <script dangerouslySetInnerHTML={{ __html: THEME_INIT_SCRIPT }} />
-      </head>
       <body>
+        {/*
+          Blocking theme script as the first child of <body>, not in an explicit
+          <head>: anything injected into <head> before hydration (browser
+          extensions, the Cypress proxy) shifts React's <head> children and
+          fails hydration of the whole document (React #418/#423). It still runs
+          before any content is painted, so there is no theme flash.
+        */}
+        <script dangerouslySetInnerHTML={{ __html: THEME_INIT_SCRIPT }} />
         <ClientLayoutWrapper>{children}</ClientLayoutWrapper>
       </body>
     </html>
