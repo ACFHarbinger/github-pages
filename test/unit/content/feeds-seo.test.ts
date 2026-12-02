@@ -2,7 +2,7 @@
 import path from 'path';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import { clearContentCache, getAllContent, getPublishedContent, setContentRoot } from '@/lib/content/loader';
-import { buildAtomFeed, buildRssFeed, createFeed, feedDate, getFeedItems } from '@/lib/content/feeds';
+import { applyFeedContentBudget, buildAtomFeed, buildRssFeed, createFeed, feedDate, getFeedItems } from '@/lib/content/feeds';
 import { buildSitemap } from '@/lib/content/sitemap';
 import { getOgCardModel, getOgCardModelFor, getOgImageParams, ogSafeText, ogTitleSize, slugFromOgFile } from '@/lib/content/og';
 import { buildEntryMetadata } from '@/lib/content/metadata';
@@ -95,6 +95,23 @@ describe('feeds', () => {
     const items = await getFeedItems(getAllContent(), LEGACY_POSTS, 2);
     expect(items).toHaveLength(2);
     expect(items.some((i) => DRAFT_URLS.includes(i.link))).toBe(false);
+  });
+
+  it('limits full content to the byte budget, newest first, keeping summaries', async () => {
+    const all = await getFeedItems();
+    const withContent = all.filter((i) => i.content);
+    expect(withContent.length).toBeGreaterThan(0);
+
+    const none = await getFeedItems(undefined, undefined, undefined, 0);
+    expect(none).toHaveLength(all.length);
+    expect(none.every((i) => !i.content && i.description)).toBe(true);
+
+    const items = [
+      { link: 'a', title: 'A', description: 'a', content: 'x'.repeat(10), date: '2026-01-03', category: 'c', tags: [] },
+      { link: 'b', title: 'B', description: 'b', content: 'x'.repeat(10), date: '2026-01-02', category: 'c', tags: [] },
+      { link: 'c', title: 'C', description: 'c', content: 'x', date: '2026-01-01', category: 'c', tags: [] },
+    ];
+    expect(applyFeedContentBudget(items, 15).map((i) => Boolean(i.content))).toEqual([true, false, false]);
   });
 
   it('serves the route handlers with XML content types', async () => {

@@ -29,6 +29,31 @@ import {
 /** Maximum number of items per feed. */
 export const FEED_ITEM_LIMIT = 50;
 
+/**
+ * Byte budget for full-HTML `content` across a feed. Rendered posts carry KaTeX
+ * and dual-theme Shiki markup (300-650 kB each), so 50 full items made each feed
+ * about 15 MB. Items keep full content, newest first, until the next one would
+ * exceed the budget; from then on items are summary + link only.
+ */
+export const FEED_CONTENT_BUDGET_BYTES = 1_500_000;
+
+/** Drops `content` from items once the cumulative content size would exceed `budget` bytes. */
+export function applyFeedContentBudget(items: readonly FeedItemData[], budget = FEED_CONTENT_BUDGET_BYTES): FeedItemData[] {
+  let used = 0;
+  let open = true;
+  return items.map((item) => {
+    if (!item.content) return item;
+    const size = Buffer.byteLength(item.content, 'utf8');
+    if (open && used + size <= budget) {
+      used += size;
+      return item;
+    }
+    open = false;
+    const { content: _dropped, ...summary } = item;
+    return summary;
+  });
+}
+
 export interface FeedItemData {
   /** Absolute permalink, also used as the item id / guid. */
   link: string;
@@ -89,12 +114,14 @@ export function legacyPostToFeedItem(item: LegacyItem): FeedItemData | undefined
 
 /**
  * Items for the feeds: published Markdown records (never drafts) and dated
- * legacy posts, newest first, capped at `limit`.
+ * legacy posts, newest first, capped at `limit`, with full content limited
+ * to `contentBudget` bytes (see `FEED_CONTENT_BUDGET_BYTES`).
  */
 export async function getFeedItems(
   entries: readonly ContentEntry[] = getPublishedContent(),
   legacy: readonly LegacyItem[] = LEGACY_POSTS,
   limit = FEED_ITEM_LIMIT,
+  contentBudget = FEED_CONTENT_BUDGET_BYTES,
 ): Promise<FeedItemData[]> {
   const published = entries.filter((entry) => !entry.isDraft && entry.status === 'published' && entry.slug !== EMPTY_SECTION_SLUG);
   const markdown = await Promise.all(published.map(entryToFeedItem));
@@ -102,7 +129,7 @@ export async function getFeedItems(
   const legacyItems = legacy
     .map(legacyPostToFeedItem)
     .filter((item): item is FeedItemData => Boolean(item) && !markdownLinks.has(item!.link));
-  return [...markdown, ...legacyItems].sort(compareFeedItems).slice(0, limit);
+  return applyFeedContentBudget([...markdown, ...legacyItems].sort(compareFeedItems).slice(0, limit), contentBudget);
 }
 
 /** A `feed` instance for the given items (RSS and Atom share it). */
