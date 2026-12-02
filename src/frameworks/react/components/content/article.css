@@ -15,7 +15,8 @@
   /* slate-600: slate-500 is 4.4:1 on the light page background (#f4f6f9). */
   --article-muted: #475569;
   --article-rule: #e2e8f0;
-  --article-accent: #2563eb;
+  /* blue-700: blue-600 links fall under 4.5:1 on tinted callout backgrounds. */
+  --article-accent: #1d4ed8;
   --article-code-bg: #f6f8fa;
   --article-surface: rgba(255, 255, 255, 0.6);
   --callout-note: #1d4ed8;
