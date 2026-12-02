@@ -26,9 +26,11 @@ test/unit/components/ml/<demo>/*.test.tsx       render, interaction, empty/error
 Each unit edits only its own two files. The id unions in `units/ids.ts` make `tsc` reject an id that belongs to another unit.
 
 ```ts
-// units/rl.loaders.ts: always a dynamic import, so each demo is its own chunk
+// units/rl.loaders.ts: always a dynamic import, so each demo is its own chunk.
+// The inline `typeof window` guard keeps the import out of the server graph, so the
+// /lab server pages do not preload every demo (see units/serverStub.ts). Keep it inline.
 export const rlLoaders: Partial<Record<RlId, DemoLoader>> = {
-  'bandit-rl': () => import('../bandit-rl/BanditDemo'),
+  'bandit-rl': typeof window === 'undefined' ? serverStub : () => import('../bandit-rl/BanditDemo'),
 };
 // units/rl.meta.ts: plain data only (no JSX, no component imports); real, verifiable links only
 export const rlMeta: Partial<Record<RlId, DemoMeta>> = {
