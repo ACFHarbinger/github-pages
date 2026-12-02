@@ -1,0 +1,144 @@
+{
+  "$comment": "Pre-existing serious/critical axe violations on agent/claude-quality, whose feature code equals agent/claude-baseline (b286655), so every entry here predates the swarm. Generated from a full `npm run quality:a11y` run and not trimmed. An entry matches { route, rule, target?, theme? } exactly; `route` may end in `*` for a prefix; `target` is the axe CSS selector and is omitted only where it is positional or hashed. Fix the cause, then delete the entry; the spec logs entries that matched nothing. See docs/QUALITY.md.",
+  "entries": [
+    {
+      "route": "/",
+      "rule": "aria-hidden-focus",
+      "target": ".vis-legend-items",
+      "justification": "Home visualization legend (src/frameworks/react/components/visualization/Legend.tsx) is aria-hidden but contains focusable items. Pre-existing on baseline; home islands belong to the design lane.",
+      "owner": "design"
+    },
+    {
+      "route": "/content/other/math-curriculum",
+      "rule": "color-contrast",
+      "target": "#nav-explorer",
+      "justification": "Inactive tab button of the math-curriculum page has insufficient contrast. Pre-existing on baseline (legacy section page). Reported intermittently (axe marks it 'incomplete' while the tab transition runs), so it may log as stale on some runs.",
+      "owner": "design / integration"
+    },
+    {
+      "route": "/content/posts/Notes_on_RL_an_Introduction",
+      "rule": "scrollable-region-focusable",
+      "justification": "Legacy pre-rendered post (public/posts/Notes_on_RL_an_Introduction.html): horizontally scrollable <pre> code blocks have no tabindex. Positional targets (pre:nth-child(N)) are not stable, so keyed on route + rule. Fix is a content-engine wrapper change (tabindex=0 on overflowing pre).",
+      "owner": "content engine"
+    },
+    {
+      "route": "/content/reports/anime-gen",
+      "rule": "select-name",
+      "target": "#modelSelect",
+      "justification": "Legacy interactive report (raw HTML injected by the reports [slug] route): <select> without a <label> or aria-label. Pre-existing on baseline; legacy report content.",
+      "owner": "content engine / integration"
+    },
+    {
+      "route": "/content/reports/local-ai",
+      "rule": "select-name",
+      "target": "#modelSize",
+      "justification": "Legacy interactive report (raw HTML injected by the reports [slug] route): <select> without a <label> or aria-label. Pre-existing on baseline; legacy report content.",
+      "owner": "content engine / integration"
+    },
+    {
+      "route": "/content/reports/local-ai",
+      "rule": "select-name",
+      "target": "#quantLevel",
+      "justification": "Legacy interactive report (raw HTML injected by the reports [slug] route): <select> without a <label> or aria-label. Pre-existing on baseline; legacy report content.",
+      "owner": "content engine / integration"
+    },
+    {
+      "route": "/content/reports/semantic",
+      "rule": "select-name",
+      "target": "#inputModality",
+      "justification": "Legacy interactive report (raw HTML injected by the reports [slug] route): <select> without a <label> or aria-label. Pre-existing on baseline; legacy report content.",
+      "owner": "content engine / integration"
+    },
+    {
+      "route": "/content/reports/semantic",
+      "rule": "select-name",
+      "target": "#inputDomain",
+      "justification": "Legacy interactive report (raw HTML injected by the reports [slug] route): <select> without a <label> or aria-label. Pre-existing on baseline; legacy report content.",
+      "owner": "content engine / integration"
+    },
+    {
+      "route": "/content/reports/semantic",
+      "rule": "select-name",
+      "target": "#inputScale",
+      "justification": "Legacy interactive report (raw HTML injected by the reports [slug] route): <select> without a <label> or aria-label. Pre-existing on baseline; legacy report content.",
+      "owner": "content engine / integration"
+    },
+    {
+      "route": "/content/reports/strategic",
+      "rule": "color-contrast",
+      "justification": "Legacy report page: low-contrast inline badge (.inline-flex, not a stable selector) in the report body. Pre-existing on baseline.",
+      "owner": "content engine / integration"
+    },
+    {
+      "route": "/lab",
+      "rule": "color-contrast",
+      "target": ".md\\:flex-row > p",
+      "justification": "Shared footer (src/frameworks/react/components/layout/Footer.tsx): copyright line and placeholder href=\"#\" links use slate-500 text that fails 4.5:1 over the /lab page background. Present on agent/claude-baseline; design lane owns the footer and tokens. Keyed on the footer's own selectors so new contrast failures inside demos are still caught.",
+      "owner": "design"
+    },
+    {
+      "route": "/lab",
+      "rule": "color-contrast",
+      "target": ".dark\\:hover\\:text-slate-200.hover\\:text-slate-900[href=\"#\"]:nth-child(1)",
+      "justification": "Shared footer (src/frameworks/react/components/layout/Footer.tsx): copyright line and placeholder href=\"#\" links use slate-500 text that fails 4.5:1 over the /lab page background. Present on agent/claude-baseline; design lane owns the footer and tokens. Keyed on the footer's own selectors so new contrast failures inside demos are still caught.",
+      "owner": "design"
+    },
+    {
+      "route": "/lab",
+      "rule": "color-contrast",
+      "target": ".dark\\:hover\\:text-slate-200.hover\\:text-slate-900[href=\"#\"]:nth-child(2)",
+      "justification": "Shared footer (src/frameworks/react/components/layout/Footer.tsx): copyright line and placeholder href=\"#\" links use slate-500 text that fails 4.5:1 over the /lab page background. Present on agent/claude-baseline; design lane owns the footer and tokens. Keyed on the footer's own selectors so new contrast failures inside demos are still caught.",
+      "owner": "design"
+    },
+    {
+      "route": "/lab",
+      "rule": "color-contrast",
+      "target": ".dark\\:hover\\:text-slate-200.hover\\:text-slate-900[href=\"#\"]:nth-child(3)",
+      "justification": "Shared footer (src/frameworks/react/components/layout/Footer.tsx): copyright line and placeholder href=\"#\" links use slate-500 text that fails 4.5:1 over the /lab page background. Present on agent/claude-baseline; design lane owns the footer and tokens. Keyed on the footer's own selectors so new contrast failures inside demos are still caught.",
+      "owner": "design"
+    },
+    {
+      "route": "/lab/*",
+      "rule": "color-contrast",
+      "target": ".md\\:flex-row > p",
+      "justification": "Shared footer (src/frameworks/react/components/layout/Footer.tsx): copyright line and placeholder href=\"#\" links use slate-500 text that fails 4.5:1 over the /lab page background. Present on agent/claude-baseline; design lane owns the footer and tokens. Keyed on the footer's own selectors so new contrast failures inside demos are still caught.",
+      "owner": "design"
+    },
+    {
+      "route": "/lab/*",
+      "rule": "color-contrast",
+      "target": ".dark\\:hover\\:text-slate-200.hover\\:text-slate-900[href=\"#\"]:nth-child(1)",
+      "justification": "Shared footer (src/frameworks/react/components/layout/Footer.tsx): copyright line and placeholder href=\"#\" links use slate-500 text that fails 4.5:1 over the /lab page background. Present on agent/claude-baseline; design lane owns the footer and tokens. Keyed on the footer's own selectors so new contrast failures inside demos are still caught.",
+      "owner": "design"
+    },
+    {
+      "route": "/lab/*",
+      "rule": "color-contrast",
+      "target": ".dark\\:hover\\:text-slate-200.hover\\:text-slate-900[href=\"#\"]:nth-child(2)",
+      "justification": "Shared footer (src/frameworks/react/components/layout/Footer.tsx): copyright line and placeholder href=\"#\" links use slate-500 text that fails 4.5:1 over the /lab page background. Present on agent/claude-baseline; design lane owns the footer and tokens. Keyed on the footer's own selectors so new contrast failures inside demos are still caught.",
+      "owner": "design"
+    },
+    {
+      "route": "/lab/*",
+      "rule": "color-contrast",
+      "target": ".dark\\:hover\\:text-slate-200.hover\\:text-slate-900[href=\"#\"]:nth-child(3)",
+      "justification": "Shared footer (src/frameworks/react/components/layout/Footer.tsx): copyright line and placeholder href=\"#\" links use slate-500 text that fails 4.5:1 over the /lab page background. Present on agent/claude-baseline; design lane owns the footer and tokens. Keyed on the footer's own selectors so new contrast failures inside demos are still caught.",
+      "owner": "design"
+    },
+    {
+      "route": "/content/posts/Attention_Learn_to_Solve_Routing_Problem",
+      "rule": "color-contrast",
+      "theme": "light",
+      "justification": "Legacy post HTML hard-codes link colours (text-blue-500 and inline link styles) tuned for the dark theme; in the light theme they fall below 4.5:1. Targets are positional, so keyed on route + rule + theme. Pre-existing on baseline.",
+      "owner": "content engine / design"
+    },
+    {
+      "route": "*",
+      "rule": "color-contrast",
+      "target": ".text-blue-500",
+      "theme": "light",
+      "justification": "Header wordmark (src/frameworks/react/components/layout/Header.tsx: <span class=\"text-blue-500\">ACF</span>): #3b82f6 on the light header is about 3.7:1, below 4.5:1, in the light theme. Pre-existing on baseline, on every page. axe flags it intermittently (it marks the node 'incomplete' while the header's entrance transition runs), so it may log as stale on some runs.",
+      "owner": "design"
+    }
+  ]
+}

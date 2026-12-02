@@ -1,0 +1,34 @@
+{
+  "$comment": "Lighthouse category thresholds (0-100) for scripts/quality/lighthouse.mjs (mobile preset, simulated throttling). `defaults` apply to every route; a route's `thresholds` override them (null = report only). Calibrated on agent/claude-quality, whose feature code equals agent/claude-baseline (b286655); see docs/QUALITY.md for measured scores. Thresholds sit a few points under the measured score because Lighthouse performance varies between runs; raise them as the site improves, never lower them to hide a regression.",
+  "preset": "mobile",
+  "runs": 1,
+  "defaults": {
+    "performance": 85,
+    "accessibility": 90,
+    "best-practices": 90,
+    "seo": 90
+  },
+  "routes": [
+    {
+      "path": "/",
+      "thresholds": { "performance": 60 },
+      "note": "Measured 67 at baseline: 2.9-7.4 s total blocking time across runs from the many client islands mounted on the home page (three.js hero, canvas/audio/WebGPU/WebXR experiments, Astro/Aurelia wrappers). Pre-existing; raise once the design lane lightens the home page."
+    },
+    { "path": "/content/posts", "note": "Measured 98." },
+    {
+      "path": "/content/posts/Notes_on_RL_an_Introduction",
+      "thresholds": { "performance": 60 },
+      "note": "Measured 71 at baseline: the legacy post injects a large pre-rendered HTML document with KaTeX output (~2.9 s TBT under mobile throttling). Pre-existing."
+    },
+    { "path": "/lab", "note": "Measured 100." },
+    {
+      "path": "/lab/optimizer-playground",
+      "thresholds": { "seo": null },
+      "note": "SEO measured 60 because app/lab/[id]/page.tsx sets robots noindex for demos that have no registered loader yet (true on baseline: no demo is registered). By design; set seo back to 90 in the post-integration phase once the demo is registered and indexable."
+    }
+  ],
+  "notes": [
+    "Thresholds were calibrated from a single mobile run on the quality branch; use --runs 3 for a median when a score is near its threshold.",
+    "The 20.8 MB JPG in _next/static/media is only referenced by /content/reports (not in the default route list), so it does not move these scores. Run `--routes /content/reports` to see its impact; it is also tracked by benchmark/measure.mjs."
+  ]
+}

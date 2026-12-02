@@ -1,0 +1,41 @@
+{
+  "$comment": "Per-route first-load JS budgets enforced by benchmark/budgets.mjs. Sizes are gzip -9 bytes from .next/ (what `next build` measures). `firstLoad` = page entry + ancestor layouts (what the exported HTML loads); `next` = the page entry only (what `next build` prints). See docs/QUALITY.md.",
+  "defaults": {
+    "maxFirstLoadBytes": 200000,
+    "maxGrowthRatio": null,
+    "warnGrowthRatio": 0.1
+  },
+  "routes": [
+    {
+      "id": "home",
+      "path": "/",
+      "maxGrowthRatio": 0.05,
+      "note": "Home must stay light: at most baseline + 5% on both the Next-printed and the first-load number."
+    },
+    {
+      "id": "posts-index",
+      "path": "/content/posts",
+      "note": "Section index; lists Markdown and legacy posts."
+    },
+    {
+      "id": "legacy-post",
+      "path": "/content/posts/Notes_on_RL_an_Introduction",
+      "note": "Legacy pre-rendered HTML post wrapped by the [slug] route."
+    },
+    {
+      "id": "markdown-post",
+      "path": "auto:markdown-post",
+      "note": "First Markdown post under app/content/posts (sorted by file name). Shares the /content/posts/[slug] entry with legacy posts; n/a when no Markdown post exists."
+    },
+    {
+      "id": "lab-index",
+      "path": "/lab",
+      "note": "Lab index; must not import demo bundles."
+    },
+    {
+      "id": "lab-demo",
+      "path": "/lab/optimizer-playground",
+      "note": "One /lab/<id> page. Demo bundles load after mount through DemoEmbed, so they are not first-load JS."
+    }
+  ]
+}

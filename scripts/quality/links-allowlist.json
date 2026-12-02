@@ -1,0 +1,82 @@
+{
+  "$comment": "Pre-existing broken internal references on agent/claude-baseline (b286655), allowlisted so the link checker can gate new regressions. Each entry matches one source document + one URL + one reason exactly. Fix the cause and delete the entry; the checker prints STALE for entries that no longer match. See docs/QUALITY.md.",
+  "entries": [
+    {
+      "source": "index.html",
+      "url": "/github-pages/images/Ella-Purnell-Jinx-Arcane-League-of-Legends.webp",
+      "reason": "missing-file",
+      "justification": "Home MediaMosaic (src/frameworks/react/components/image/MediaMosaic.tsx) points at public/images/, but the file only exists in assets/images/. Real visible bug on the home page; fix belongs to the design/integration lane (feature code).",
+      "owner": "design / integration"
+    },
+    {
+      "source": "index.html",
+      "url": "/github-pages/images/maxresdefault.jpg",
+      "reason": "missing-file",
+      "justification": "Same MediaMosaic bug: file lives in assets/images/, not public/images/.",
+      "owner": "design / integration"
+    },
+    {
+      "source": "index.html",
+      "url": "/github-pages/images/knowledge_graph.png",
+      "reason": "missing-file",
+      "justification": "Same MediaMosaic bug: no knowledge_graph.png exists anywhere in the repository.",
+      "owner": "design / integration"
+    },
+    {
+      "source": "content/posts/Notes_on_RL_an_Introduction.html",
+      "url": "#chapter-8-planning-and-learning-with-tabula-methods",
+      "reason": "missing-fragment",
+      "justification": "Typo in the legacy post's table of contents (public/posts/Notes_on_RL_an_Introduction.html): the heading id is ...-tabular-methods. Legacy content; fix in the post-integration phase.",
+      "owner": "integration"
+    },
+    {
+      "source": "posts/Notes_on_RL_an_Introduction.html",
+      "url": "#chapter-8-planning-and-learning-with-tabula-methods",
+      "reason": "missing-fragment",
+      "justification": "Same TOC typo, in the raw public/ copy that the /content/posts/[slug] route injects.",
+      "owner": "integration"
+    },
+    {
+      "source": "posts/Notes_on_RL_an_Introduction.html",
+      "url": "../../images/literature/rl_mdp.png",
+      "reason": "outside-base",
+      "justification": "Raw public/ fragment. The path is written for the wrapper URL /content/posts/<slug>, where it resolves to /github-pages/images/literature/rl_mdp.png (verified: content/posts/Notes_on_RL_an_Introduction.html passes). Only broken when the raw file is opened directly.",
+      "owner": "integration"
+    },
+    {
+      "source": "posts/Notes_on_RL_an_Introduction.html",
+      "url": "../../images/literature/absorbing_state.png",
+      "reason": "outside-base",
+      "justification": "Raw public/ fragment; resolves correctly from the wrapper route (see rl_mdp.png entry).",
+      "owner": "integration"
+    },
+    {
+      "source": "posts/Notes_on_RL_an_Introduction.html",
+      "url": "../../images/literature/example_pi_process.png",
+      "reason": "outside-base",
+      "justification": "Raw public/ fragment; resolves correctly from the wrapper route (see rl_mdp.png entry).",
+      "owner": "integration"
+    },
+    {
+      "source": "reports/html/Generative_Architecture.html",
+      "url": "./css/Generative_Architecture.css",
+      "reason": "missing-file",
+      "justification": "Raw public/ report references a stylesheet that was never committed. The /content/reports/gen-arch wrapper does not emit this <link> and passes; only the raw file is affected.",
+      "owner": "integration"
+    },
+    {
+      "source": "reports/html/PCVRP.html",
+      "url": "pcvrp.css",
+      "reason": "missing-file",
+      "justification": "Raw public/ report references a stylesheet that was never committed. The /content/reports/pcvrp wrapper passes; only the raw file is affected.",
+      "owner": "integration"
+    },
+    {
+      "source": "reports/html/PCVRP.html",
+      "url": "pcvrp.js",
+      "reason": "missing-file",
+      "justification": "Raw public/ report references a script that was never committed. The /content/reports/pcvrp wrapper passes; only the raw file is affected.",
+      "owner": "integration"
+    }
+  ]
+}
