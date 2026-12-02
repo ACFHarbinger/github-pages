@@ -213,21 +213,7 @@ a.tag-list__tag:focus-visible {
   color: var(--article-muted);
 }
 
-.draft-badge {
-  display: inline-flex;
-  align-items: center;
-  border: 1px dashed currentColor;
-  border-radius: 999px;
-  padding: 0 0.5rem;
-  font-size: 0.75rem;
-  font-weight: 600;
-  color: #b45309;
-  line-height: 1.5;
-}
-
-.dark .draft-badge {
-  color: #fbbf24;
-}
+/* .draft-badge lives in draft-badge.css (imported by DraftBanner.tsx) so index pages get it too. */
 
 /* ---------- TOC ---------- */
 
@@ -799,6 +785,17 @@ a.tag-list__tag:focus-visible {
   margin-top: 3rem;
   display: grid;
   gap: 2rem;
+}
+
+.article__feeds {
+  margin: 0;
+  font-size: 0.875rem;
+  color: var(--article-muted);
+}
+
+.article__feeds a {
+  text-decoration: underline;
+  text-underline-offset: 2px;
 }
 
 .series-nav {

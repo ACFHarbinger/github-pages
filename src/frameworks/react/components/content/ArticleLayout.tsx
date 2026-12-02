@@ -5,7 +5,8 @@ import './article.css';
 import type { ContentEntry } from '@/lib/content/loader';
 import type { RenderResult } from '@/lib/content/render';
 import type { SeriesNavigation } from '@/lib/content/series';
-import { CONTENT_FEATURES, SECTION_INFO } from '@/lib/content/site';
+import { CONTENT_FEATURES, FEED_PATHS, SECTION_INFO } from '@/lib/content/site';
+import { withBasePath } from '@/src/utils/basePath';
 import type { TocItem } from '@/lib/content/plugins/rehypeContent';
 import DemoHydrator from './DemoHydrator';
 import DraftBanner from './DraftBanner';
@@ -134,11 +135,17 @@ export default function ArticleLayout({ entry, rendered, series, related, footer
             </section>
           ) : null}
 
-          {series || related || footer ? (
+          {series || related || footer || CONTENT_FEATURES.feeds ? (
             <footer className="article__footer">
               {series ? <SeriesNav nav={series} /> : null}
               {related}
               {footer}
+              {CONTENT_FEATURES.feeds ? (
+                <p className="article__feeds">
+                  Follow new posts via <a href={withBasePath(FEED_PATHS.rss)} type="application/rss+xml">RSS</a> or{' '}
+                  <a href={withBasePath(FEED_PATHS.atom)} type="application/atom+xml">Atom</a>.
+                </p>
+              ) : null}
             </footer>
           ) : null}
         </div>

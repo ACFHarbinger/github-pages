@@ -1,4 +1,5 @@
 import React from 'react';
+import './draft-badge.css';
 
 export interface DraftBannerProps {
   reason?: string;

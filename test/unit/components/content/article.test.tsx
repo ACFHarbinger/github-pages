@@ -46,6 +46,15 @@ describe('ArticleLayout', () => {
     expect(screen.getByText('Fixture used by the content-engine tests.')).toBeInTheDocument();
     expect(document.querySelector('article')).toHaveAttribute('data-status', 'draft');
   });
+
+  it('links the RSS and Atom feeds in the article footer', async () => {
+    const entry = getRecord('posts', 'fixture-draft-note')!;
+    const rendered = await renderEntry(entry);
+    render(<ArticleLayout entry={entry} rendered={rendered} />);
+    const footer = document.querySelector('.article__footer') as HTMLElement;
+    expect(within(footer).getByRole('link', { name: 'RSS' }).getAttribute('href')).toMatch(/\/feed\.xml$/);
+    expect(within(footer).getByRole('link', { name: 'Atom' }).getAttribute('href')).toMatch(/\/atom\.xml$/);
+  });
 });
 
 describe('DemoHydrator', () => {
