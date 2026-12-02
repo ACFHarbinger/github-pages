@@ -167,7 +167,7 @@ export default function Home() {
           {BLOG_POSTS.map((post) => (
             <GlassCard key={post.id} className="group hover:border-blue-500/30 transition-colors">
               <div className="p-6">
-                <div className="flex items-center gap-3 text-sm text-slate-500 mb-3">
+                <div className="flex items-center gap-3 text-sm text-slate-500 dark:text-slate-400 mb-3">
                   <span className="flex items-center gap-1"><Calendar size={14} /> {post.date}</span>
                   <span className="w-1 h-1 rounded-full bg-slate-300 dark:bg-slate-600"></span>
                   <span className="text-blue-600 dark:text-blue-400 font-medium">{post.category}</span>
@@ -223,7 +223,7 @@ export default function Home() {
                     <a
                       key={idx}
                       href={link.url}
-                      className="inline-flex items-center text-sm font-medium text-purple-400 hover:text-purple-300 transition-colors"
+                      className="inline-flex items-center text-sm font-medium text-purple-700 hover:text-purple-600 dark:text-purple-400 dark:hover:text-purple-300 transition-colors"
                     >
                       {link.icon} {link.label}
                     </a>

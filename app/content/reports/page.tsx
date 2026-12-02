@@ -57,12 +57,12 @@ export default function ReportsIndexPage() {
               <GlassCard className="p-6 h-full hover:border-blue-500/50 transition-colors cursor-pointer">
                 <div className="flex justify-between items-start">
                   <div>
-                    <span className="text-xs font-bold text-blue-500 uppercase tracking-wider">{report.category}</span>
+                    <span className="text-xs font-bold text-blue-600 dark:text-blue-400 uppercase tracking-wider">{report.category}</span>
                     <h3 className="text-xl font-bold text-slate-900 dark:text-white mt-1 group-hover:text-blue-500 transition-colors">{report.title}</h3>
                   </div>
                   <ExternalLink size={18} className="text-slate-400 group-hover:text-blue-500" />
                 </div>
-                <p className="text-sm text-slate-500 mt-4">Click to view full HTML report.</p>
+                <p className="text-sm text-slate-500 dark:text-slate-400 mt-4">Click to view full HTML report.</p>
               </GlassCard>
             </Link>
           ))}

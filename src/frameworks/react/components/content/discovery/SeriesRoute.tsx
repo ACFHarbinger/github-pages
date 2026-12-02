@@ -29,7 +29,7 @@ export default function SeriesRoute({ parts }: SeriesRouteProps) {
                 {item.title}
               </Link>
             </h2>
-            <p className="mt-1 flex flex-wrap items-center gap-x-3 gap-y-1 text-sm text-slate-500 dark:text-slate-400">
+            <p className="mt-1 flex flex-wrap items-center gap-x-3 gap-y-1 text-sm text-slate-600 dark:text-slate-400">
               {item.date ? <time dateTime={item.date}>{formatDate(item.date)}</time> : null}
               {item.readingTimeMinutes ? <span>{item.readingTimeMinutes} min read</span> : null}
               {item.isDraft ? <DraftBadge /> : null}

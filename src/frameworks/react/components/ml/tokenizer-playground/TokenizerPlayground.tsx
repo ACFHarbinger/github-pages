@@ -71,7 +71,7 @@ function TokenChips({ tokens, maxHeight }: { tokens: readonly Token[]; maxHeight
             }`}
           >
             <span className="whitespace-pre font-mono">{displaySymbol(t.text)}</span>
-            <span className="text-[10px] tabular-nums text-slate-500 dark:text-slate-400">
+            <span className="text-[10px] tabular-nums text-slate-600 dark:text-slate-400">
               <span className="sr-only">id </span>
               {t.id < 0 ? '?' : t.id}
             </span>
@@ -172,7 +172,7 @@ export default function TokenizerPlayground({ mode, preset, params }: DemoProps)
             key={m.rank}
             aria-current={isCurrent ? 'step' : undefined}
             className={`flex justify-between gap-2 px-2 py-0.5 font-mono ${isCurrent ? 'bg-sky-100 font-semibold dark:bg-sky-900/60' : ''} ${
-              isApplied ? 'text-slate-900 dark:text-slate-100' : 'text-slate-400 dark:text-slate-500'
+              isApplied ? 'text-slate-900 dark:text-slate-100' : 'text-slate-500 dark:text-slate-400'
             }`}
           >
             <span>

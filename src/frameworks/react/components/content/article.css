@@ -12,15 +12,16 @@
 
 .article {
   --article-fg: #1e293b;
-  --article-muted: #64748b;
+  /* slate-600: slate-500 is 4.4:1 on the light page background (#f4f6f9). */
+  --article-muted: #475569;
   --article-rule: #e2e8f0;
   --article-accent: #2563eb;
   --article-code-bg: #f6f8fa;
   --article-surface: rgba(255, 255, 255, 0.6);
-  --callout-note: #2563eb;
-  --callout-tip: #059669;
+  --callout-note: #1d4ed8;
+  --callout-tip: #047857;
   --callout-important: #7c3aed;
-  --callout-warning: #b45309;
+  --callout-warning: #92400e;
   --callout-caution: #dc2626;
   --callout-definition: #0f766e;
   --callout-theorem: #1d4ed8;
@@ -159,6 +160,8 @@
 
 .article__meta a {
   color: var(--article-accent);
+  text-decoration: underline;
+  text-underline-offset: 2px;
 }
 
 .tag-list {
@@ -528,6 +531,22 @@ a.tag-list__tag:focus-visible {
   color: var(--shiki-dark);
 }
 
+/* github-light keyword red and parameter orange are 4.3:1 and 3.4:1 on the
+   #f6f8fa code background; use GitHub's darker variants (over 6:1). */
+:root:not(.dark) .article-body [data-rehype-pretty-code-figure] span[style*='--shiki-light:#D73A49'] {
+  color: #b31d28;
+}
+
+:root:not(.dark) .article-body [data-rehype-pretty-code-figure] span[style*='--shiki-light:#E36209'] {
+  color: #953800;
+}
+
+/* github-dark comments (#6A737D) are 3.9:1 on the #0d1117 code background;
+   lift them to GitHub's newer comment grey (#8b949e, about 6:1). */
+.dark .article-body [data-rehype-pretty-code-figure] span[style*='--shiki-dark:#6A737D'] {
+  color: #8b949e;
+}
+
 /* ---------- Callouts ---------- */
 
 .article-body .callout {
@@ -651,7 +670,10 @@ a.tag-list__tag:focus-visible {
 }
 
 .article-body .citation a {
-  text-decoration: none;
+  /* Underlined: colour alone is under 3:1 against body text (axe link-in-text-block). */
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 2px;
   font-variant-numeric: tabular-nums;
 }
 

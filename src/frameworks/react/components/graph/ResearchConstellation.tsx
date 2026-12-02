@@ -100,7 +100,7 @@ export default function ResearchConstellation() {
               className={`constellation-node ${domainClasses[node.domain]} ${selectedId === node.id ? 'is-selected' : ''} ${selectedId && !isRelated ? 'is-muted' : ''}`}
               style={{ left: `${node.x}%`, top: `${node.y}%`, display: 'flex', alignItems: 'center', gap: '4px' }}
               aria-pressed={selectedId === node.id}
-              aria-label={`${node.label}: ${node.description}`}
+              aria-label={`${node.shortLabel}, ${node.label}: ${node.description}`}
               onClick={() => setSelectedId(node.id)}
             >
               <Shape encoding={encoding} size={16} />
