@@ -4,7 +4,9 @@
 // both before integration (no demo registered: fallback only) and after it
 // (demos mount client-side inside the same figure).
 
-const { labDemos } = require('../fixtures/routes.json');
+const { labDemos, routes } = require('../fixtures/routes.json');
+
+const routePaths = routes.map((route) => route.path);
 
 /** Titles come from the built search index, so this spec needs no copy of the catalog. */
 function demoTitles() {
@@ -27,9 +29,12 @@ describe('Smoke: /lab index', () => {
                 cy.contains('No interactive demos are available yet.').should('exist');
                 return;
             }
+            const demoLinks = links.filter((link) => labDemos.includes(link.getAttribute('href').split('/lab/')[1].replace(/\/$/, '')));
+            expect(demoLinks.length, 'links to demo pages').to.be.greaterThan(0);
             links.forEach((link) => {
-                const id = link.getAttribute('href').split('/lab/')[1];
-                expect(labDemos, `${link.getAttribute('href')} points at an exported demo page`).to.include(id);
+                // Demo pages and other /lab pages (e.g. /lab/notebooks) must all be exported.
+                const path = `/lab/${link.getAttribute('href').split('/lab/')[1].replace(/[/#?].*$/, '')}`;
+                expect(routePaths, `${link.getAttribute('href')} points at an exported page`).to.include(path);
             });
         });
     });

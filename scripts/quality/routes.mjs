@@ -32,6 +32,7 @@ function htmlFiles(directory) {
 export function collectRoutes(outDir, basePath = DEFAULT_BASE_PATH) {
   const routes = [];
   const statics = [];
+  const demoIds = [];
   for (const file of htmlFiles(outDir)) {
     const rel = relative(outDir, file).split(sep).join('/');
     if (rel === '404.html') continue;
@@ -39,11 +40,15 @@ export function collectRoutes(outDir, basePath = DEFAULT_BASE_PATH) {
     const html = readFileSync(file, 'utf8');
     const isNext = /\/_next\/static\/chunks\/webpack-[\w-]+\.js/.test(html);
     (isNext ? routes : statics).push({ path, file: rel });
+    // A demo page is a /lab/<id> page that prerenders the DemoEmbed figure for
+    // that id; other /lab/* pages (e.g. /lab/notebooks) are ordinary routes.
+    const labMatch = isNext && /^\/lab\/([^/]+)$/.exec(path);
+    if (labMatch && html.includes(`data-demo-id="${labMatch[1]}"`)) demoIds.push(labMatch[1]);
   }
   const byPath = (a, b) => a.path.localeCompare(b.path);
   routes.sort(byPath);
   statics.sort(byPath);
-  const labDemos = routes.filter((route) => /^\/lab\/[^/]+$/.test(route.path)).map((route) => route.path.slice('/lab/'.length));
+  const labDemos = demoIds.sort();
   return { basePath, routes, static: statics, labDemos };
 }
 
