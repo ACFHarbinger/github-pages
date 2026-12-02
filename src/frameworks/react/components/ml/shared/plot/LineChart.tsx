@@ -142,7 +142,8 @@ export default function LineChart({
   }
 
   let [x0, x1] = xDomain ?? [xs[0], xs[xs.length - 1]];
-  if (x0 === x1) [x0, x1] = [x0 - 1, x1 + 1];
+  // A single point (e.g. step 0) widens forward so step axes never show negative values.
+  if (x0 === x1) [x0, x1] = [x0, x1 + 1];
   let [y0, y1] = yDomain ?? [Math.min(...ys), Math.max(...ys)];
   if (y0 === y1) [y0, y1] = log ? [y0 / 2, y1 * 2] : [y0 - 1, y1 + 1];
   const x = scaleLinear().domain([x0, x1]).range([0, innerW]);

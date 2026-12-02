@@ -86,3 +86,13 @@ describe('colour scales', () => {
     expect(['#ffffff', '#0b0b0b']).toContain(readableTextOn(seq(1)));
   });
 });
+
+describe('thinTicks', () => {
+  it('keeps decades when a log axis has crowded 1..9 ticks', async () => {
+    const { thinTicks } = await import('@/src/frameworks/react/components/ml/shared/plot/Axis');
+    const crowded = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 20, 30, 40, 50, 60, 70, 80, 90, 100];
+    expect(thinTicks(crowded, 5)).toEqual([1, 10, 100]);
+    expect(thinTicks([2, 3, 4, 5, 6, 7, 8, 9, 10, 20, 30], 5)).toEqual([2, 5, 10, 20]);
+    expect(thinTicks([1, 2, 3], 5)).toEqual([1, 2, 3]);
+  });
+});

@@ -47,7 +47,7 @@ export default function Axis({
   const [r0, r1] = [Math.min(range[0], range[range.length - 1]), Math.max(range[0], range[range.length - 1])];
   const entries: { key: string; pos: number; text: string }[] = isBand(scale)
     ? scale.domain().map((d) => ({ key: d, pos: (scale(d) ?? 0) + scale.bandwidth() / 2, text: d }))
-    : (scale.ticks(ticks) as number[]).map((t) => ({ key: String(t), pos: scale(t), text: format(t) }));
+    : (isLog(scale) ? thinTicks(scale.ticks(ticks) as number[], ticks) : (scale.ticks(ticks) as number[])).map((t) => ({ key: String(t), pos: scale(t), text: format(t) }));
   const bottom = orientation === 'bottom';
   const textStyle = { fontSize: 11, fontVariantNumeric: 'tabular-nums' as const };
 
@@ -96,4 +96,22 @@ export default function Axis({
       ) : null}
     </g>
   );
+}
+
+/**
+ * Log scales return every 1..9 multiple per decade over short spans, which
+ * overlaps labels. Keep powers of ten, then 1/2/5 multiples, when there are
+ * clearly more ticks than requested; linear ticks pass through unchanged.
+ */
+export function thinTicks(values: number[], count: number): number[] {
+  if (values.length <= count * 2) return values;
+  const mantissa = (v: number) => Math.round(Math.abs(v) / 10 ** Math.floor(Math.log10(Math.abs(v))));
+  const decades = values.filter((v) => v !== 0 && mantissa(v) === 1);
+  if (decades.length >= 2) return decades;
+  const nice = values.filter((v) => v !== 0 && [1, 2, 5].includes(mantissa(v)));
+  return nice.length >= 2 ? nice : values;
+}
+
+function isLog(scale: object): boolean {
+  return typeof (scale as { base?: unknown }).base === 'function';
 }
