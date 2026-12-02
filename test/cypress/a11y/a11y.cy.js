@@ -79,11 +79,12 @@ describe('Accessibility: serious and critical axe violations', () => {
     });
 
     paths.forEach((path) => {
-        it(`${path} (default theme)`, () => audit(path, 'default'));
+        // Large legacy pages (KaTeX-heavy posts) need more than the default 4 s for axe.
+        it(`${path} (default theme)`, { defaultCommandTimeout: 30000 }, () => audit(path, 'default'));
     });
 
     LIGHT_ROUTES.forEach((path) => {
-        it(`${path} (light theme)`, () => audit(path, 'light'));
+        it(`${path} (light theme)`, { defaultCommandTimeout: 30000 }, () => audit(path, 'light'));
     });
 
     after(() => {
