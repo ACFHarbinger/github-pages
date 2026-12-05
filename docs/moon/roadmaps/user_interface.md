@@ -10,10 +10,10 @@ Goal: create a distinctive “research observatory” visual identity—deep-spa
 | UI4 | Layered ambient backdrop: aurora gradients, subtle grid/noise, spotlight response and high-contrast fallback | M | UI3 | 🚧 |
 | UI5 | Responsive home composition with editorial hero, proof points, bento cards and clear narrative hierarchy | M | UI3 | 🚧 |
 | UI6 | Capability and preference policy covering reduced motion, reduced data, contrast, pointer type, WebGL/WebGPU and device tier | M | UI3, IT6 | 📋 |
-| UI7 | Motion language for hover/focus, reveal, shared-element/FLIP project filtering and View Transitions enhancement | L | UI6 | 📋 |
-| UI8 | Command palette and global search across projects, posts, reports and tools with keyboard-first navigation | L | DOC5 | 📋 |
-| UI9 | Project explorer with URL-backed filters, animated bento layout, comparison mode and accessible list/table view | L | UI7, DOC5 | 📋 |
-| UI10 | Case-study template with scrollytelling chapters, sticky metrics, architecture diagrams and media gallery | L | UI7, DOC5 | 📋 |
+| UI7 | Motion language for hover/focus, reveal, shared-element/FLIP project filtering and View Transitions enhancement | L | UI6 | 🚧 |
+| UI8 | Command palette and global search across projects, posts, reports and tools with keyboard-first navigation | L | DOC5 | 🚧 |
+| UI9 | Project explorer with URL-backed filters, animated bento layout, comparison mode and accessible list/table view | L | UI7, DOC5 | ✅ |
+| UI10 | Case-study template with scrollytelling chapters, sticky metrics, architecture diagrams and media gallery | L | UI7, DOC5 | ✅ |
 | UI11 | Accessibility hardening: skip links, focus restoration, landmark audit, contrast modes and screen-reader announcements | M | UI3–UI10 | 📋 |
 | UI12 | Internationalization-ready content/layout primitives and locale-safe dates/numbers without requiring an immediate translation | M | DOC5 | 🔬 |
 | UI13 | Domain component taxonomy under `src/components/{audio,books,canvas,games,graph,image,maps,models,routes,video}` with shared UI primitives and no catch-all interactive folder | M | UI3, DOC5 | 🚧 |

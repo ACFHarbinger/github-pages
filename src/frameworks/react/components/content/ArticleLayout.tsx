@@ -8,6 +8,8 @@ import type { SeriesNavigation } from '@/lib/content/series';
 import { CONTENT_FEATURES, FEED_PATHS, SECTION_INFO } from '@/lib/content/site';
 import { withBasePath } from '@/src/utils/basePath';
 import type { TocItem } from '@/lib/content/plugins/rehypeContent';
+import { projectBySlug } from '@/lib/content/projectCatalog';
+import CaseStudy from '../projects/CaseStudy';
 import DemoHydrator from './DemoHydrator';
 import DraftBanner from './DraftBanner';
 import SeriesNav from './SeriesNav';
@@ -59,6 +61,7 @@ export default function ArticleLayout({ entry, rendered, series, related, footer
     : rendered.toc;
   const hasToc = toc.length >= 2;
   const fm = entry.frontmatter;
+  const project = entry.section === 'projects' ? projectBySlug(entry.slug) : undefined;
 
   return (
     <article className="article mx-auto max-w-6xl py-4" data-status={entry.status} aria-labelledby="article-title">
@@ -118,6 +121,8 @@ export default function ArticleLayout({ entry, rendered, series, related, footer
             </dl>
             <TagList tags={entry.tags} />
           </header>
+
+          {project && project.chapters.length > 0 ? <CaseStudy project={project} /> : null}
 
           {hasToc ? (
             <details className="article__toc-mobile">

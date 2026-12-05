@@ -1,0 +1,71 @@
+.project-explorer {
+  --motion-duration-hover: 180ms;
+  --motion-duration-layout: 280ms;
+  --motion-ease: cubic-bezier(0.2, 0, 0, 1);
+}
+
+.project-card {
+  transition: transform var(--motion-duration-hover) var(--motion-ease);
+}
+
+.project-card:hover,
+.project-card:focus-within {
+  transform: translateY(-2px);
+}
+
+.project-explorer__results {
+  view-transition-name: project-results;
+}
+
+.case-study__layout {
+  display: grid;
+  gap: 1.5rem;
+}
+
+.case-study__chapter {
+  scroll-margin-top: 5.5rem;
+}
+
+.case-study__flow {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.case-study__flow li {
+  padding: 0.6rem 0.8rem;
+  border: 1px solid rgb(148 163 184 / 0.45);
+  border-radius: 0.75rem;
+}
+
+.case-study__flow li + li::before {
+  content: "↓";
+  display: block;
+  margin: -0.35rem 0 0.35rem;
+  color: rgb(100 116 139);
+}
+
+@media (min-width: 64rem) {
+  .case-study__layout {
+    grid-template-columns: 12rem minmax(0, 1fr) 16rem;
+    align-items: start;
+  }
+
+  .case-study__nav,
+  .case-study__metrics {
+    position: sticky;
+    top: 5.5rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .project-card,
+  .project-card:hover,
+  .project-card:focus-within {
+    transition: none;
+    transform: none;
+  }
+}
