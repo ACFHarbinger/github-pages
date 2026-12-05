@@ -9,6 +9,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
+- WebGPU, WebXR, and Gaussian-splat islands moved off the home page to `/experiments`, mounted only when `NEXT_PUBLIC_GRAPHICS_EXPERIMENTS=1` (`docs/GRAPHICS_EXPERIMENTS.md`). The default home bundle does not import those modules. `next build` reports `/` at 8.69 kB page JS and 99.5 kB first-load JS, down from 9.03 kB and 99.9 kB before the move. `/experiments` is 2 kB and 91.2 kB first-load, and with the flag unset its HTML does not load the renderer chunks.
 - Route-level payload report (`npm run quality:payload`) comparing aggregate JavaScript, CSS, and the largest asset with the 2026-08-08 baseline (1.560 MB / 120.0 kB / 20.800 MB) and the pre-change export (3.093 MB / 212.9 kB / 20.800 MB). This change measures 3.090 MB / 185.4 kB / 5.860 MB.
 - Responsive WebP derivatives for section heroes and the sidebar avatar. Licensed originals in `assets/images` are never rewritten; pages lazy-load the derivatives.
 - A short exception list (`benchmark/asset-exceptions.json`, `docs/PAYLOAD.md`) for exports that must stay large: the dissertation PDF, the HiGHS wasm, and the workshop poster.

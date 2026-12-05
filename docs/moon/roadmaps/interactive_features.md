@@ -13,7 +13,7 @@ Goal: make research tangible through direct manipulation. Every canvas is an enh
 | IF7 | Audio-reactive signal-processing exhibit using Web Audio FFT, play/pause, user-selected/local media and non-audio demo mode | L | IF2, IT9 | ✅ |
 | IF8 | Cinematic but bounded effects: cursor spotlight, card tilt, particles, bloom/noise and page distortion with preference controls | M | UI6, IF2 | ✅ |
 | IF9 | Large graph/geospatial renderer evaluation (SVG/Canvas first; Deck.gl only beyond measured thresholds) | L | IF3, IT6 | ✅ |
-| IF10 | WebGPU/TSL renderer experiment with WebGL2 and static fallback, shader warm-up and device-limit inspection | L | IF1, IT6 | ✅ |
+| IF10 | WebGPU/TSL renderer experiment with WebGL2 and static fallback, shader warm-up and device-limit inspection. Home mount is off unless `NEXT_PUBLIC_GRAPHICS_EXPERIMENTS=1` | L | IF1, IT6 | ✅ |
 | IF11 | Optional 3D Gaussian splat gallery with LOD streaming and strict memory/download gate | XL | IF10, IT8 | ✅ |
 | IF12 | Optional WebXR viewing mode with explicit consent, session lifecycle controls and equivalent desktop navigation | XL | IF5, UI11 | ✅ |
 | IF13 | Domain-specific interactive component catalogue for audio, canvas, graph, maps, models, routes, video, books, images and games | M | UI13 | ✅ |

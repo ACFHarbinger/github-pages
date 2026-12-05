@@ -15,12 +15,9 @@ import {
   AureliaIsland,
   FleetRouteCanvasIsland,
   FleetRouteMapIsland,
-  GaussianSplatGalleryIsland,
   HeroModelIsland,
   MediaReelIsland,
   StarfieldIsland,
-  WebGPUExperimentIsland,
-  WebXRExperimentIsland,
 } from './_home/HomeIslands';
 
 /**
@@ -133,15 +130,6 @@ export default function Home() {
           <PrototypeCard />
           <ResearchShelf />
           <MediaMosaic />
-          <div className="lg:col-span-2">
-            <WebGPUExperimentIsland />
-          </div>
-          <div className="lg:col-span-2">
-            <GaussianSplatGalleryIsland />
-          </div>
-          <div className="lg:col-span-2">
-            <WebXRExperimentIsland />
-          </div>
           <div className="lg:col-span-2">
             <StarfieldIsland />
           </div>
