@@ -8,7 +8,7 @@ import ContentList from '@/src/frameworks/react/components/content/ContentList';
 import '@/src/frameworks/react/components/content/discovery/discovery.css';
 
 interface PageProps {
-  params: { tag: string };
+  params: Promise<{ tag: string }>;
 }
 
 export const dynamicParams = false;
@@ -18,8 +18,9 @@ export function generateStaticParams() {
   return getTagStaticParams();
 }
 
-export function generateMetadata({ params }: PageProps): Metadata {
-  const tag = params.tag === EMPTY_TAXONOMY_PARAM ? undefined : getTag(params.tag);
+export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
+  const { tag: tagSlug } = await params;
+  const tag = tagSlug === EMPTY_TAXONOMY_PARAM ? undefined : getTag(tagSlug);
   if (!tag) return { robots: { index: false, follow: true } };
   return {
     title: `Tagged ${tag.name}`,
@@ -30,8 +31,9 @@ export function generateMetadata({ params }: PageProps): Metadata {
   };
 }
 
-export default function TagPage({ params }: PageProps) {
-  const tag = params.tag === EMPTY_TAXONOMY_PARAM ? undefined : getTag(params.tag);
+export default async function TagPage({ params }: PageProps) {
+  const { tag: tagSlug } = await params;
+  const tag = tagSlug === EMPTY_TAXONOMY_PARAM ? undefined : getTag(tagSlug);
   if (!tag) notFound();
   return (
     <div className="discovery mx-auto max-w-3xl space-y-8 pb-16">

@@ -13,9 +13,7 @@ import PostWrapper from '@/src/frameworks/react/PostWrapper';
 
 // Define the type for the URL parameters
 interface PostPageProps {
-  params: {
-    slug: string;
-  };
+  params: Promise<{ slug: string }>;
 }
 
 // Map slugs to the corresponding HTML file names
@@ -30,12 +28,13 @@ export async function generateStaticParams() {
   return getSectionStaticParams('posts', Object.keys(POSTS_HTML_MAP));
 }
 
-export function generateMetadata({ params }: { params: { slug: string } }): Metadata {
-  return getContentMetadata('posts', params.slug);
+export async function generateMetadata({ params }: PostPageProps): Promise<Metadata> {
+  const { slug } = await params;
+  return getContentMetadata('posts', slug);
 }
 
-export default function PostPage({ params }: PostPageProps) {
-  const { slug } = params;
+export default async function PostPage({ params }: PostPageProps) {
+  const { slug } = await params;
   // Markdown records (app/content/posts/*.md) use the shared article layout.
   if (getRecord('posts', slug)) return <ContentArticlePage section="posts" slug={slug} />;
   const htmlFileName = POSTS_HTML_MAP[slug];
