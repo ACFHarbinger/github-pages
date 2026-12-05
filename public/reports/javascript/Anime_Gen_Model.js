@@ -205,6 +205,7 @@ function renderModelList() {
     // 1. Create the select element
     const selectEl = document.createElement('select');
     selectEl.id = 'modelSelect';
+    selectEl.setAttribute('aria-labelledby', 'modelSelectLabel');
     // Tailwind classes for styling the dropdown
     selectEl.className = 'w-full px-4 py-3 rounded-lg text-sm font-medium transition-colors border border-stone-300 bg-white shadow-sm appearance-none focus:ring-blue-500 focus:border-blue-500';
 

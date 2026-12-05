@@ -24,8 +24,8 @@ export function Legend<T extends string>({
   return (
     <fieldset className={`vis-legend ${className}`}>
       <legend className="sr-only">{title}</legend>
-      <div className="vis-legend-items" aria-hidden="true">
-        <span className="vis-legend-title">{title}</span>
+      <div className="vis-legend-items">
+        <span className="vis-legend-title" aria-hidden="true">{title}</span>
         {items.map((item) => {
           const encoding = palette[item.key];
           const isSelected = selectedKey === item.key;
