@@ -60,12 +60,13 @@ export async function generateStaticParams() {
   return getSectionStaticParams('reports', Object.keys(REPORTS_DATA));
 }
 
-export function generateMetadata({ params }: { params: { slug: string } }): Metadata {
-  return getContentMetadata('reports', params.slug);
+interface PageProps {
+  params: Promise<{ slug: string }>;
 }
 
-interface PageProps {
-  params: { slug: string };
+export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
+  const { slug } = await params;
+  return getContentMetadata('reports', slug);
 }
 
 /**
@@ -179,8 +180,8 @@ function loadReportAssets(baseName: string) {
   return { bodyContent, styleContent, inlineScriptContent };
 }
 
-export default function ReportPage({ params }: PageProps) {
-  const { slug } = params;
+export default async function ReportPage({ params }: PageProps) {
+  const { slug } = await params;
   // Markdown records (app/content/reports/*.md) use the shared article layout.
   if (getRecord('reports', slug)) return <ContentArticlePage section="reports" slug={slug} />;
   const reportConfig = REPORTS_DATA[slug];

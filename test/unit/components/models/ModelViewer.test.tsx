@@ -3,14 +3,14 @@ import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest';
 import React from 'react';
 import ModelViewer from '../../../../src/frameworks/react/components/models/ModelViewer';
 
-// Mock IntersectionObserver
-const mockIntersectionObserver = vi.fn();
-mockIntersectionObserver.mockReturnValue({
-  observe: vi.fn(),
-  unobserve: vi.fn(),
-  disconnect: vi.fn(),
-});
-window.IntersectionObserver = mockIntersectionObserver as any;
+// Vitest 4 only allows `new` on mocks implemented with `class`.
+class MockIntersectionObserver {
+  observe = vi.fn();
+  unobserve = vi.fn();
+  disconnect = vi.fn();
+  constructor(_callback?: IntersectionObserverCallback) {}
+}
+window.IntersectionObserver = vi.fn(MockIntersectionObserver) as unknown as typeof IntersectionObserver;
 
 // Mock matchMedia
 window.matchMedia = vi.fn().mockImplementation((query) => ({
@@ -24,65 +24,72 @@ window.matchMedia = vi.fn().mockImplementation((query) => ({
   dispatchEvent: vi.fn(),
 }));
 
-// Mock ResizeObserver
-window.ResizeObserver = vi.fn().mockImplementation(() => ({
-  observe: vi.fn(),
-  unobserve: vi.fn(),
-  disconnect: vi.fn(),
-}));
+class MockResizeObserver {
+  observe = vi.fn();
+  unobserve = vi.fn();
+  disconnect = vi.fn();
+  constructor(_callback?: ResizeObserverCallback) {}
+}
+window.ResizeObserver = vi.fn(MockResizeObserver) as unknown as typeof ResizeObserver;
 
 // Mock Three.js since WebGL is not available in jsdom
 vi.mock('three', () => {
   return {
-    WebGLRenderer: vi.fn().mockImplementation(() => ({
-      render: vi.fn(),
-      setSize: vi.fn(),
-      setPixelRatio: vi.fn(),
-      dispose: vi.fn(),
-      info: { memory: { geometries: 0, textures: 0 } }
-    })),
-    Scene: vi.fn().mockImplementation(() => ({
-      add: vi.fn(),
-      rotation: { x: 0, y: 0, z: 0 },
-      traverse: vi.fn(),
-    })),
-    PerspectiveCamera: vi.fn().mockImplementation(() => ({
-      position: { set: vi.fn() },
-      lookAt: vi.fn(),
-      updateProjectionMatrix: vi.fn(),
-      matrixWorldInverse: {},
-      projectionMatrix: {},
-    })),
-    Vector3: vi.fn().mockImplementation(() => ({
-      set: vi.fn(),
-      project: vi.fn().mockImplementation(function(this: any) { this.x = 0; this.y = 0; this.z = 0; return this; }),
-      x: 0, y: 0, z: 0
-    })),
-    AmbientLight: vi.fn(),
-    DirectionalLight: vi.fn().mockImplementation(() => ({
-      position: { set: vi.fn() }
-    })),
+    WebGLRenderer: vi.fn(class {
+      render = vi.fn();
+      setSize = vi.fn();
+      setPixelRatio = vi.fn();
+      dispose = vi.fn();
+      info = { memory: { geometries: 0, textures: 0 } };
+    }),
+    Scene: vi.fn(class {
+      add = vi.fn();
+      rotation = { x: 0, y: 0, z: 0 };
+      traverse = vi.fn();
+    }),
+    PerspectiveCamera: vi.fn(class {
+      position = { set: vi.fn() };
+      lookAt = vi.fn();
+      updateProjectionMatrix = vi.fn();
+      matrixWorldInverse = {};
+      projectionMatrix = {};
+    }),
+    Vector3: vi.fn(class {
+      x = 0;
+      y = 0;
+      z = 0;
+      set = vi.fn();
+      project = vi.fn(function (this: { x: number; y: number; z: number }) {
+        this.x = 0;
+        this.y = 0;
+        this.z = 0;
+        return this;
+      });
+    }),
+    AmbientLight: vi.fn(class {}),
+    DirectionalLight: vi.fn(class {
+      position = { set: vi.fn() };
+    }),
   };
 });
 
 vi.mock('three/examples/jsm/loaders/GLTFLoader.js', () => {
   return {
-    GLTFLoader: vi.fn().mockImplementation(() => ({
-      setDRACOLoader: vi.fn(),
-      load: vi.fn((url, onLoad) => {
-        // Simulate immediate load success
+    GLTFLoader: vi.fn(class {
+      setDRACOLoader = vi.fn();
+      load = vi.fn((_url: string, onLoad: (gltf: { scene: object }) => void) => {
         onLoad({ scene: {} });
-      }),
-    }))
+      });
+    })
   };
 });
 
 vi.mock('three/examples/jsm/loaders/DRACOLoader.js', () => {
   return {
-    DRACOLoader: vi.fn().mockImplementation(() => ({
-      setDecoderPath: vi.fn(),
-      dispose: vi.fn(),
-    }))
+    DRACOLoader: vi.fn(class {
+      setDecoderPath = vi.fn();
+      dispose = vi.fn();
+    })
   };
 });
 
@@ -109,15 +116,15 @@ describe('ModelViewer Component', () => {
 
   it('simulates visibility to trigger mount and load', async () => {
     // We capture the observer callback to trigger it
-    let intersectionCallback: any;
-    window.IntersectionObserver = vi.fn().mockImplementation((cb) => {
-      intersectionCallback = cb;
-      return {
-        observe: vi.fn(),
-        unobserve: vi.fn(),
-        disconnect: vi.fn(),
-      };
-    }) as any;
+    let intersectionCallback: IntersectionObserverCallback | undefined;
+    window.IntersectionObserver = vi.fn(class {
+      observe = vi.fn();
+      unobserve = vi.fn();
+      disconnect = vi.fn();
+      constructor(callback: IntersectionObserverCallback) {
+        intersectionCallback = callback;
+      }
+    }) as unknown as typeof IntersectionObserver;
 
     render(
       <ModelViewer 
@@ -131,7 +138,10 @@ describe('ModelViewer Component', () => {
     // Trigger intersection
     act(() => {
       if (intersectionCallback) {
-        intersectionCallback([{ isIntersecting: true }]);
+        intersectionCallback(
+          [{ isIntersecting: true } as IntersectionObserverEntry],
+          {} as IntersectionObserver,
+        );
       }
     });
 

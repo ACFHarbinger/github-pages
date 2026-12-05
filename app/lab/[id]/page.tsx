@@ -7,7 +7,7 @@ import { DEMO_META } from '@/src/demos/meta';
 import { DEMO_LOADERS } from '@/src/demos/registry';
 
 interface LabDemoPageProps {
-  params: { id: string };
+  params: Promise<{ id: string }>;
 }
 
 export const dynamicParams = false;
@@ -16,20 +16,21 @@ export function generateStaticParams() {
   return DEMO_IDS.map((id) => ({ id }));
 }
 
-export function generateMetadata({ params }: LabDemoPageProps): Metadata {
-  if (!isDemoId(params.id)) return {};
-  const entry = DEMO_CATALOG[params.id];
+export async function generateMetadata({ params }: LabDemoPageProps): Promise<Metadata> {
+  const { id } = await params;
+  if (!isDemoId(id)) return {};
+  const entry = DEMO_CATALOG[id];
   return {
     title: `${entry.title} | Lab`,
     description: entry.summary,
-    robots: DEMO_LOADERS[params.id] ? undefined : { index: false, follow: true },
+    robots: DEMO_LOADERS[id] ? undefined : { index: false, follow: true },
   };
 }
 
 /** `/lab/<id>`: one catalog demo in full mode, with its copy and references. */
-export default function LabDemoPage({ params }: LabDemoPageProps) {
-  if (!isDemoId(params.id)) notFound();
-  const id = params.id;
+export default async function LabDemoPage({ params }: LabDemoPageProps) {
+  const { id } = await params;
+  if (!isDemoId(id)) notFound();
   const entry = DEMO_CATALOG[id];
   const meta = DEMO_META[id];
 

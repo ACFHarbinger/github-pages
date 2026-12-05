@@ -30,8 +30,9 @@ const COLORS = {
   draftText: '#1c1917',
 } as const;
 
-export function GET(_request: Request, { params }: { params: { section: string; file: string } }) {
-  const card = getOgCardModelFor(params.section as ContentSection, params.file);
+export async function GET(_request: Request, { params }: { params: Promise<{ section: string; file: string }> }) {
+  const { section, file } = await params;
+  const card = getOgCardModelFor(section as ContentSection, file);
   return new ImageResponse(
     (
       <div
