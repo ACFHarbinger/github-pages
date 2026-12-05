@@ -34,18 +34,6 @@ const FleetRouteMap = dynamic(() => import('../../src/frameworks/react/component
 const FleetRouteCanvas = dynamic(() => import('../../src/frameworks/react/components/canvas/FleetRouteCanvas'), { ssr: false });
 const AudioSpectrum = dynamic(() => import('../../src/frameworks/react/components/audio/AudioSpectrum'), { ssr: false });
 const MediaReel = dynamic(() => import('../../src/frameworks/react/components/video/MediaReel'), { ssr: false });
-const WebGPUExperiment = dynamic(
-  () => import('../../src/frameworks/react/components/canvas/WebGPUExperiment').then((module) => module.WebGPUExperiment),
-  { ssr: false },
-);
-const GaussianSplatGallery = dynamic(
-  () => import('../../src/frameworks/react/components/models/GaussianSplatGallery').then((module) => module.GaussianSplatGallery),
-  { ssr: false },
-);
-const WebXRExperiment = dynamic(
-  () => import('../../src/frameworks/react/components/canvas/WebXRExperiment').then((module) => module.WebXRExperiment),
-  { ssr: false },
-);
 const StarfieldWrapper = dynamic(
   () => import('../../src/frameworks/astro/components/StarfieldWrapper').then((module) => module.StarfieldWrapper),
   { ssr: false },
@@ -123,53 +111,6 @@ export function MediaReelIsland() {
   return (
     <LazyIsland placeholder={placeholder}>
       <MediaReel />
-    </LazyIsland>
-  );
-}
-
-export function WebGPUExperimentIsland() {
-  const placeholder = (
-    <IslandPlaceholder
-      title="WebGPU Renderer Experiment"
-      description="Renders with WebGPU where the browser supports it, with a static fallback elsewhere."
-      media="aspect-video"
-      className="max-w-2xl"
-    />
-  );
-  return (
-    <LazyIsland placeholder={placeholder}>
-      <WebGPUExperiment />
-    </LazyIsland>
-  );
-}
-
-export function GaussianSplatGalleryIsland() {
-  const placeholder = (
-    <IslandPlaceholder
-      title="Gaussian Splat Gallery"
-      description="An opt-in gallery of 3D Gaussian splats; nothing heavy downloads until you choose to load it."
-      media="aspect-video"
-    />
-  );
-  return (
-    <LazyIsland placeholder={placeholder}>
-      <GaussianSplatGallery />
-    </LazyIsland>
-  );
-}
-
-export function WebXRExperimentIsland() {
-  const placeholder = (
-    <IslandPlaceholder
-      title="WebXR Viewing Mode"
-      description="An opt-in immersive viewing mode; all navigation stays available with mouse and keyboard."
-      media="aspect-video"
-      minHeight="34rem"
-    />
-  );
-  return (
-    <LazyIsland placeholder={placeholder}>
-      <WebXRExperiment />
     </LazyIsland>
   );
 }
