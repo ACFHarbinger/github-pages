@@ -66,7 +66,10 @@ jobs:
           install: false
           working-directory: test/cypress
           start: npm start --prefix ../..
-          wait-on: "http://localhost:3000/github-pages"
+          # The action's built-in URL ping uses `got`, which throws
+          # "Socket closed before the connection was established" on the
+          # current runner and does not retry. Wait with curl instead.
+          wait-on: bash -lc 'for i in $(seq 1 90); do curl -fsS -o /dev/null http://127.0.0.1:3000/github-pages && exit 0; sleep 1; done; echo "static server did not answer" >&2; exit 1'
           # cypress.config.js's specPattern already covers both e2e/ and
           # smoke/, so this one run covers both suites.
 
