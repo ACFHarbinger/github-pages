@@ -68,6 +68,8 @@ repos:
         args:
           - --verbose
           - --no-progress
+          - --config
+          - lychee.toml
           - --include-verbatim
         files: \.(md|markdown)$
         pass_filenames: true
