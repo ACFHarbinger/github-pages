@@ -1,0 +1,25 @@
+{
+  "version": 1,
+  "budgetBytes": 1000000,
+  "process": "See docs/PAYLOAD.md. An exported file may exceed the largest-asset budget only with an entry here. Licensed originals are never overwritten; ship a derivative and keep the original.",
+  "exceptions": [
+    {
+      "path": "docs/IST_UL___MEIC_Thesis___Dissertacao_final__Copy_.pdf",
+      "reason": "Author's MSc dissertation. The file is the downloadable document; recompressing it would change a cited academic record.",
+      "fallback": "Project cards link to the PDF. No page embeds it, so it is not part of first paint.",
+      "owner": "ACFHarbinger"
+    },
+    {
+      "path": "wasm/highs/highs.wasm",
+      "reason": "HiGHS LP/MIP solver (MIT), fetched only after the visitor clicks Load solver and solve on /lab/lp-solver-wasm.",
+      "fallback": "The lab page renders its static explanation until the visitor opts in. The wasm is not on any route's first load.",
+      "owner": "ACFHarbinger"
+    },
+    {
+      "path": "images/workshop_posters/workshop-poster.png",
+      "reason": "Workshop poster kept as the downloadable original. Recompressing the PNG in place would replace the file the projects page links to.",
+      "fallback": "Linked from the projects page and the home project card. It is not inlined on first paint.",
+      "owner": "ACFHarbinger"
+    }
+  ]
+}

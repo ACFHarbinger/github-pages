@@ -1,0 +1,11 @@
+{
+  "label": "main immediately before the issue 36 payload cut",
+  "measuredAt": "2026-12-05",
+  "node": "v22.23.5",
+  "command": "npm run build, then a symlink-safe walk of out/ (same sums as benchmark/measure.mjs)",
+  "javascriptBytes": 3092988,
+  "cssBytes": 212874,
+  "largestAssetBytes": 20799629,
+  "largestAssetPath": "_next/static/media/Jinx-League-of-Legends-League-of-Legends-arcane-Netflix-TV-Series-tv-series-video-game-characters-2233556.32c684a7.jpg",
+  "notes": "This checkout had already grown past the 2026-08-08 baseline (1.56 MB JS, 120 kB CSS). The largest file is that baseline's 20.8 MB JPEG, copied into the export by a static image import."
+}

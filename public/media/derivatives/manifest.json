@@ -1,0 +1,260 @@
+{
+  "generatedBy": "scripts/media/derivatives.mjs",
+  "policy": "Originals are never overwritten. Files in this directory are derivatives.",
+  "images": [
+    {
+      "id": "reports-hero",
+      "source": "assets/images/Jinx-League-of-Legends-League-of-Legends-arcane-Netflix-TV-Series-tv-series-video-game-characters-2233556.jpg",
+      "sourceBytes": 20799629,
+      "sourceSha256": "ee57e6a0746418f329ba3cc2d28ff3c7073e5fd36611c5c46aa02bef11c6952f",
+      "license": "third-party",
+      "alt": "Jinx from Arcane",
+      "note": "Decorative reports hero. The original stays in assets/images and is not part of the export.",
+      "quality": 70,
+      "requestedWidths": [
+        640,
+        960,
+        1440
+      ],
+      "width": 7680,
+      "height": 3265,
+      "variants": [
+        {
+          "width": 640,
+          "height": 272,
+          "path": "media/derivatives/reports-hero/640.webp",
+          "bytes": 5446
+        },
+        {
+          "width": 960,
+          "height": 408,
+          "path": "media/derivatives/reports-hero/960.webp",
+          "bytes": 9732
+        },
+        {
+          "width": 1440,
+          "height": 612,
+          "path": "media/derivatives/reports-hero/1440.webp",
+          "bytes": 16728
+        }
+      ]
+    },
+    {
+      "id": "other-hero",
+      "source": "assets/images/GcxP4GkXMAAX7az.jpeg",
+      "sourceBytes": 4105911,
+      "sourceSha256": "f8b846f1905321916e6b05ce2a89d1cb14d85891f189b4a2c99cf2ce7b2d5199",
+      "license": "third-party",
+      "alt": "Jinx from Arcane",
+      "note": "Decorative Other hero. Original retained.",
+      "quality": 70,
+      "requestedWidths": [
+        640,
+        960,
+        1440
+      ],
+      "width": 4096,
+      "height": 2304,
+      "variants": [
+        {
+          "width": 640,
+          "height": 360,
+          "path": "media/derivatives/other-hero/640.webp",
+          "bytes": 39830
+        },
+        {
+          "width": 960,
+          "height": 540,
+          "path": "media/derivatives/other-hero/960.webp",
+          "bytes": 74924
+        },
+        {
+          "width": 1440,
+          "height": 810,
+          "path": "media/derivatives/other-hero/1440.webp",
+          "bytes": 135870
+        }
+      ]
+    },
+    {
+      "id": "media-hero",
+      "source": "assets/images/dg7za3r-5c28683b-d2e4-4018-bf8b-eaea55cde631.png",
+      "sourceBytes": 2411007,
+      "sourceSha256": "895a040d21ca6f0b795b72bfa72b583b796e08ad519a6ac6c67eb578ace09ee7",
+      "license": "third-party",
+      "alt": "Jinx from Arcane",
+      "note": "Decorative media hero. Original retained.",
+      "quality": 70,
+      "requestedWidths": [
+        640,
+        960,
+        1440
+      ],
+      "width": 1574,
+      "height": 1284,
+      "variants": [
+        {
+          "width": 640,
+          "height": 522,
+          "path": "media/derivatives/media-hero/640.webp",
+          "bytes": 16140
+        },
+        {
+          "width": 960,
+          "height": 783,
+          "path": "media/derivatives/media-hero/960.webp",
+          "bytes": 26406
+        },
+        {
+          "width": 1440,
+          "height": 1175,
+          "path": "media/derivatives/media-hero/1440.webp",
+          "bytes": 44194
+        }
+      ]
+    },
+    {
+      "id": "posts-hero",
+      "source": "assets/images/G7HNekqXUAAueb6.jpg",
+      "sourceBytes": 66926,
+      "sourceSha256": "3f69366c852fc1f786aa5be200f527c2cda6fefc5160432d73f446e8974e3c5f",
+      "license": "third-party",
+      "alt": "Jinx from Arcane",
+      "note": "Decorative notes hero. Original retained.",
+      "quality": 70,
+      "requestedWidths": [
+        640,
+        960,
+        1440
+      ],
+      "width": 736,
+      "height": 736,
+      "variants": [
+        {
+          "width": 640,
+          "height": 640,
+          "path": "media/derivatives/posts-hero/640.webp",
+          "bytes": 25922
+        }
+      ]
+    },
+    {
+      "id": "projects-hero",
+      "source": "assets/images/Ella-Purnell-Jinx-Arcane-League-of-Legends.webp",
+      "sourceBytes": 55646,
+      "sourceSha256": "066ca0b0edb01c3a2de656e9440905687d47c17b4d0c2992ac7bdfd7c55f3a2f",
+      "license": "third-party",
+      "alt": "Jinx Arcane",
+      "note": "Decorative projects hero. The page is wider than the other section heroes. Original retained.",
+      "quality": 70,
+      "requestedWidths": [
+        640,
+        960,
+        1440,
+        1920
+      ],
+      "width": 1200,
+      "height": 633,
+      "variants": [
+        {
+          "width": 640,
+          "height": 338,
+          "path": "media/derivatives/projects-hero/640.webp",
+          "bytes": 16834
+        },
+        {
+          "width": 960,
+          "height": 506,
+          "path": "media/derivatives/projects-hero/960.webp",
+          "bytes": 26636
+        }
+      ]
+    },
+    {
+      "id": "about-hero",
+      "source": "assets/images/steamuserimages-a.akamaihd.jpeg",
+      "sourceBytes": 54788,
+      "sourceSha256": "3f3ce6ef5e51c8d4a95e5cab68b19eb2526bd0b7b2820a78cf004a654574fb8e",
+      "license": "third-party",
+      "alt": "Jinx from Arcane",
+      "note": "Decorative about hero. Original retained.",
+      "quality": 70,
+      "requestedWidths": [
+        640,
+        960,
+        1440
+      ],
+      "width": 512,
+      "height": 512,
+      "variants": [
+        {
+          "width": 512,
+          "height": 512,
+          "path": "media/derivatives/about-hero/512.webp",
+          "bytes": 22706
+        }
+      ]
+    },
+    {
+      "id": "tools-hero",
+      "source": "assets/images/maxresdefault.jpg",
+      "sourceBytes": 51128,
+      "sourceSha256": "6778c4d1cf343a0686a9770174fec8a06f2a759611f614376b7076089bd05391",
+      "license": "third-party",
+      "alt": "Jinx with Minigun",
+      "note": "Decorative tools hero. Original retained.",
+      "quality": 70,
+      "requestedWidths": [
+        640,
+        960,
+        1440
+      ],
+      "width": 1280,
+      "height": 720,
+      "variants": [
+        {
+          "width": 640,
+          "height": 360,
+          "path": "media/derivatives/tools-hero/640.webp",
+          "bytes": 7544
+        },
+        {
+          "width": 960,
+          "height": 540,
+          "path": "media/derivatives/tools-hero/960.webp",
+          "bytes": 12044
+        }
+      ]
+    },
+    {
+      "id": "profile",
+      "source": "assets/images/23041868.jpeg",
+      "sourceBytes": 32536,
+      "sourceSha256": "e32c94a1b9648a1921b719f34de2a3c69ce0acd720d71aa8eaa640e758b2b85d",
+      "license": "owned",
+      "alt": "ACFHarbinger",
+      "note": "Sidebar avatar. Treated as a licensed original: assets/images/23041868.jpeg is never rewritten.",
+      "quality": 70,
+      "requestedWidths": [
+        96,
+        192
+      ],
+      "width": 460,
+      "height": 460,
+      "variants": [
+        {
+          "width": 96,
+          "height": 96,
+          "path": "media/derivatives/profile/96.webp",
+          "bytes": 2480
+        },
+        {
+          "width": 192,
+          "height": 192,
+          "path": "media/derivatives/profile/192.webp",
+          "bytes": 6216
+        }
+      ]
+    }
+  ]
+}

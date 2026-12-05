@@ -2,7 +2,8 @@ import React from 'react';
 import { Briefcase, GraduationCap, Heart, User, MapPin } from 'lucide-react';
 import SectionHeading from '@/src/frameworks/react/components/ui/SectionHeading';
 import GlassCard from '@/src/frameworks/react/components/ui/GlassCard';
-import pageImage from '@/assets/images/steamuserimages-a.akamaihd.jpeg';
+import ResponsiveImage from '@/src/frameworks/react/components/image/ResponsiveImage';
+import { mediaCatalog } from '@/src/media/catalog';
 
 export default function AboutPage() {
   return (
@@ -11,10 +12,8 @@ export default function AboutPage() {
       {/* Hero / Profile Image Section */}
       <div className="flex justify-center mb-8">
         <div className="relative w-full max-w-2xl aspect-square rounded-2xl overflow-hidden shadow-2xl border border-white/20">
-            {/* Note: Ensure this image path is correct in your public folder */}
-          <img 
-            src={pageImage.src}
-            alt="Jinx from Arcane"
+          <ResponsiveImage
+            image={mediaCatalog['about-hero']}
             className="object-cover w-full h-full hover:scale-105 transition-transform duration-700"
           />
         </div>

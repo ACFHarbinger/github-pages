@@ -58,4 +58,6 @@ The root `benchmark/` harness now measures the production export without a brows
 1. Keep route fixtures deterministic and local to avoid network variance.
 2. Measure aggregate payloads first, then add browser navigation timing and Web Vitals.
 3. Compare the same route set before and after every graphics or content milestone.
-4. Treat intentional exceptions as roadmap entries with a fallback and remediation owner.
+4. Treat intentional exceptions as roadmap entries with a fallback and remediation owner. Oversized files that must stay in the export are recorded in `benchmark/asset-exceptions.json` (see `docs/PAYLOAD.md`). Licensed originals are not recompressed in place; the build emits responsive derivatives under `public/media/derivatives/`.
+
+Issue #36 records the route-level payload report (`npm run quality:payload`) and the media-derivative slice of IT6 and IT8. WebGPU route experiments (RR9) stay behind the existing capability gate and `LazyIsland`, off the default route's first load. IT6's full Lighthouse CI and device-matrix work, and IT8's Draco/KTX2 pipeline, remain open.

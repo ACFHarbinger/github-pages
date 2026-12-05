@@ -5,7 +5,7 @@
  * `<Canvas>`; imported only by `ResearchMap3D`, which is itself code-split.
  */
 
-import { Html } from '@react-three/drei';
+import { Html } from '@react-three/drei/web/Html';
 import type { ThreeEvent } from '@react-three/fiber';
 import { useEffect, useMemo } from 'react';
 import * as THREE from 'three';

@@ -2,21 +2,6 @@ import React from 'react';
 import { render, screen, fireEvent } from '@testing-library/react';
 import Sidebar from '@/src/frameworks/react/components/layout/Sidebar';
 
-// Mock next/image since Sidebar uses import profilePic
-vi.mock('next/image', () => ({
-    __esModule: true,
-    default: (props: any) => <img {...props} />,
-}));
-
-// Mock asset import
-vi.mock('@/assets/images/23041868.jpeg', () => ({
-    default: {
-        src: '/mock-image.jpg',
-        height: 100,
-        width: 100,
-    },
-}));
-
 describe('Sidebar', () => {
     const defaultProps = {
         activeSection: 'home',
@@ -35,6 +20,14 @@ describe('Sidebar', () => {
     it('renders profile info when not collapsed', () => {
         render(<Sidebar {...defaultProps} />);
         expect(screen.getByText('Scientist & Engineer')).toBeInTheDocument();
+    });
+
+    it('points the avatar at a derivative and not the licensed original', () => {
+        const { container } = render(<Sidebar {...defaultProps} />);
+        const img = container.querySelector('img');
+        expect(img?.getAttribute('src')).toContain('/media/derivatives/profile/');
+        expect(img?.getAttribute('loading')).toBe('eager');
+        expect(container.innerHTML).not.toContain('23041868');
     });
 
     it('hides profile info when collapsed', () => {

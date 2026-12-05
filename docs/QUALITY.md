@@ -8,6 +8,7 @@ Tools that check the static export (`out/`) and the Next build (`.next/`) for si
 | `npm run quality:budgets` | Per-route first-load JS budgets (`benchmark/budgets.mjs`) | no | A route is over budget |
 | `npm run quality:links` | Internal links, assets and `#fragments` in `out/**/*.html` (`scripts/quality/check-links.mjs`) | no | A broken internal reference is not in the allowlist |
 | `npm run quality:bundle` | Markdown bundle-size report (`scripts/quality/bundle-report.mjs`) | no | Never (report only) |
+| `npm run quality:payload` | Aggregate JS/CSS/largest asset versus the 2026-08-08 baseline, plus per-route referenced media (`scripts/quality/payload-report.mjs`) | no | Never (report only) |
 | `npm run quality:routes` | Regenerates `test/cypress/fixtures/routes.json` from `out/` | no | `out/` is missing |
 | `npm run quality:smoke` | Cypress smoke suite (`test/cypress/smoke/`) | Electron | A spec fails |
 | `npm run quality:a11y` | Cypress and axe-core accessibility suite (`test/cypress/a11y/`) | Electron | A serious or critical violation is not in the allowlist |

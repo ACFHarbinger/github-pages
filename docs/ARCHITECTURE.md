@@ -133,7 +133,9 @@ infra/                       # optional self-hosting / alt-deploy (not the defau
   server/                    # standalone nginx and Envoy reverse-proxy configs
     nginx/ proxy/
 notebooks/                   # independent Python/uv research workspace
+assets/images/               # licensed originals; never rewritten or copied into the export
 public/                      # licensed/static browser assets
+  media/derivatives/         # responsive derivatives emitted from assets/images
 test/
   unit/ integration/ cypress/ # fast tests, network tests, browser tests
 ```

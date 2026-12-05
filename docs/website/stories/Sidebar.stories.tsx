@@ -2,9 +2,8 @@ import type { Meta, StoryObj } from '@storybook/react-vite';
 import { fn } from 'storybook/test';
 import Sidebar from '../../../src/frameworks/react/components/layout/Sidebar';
 
-// Sidebar imports next/image and a static asset (@/assets/images/23041868.jpeg)
-// — both aliased to shims in .storybook/main.ts (the asset shim is a small
-// inline placeholder avatar, not the real photo).
+// Sidebar's avatar is `@/src/media/profile`, aliased in .storybook/main.ts to
+// a small inline placeholder. The licensed original is not loaded here.
 const meta = {
     title: 'Layout/Sidebar',
     component: Sidebar,

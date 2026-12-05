@@ -1,0 +1,8 @@
+{
+  "id": "2026-08-08",
+  "source": "Issue #36 initial root benchmark baseline",
+  "javascriptBytes": 1560000,
+  "cssBytes": 120000,
+  "largestAssetBytes": 20800000,
+  "notes": "Published as 1.56 MB of JavaScript, 120 kB of CSS, and a 20.8 MB largest asset. Stored as decimal bytes (1.56e6, 1.20e5, 2.08e7) so a later report can compare exact counts with that wording."
+}

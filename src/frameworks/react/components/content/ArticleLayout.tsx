@@ -1,6 +1,6 @@
 import React from 'react';
 import Link from 'next/link';
-import 'katex/dist/katex.min.css';
+import '@/src/styles/katex-woff2.css';
 import './article.css';
 import type { ContentEntry } from '@/lib/content/loader';
 import type { RenderResult } from '@/lib/content/render';

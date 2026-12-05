@@ -1,0 +1,64 @@
+{
+  "quality": 70,
+  "widths": [640, 960, 1440],
+  "images": [
+    {
+      "id": "reports-hero",
+      "src": "assets/images/Jinx-League-of-Legends-League-of-Legends-arcane-Netflix-TV-Series-tv-series-video-game-characters-2233556.jpg",
+      "alt": "Jinx from Arcane",
+      "license": "third-party",
+      "note": "Decorative reports hero. The original stays in assets/images and is not part of the export."
+    },
+    {
+      "id": "other-hero",
+      "src": "assets/images/GcxP4GkXMAAX7az.jpeg",
+      "alt": "Jinx from Arcane",
+      "license": "third-party",
+      "note": "Decorative Other hero. Original retained."
+    },
+    {
+      "id": "media-hero",
+      "src": "assets/images/dg7za3r-5c28683b-d2e4-4018-bf8b-eaea55cde631.png",
+      "alt": "Jinx from Arcane",
+      "license": "third-party",
+      "note": "Decorative media hero. Original retained."
+    },
+    {
+      "id": "posts-hero",
+      "src": "assets/images/G7HNekqXUAAueb6.jpg",
+      "alt": "Jinx from Arcane",
+      "license": "third-party",
+      "note": "Decorative notes hero. Original retained."
+    },
+    {
+      "id": "projects-hero",
+      "src": "assets/images/Ella-Purnell-Jinx-Arcane-League-of-Legends.webp",
+      "alt": "Jinx Arcane",
+      "license": "third-party",
+      "widths": [640, 960, 1440, 1920],
+      "note": "Decorative projects hero. The page is wider than the other section heroes. Original retained."
+    },
+    {
+      "id": "about-hero",
+      "src": "assets/images/steamuserimages-a.akamaihd.jpeg",
+      "alt": "Jinx from Arcane",
+      "license": "third-party",
+      "note": "Decorative about hero. Original retained."
+    },
+    {
+      "id": "tools-hero",
+      "src": "assets/images/maxresdefault.jpg",
+      "alt": "Jinx with Minigun",
+      "license": "third-party",
+      "note": "Decorative tools hero. Original retained."
+    },
+    {
+      "id": "profile",
+      "src": "assets/images/23041868.jpeg",
+      "alt": "ACFHarbinger",
+      "license": "owned",
+      "widths": [96, 192],
+      "note": "Sidebar avatar. Treated as a licensed original: assets/images/23041868.jpeg is never rewritten."
+    }
+  ]
+}

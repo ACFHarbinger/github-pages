@@ -3,7 +3,8 @@ import { Terminal, Palette, Box, Database, Globe, Brain } from 'lucide-react';
 import SectionHeading from '@/src/frameworks/react/components/ui/SectionHeading';
 import GlassCard from '@/src/frameworks/react/components/ui/GlassCard';
 import Badge from '@/src/frameworks/react/components/ui/Badge';
-import pageImage from '@/assets/images/maxresdefault.jpg';
+import ResponsiveImage from '@/src/frameworks/react/components/image/ResponsiveImage';
+import { mediaCatalog } from '@/src/media/catalog';
 
 export default function ToolsPage() {
 
@@ -24,9 +25,8 @@ export default function ToolsPage() {
 
       <div className="flex justify-center mb-8">
         <div className="relative w-full max-w-2xl aspect-[21/9] rounded-2xl overflow-hidden shadow-2xl border border-white/20">
-          <img
-            src={pageImage.src}
-            alt="Jinx with Minigun"
+          <ResponsiveImage
+            image={mediaCatalog['tools-hero']}
             className="object-cover w-full h-full hover:scale-105 transition-transform duration-700"
           />
         </div>

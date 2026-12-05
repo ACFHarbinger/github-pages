@@ -10,7 +10,8 @@ module.exports = {
   content: [
     './src/**/*.{js,jsx,ts,tsx}',
     './app/**/*.{js,jsx,ts,tsx}',
-    './public/reports/**/*.html',
+    // Legacy report HTML loads Tailwind from a CDN and its own CSS files.
+    // Scanning it here copied those utilities into the app stylesheet.
   ],
   darkMode: 'class',
   theme: {
