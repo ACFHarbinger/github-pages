@@ -10,7 +10,7 @@ import SeriesRoute from '@/src/frameworks/react/components/content/discovery/Ser
 import '@/src/frameworks/react/components/content/discovery/discovery.css';
 
 interface PageProps {
-  params: { series: string };
+  params: Promise<{ series: string }>;
 }
 
 export const dynamicParams = false;
@@ -20,8 +20,9 @@ export function generateStaticParams() {
   return getSeriesStaticParams();
 }
 
-export function generateMetadata({ params }: PageProps): Metadata {
-  const series = params.series === EMPTY_TAXONOMY_PARAM ? undefined : getSeriesOverview(params.series);
+export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
+  const { series: seriesSlug } = await params;
+  const series = seriesSlug === EMPTY_TAXONOMY_PARAM ? undefined : getSeriesOverview(seriesSlug);
   if (!series) return { robots: { index: false, follow: true } };
   return {
     title: `${series.info.title} (series)`,
@@ -31,8 +32,9 @@ export function generateMetadata({ params }: PageProps): Metadata {
   };
 }
 
-export default function SeriesPage({ params }: PageProps) {
-  const series = params.series === EMPTY_TAXONOMY_PARAM ? undefined : getSeriesOverview(params.series);
+export default async function SeriesPage({ params }: PageProps) {
+  const { series: seriesSlug } = await params;
+  const series = seriesSlug === EMPTY_TAXONOMY_PARAM ? undefined : getSeriesOverview(seriesSlug);
   if (!series) notFound();
   const first = series.parts[0]?.item;
   return (

@@ -5,7 +5,7 @@ import { getSectionStaticParams } from '@/lib/content/routes';
 import ContentArticlePage from '@/src/frameworks/react/components/content/ContentArticlePage';
 
 interface PageProps {
-  params: { slug: string };
+  params: Promise<{ slug: string }>;
 }
 
 export const dynamicParams = false;
@@ -15,10 +15,12 @@ export function generateStaticParams() {
   return getSectionStaticParams('media');
 }
 
-export function generateMetadata({ params }: PageProps): Metadata {
-  return getContentMetadata('media', params.slug);
+export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
+  const { slug } = await params;
+  return getContentMetadata('media', slug);
 }
 
-export default function Page({ params }: PageProps) {
-  return <ContentArticlePage section="media" slug={params.slug} />;
+export default async function Page({ params }: PageProps) {
+  const { slug } = await params;
+  return <ContentArticlePage section="media" slug={slug} />;
 }

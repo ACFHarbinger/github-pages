@@ -60,6 +60,10 @@ jobs:
       - name: Run Cypress against the static export
         uses: cypress-io/github-action@v6
         with:
+          # `npm ci` above already installed from the repository lockfile.
+          # The action's own install looks for a lockfile in working-directory,
+          # which is the Cypress project root, not a package root.
+          install: false
           working-directory: test/cypress
           start: npm start --prefix ../..
           wait-on: "http://localhost:3000/github-pages"
