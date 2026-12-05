@@ -1,4 +1,9 @@
 import React from 'react';
+import type { Metadata } from 'next';
+import { getRecord } from '@/lib/content/loader';
+import { getContentMetadata } from '@/lib/content/metadata';
+import { getSectionStaticParams } from '@/lib/content/routes';
+import ContentArticlePage from '@/src/frameworks/react/components/content/ContentArticlePage';
 import { notFound } from 'next/navigation';
 import { ArrowLeft } from 'lucide-react';
 import Link from 'next/link';
@@ -14,10 +19,13 @@ const OTHER_DATA: Record<string, { baseName: string; title: string }> = {
     },
 };
 
+// Legacy HTML slugs plus every Markdown record in app/content/other/*.md.
 export async function generateStaticParams() {
-    return Object.keys(OTHER_DATA).map((slug) => ({
-        slug: slug,
-    }));
+  return getSectionStaticParams('other', Object.keys(OTHER_DATA));
+}
+
+export function generateMetadata({ params }: { params: { slug: string } }): Metadata {
+  return getContentMetadata('other', params.slug);
 }
 
 interface PageProps {
@@ -120,6 +128,8 @@ function loadOtherAssets(baseName: string) {
 
 export default function OtherPage({ params }: PageProps) {
     const { slug } = params;
+    // Markdown records (app/content/other/*.md) use the shared article layout.
+    if (getRecord('other', slug)) return <ContentArticlePage section="other" slug={slug} />;
     const projectConfig = OTHER_DATA[slug];
 
     if (!projectConfig) {

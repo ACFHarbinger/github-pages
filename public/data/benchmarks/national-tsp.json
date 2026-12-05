@@ -1,0 +1,363 @@
+{
+  "id": "national-tsp",
+  "title": "National TSP instances: best tours and lower bounds",
+  "description": "Best reported tour lengths and Concorde lower bounds for the 27 instances in the University of Waterloo National TSP summary table (summary last updated July 31, 2022).",
+  "synthetic": false,
+  "verified": "2026-12-02",
+  "citation": {
+    "title": "Cook, W. et al. Status of National TSP Instances (University of Waterloo)",
+    "url": "https://www.math.uwaterloo.ca/tsp/world/summary.html"
+  },
+  "notes": [
+    "Country names and city counts come from https://www.math.uwaterloo.ca/tsp/world/countries.html; some instances include duplicate city locations (see that page).",
+    "Gap is the percentage difference between the best tour and the best lower bound, as printed on the summary page; rows the page marks \"Optimal\" are recorded as a 0 gap."
+  ],
+  "columns": [
+    {
+      "key": "instance",
+      "label": "Instance",
+      "type": "text"
+    },
+    {
+      "key": "country",
+      "label": "Country",
+      "type": "text"
+    },
+    {
+      "key": "cities",
+      "label": "Cities",
+      "type": "number",
+      "decimals": 0
+    },
+    {
+      "key": "tour",
+      "label": "Best tour",
+      "type": "number",
+      "decimals": 0
+    },
+    {
+      "key": "bound",
+      "label": "Lower bound",
+      "type": "number",
+      "decimals": 0
+    },
+    {
+      "key": "gapPercent",
+      "label": "Gap",
+      "type": "number",
+      "decimals": 3,
+      "unit": "%"
+    },
+    {
+      "key": "status",
+      "label": "Status",
+      "type": "text"
+    },
+    {
+      "key": "tourSource",
+      "label": "Tour found by",
+      "type": "text",
+      "defaultHidden": true
+    }
+  ],
+  "rows": [
+    {
+      "instance": "ar9152",
+      "country": "Argentina",
+      "cities": 9152,
+      "tour": 837479,
+      "bound": 837479,
+      "gapPercent": 0,
+      "status": "Optimal",
+      "tourSource": "Hung Dinh Nguyen",
+      "source": "https://www.math.uwaterloo.ca/tsp/world/summary.html"
+    },
+    {
+      "instance": "bm33708",
+      "country": "Burma",
+      "cities": 33708,
+      "tour": 959289,
+      "bound": 959011,
+      "gapPercent": 0.031,
+      "status": "Best known",
+      "tourSource": "Yuichi Nagata",
+      "source": "https://www.math.uwaterloo.ca/tsp/world/summary.html"
+    },
+    {
+      "instance": "ca4663",
+      "country": "Canada",
+      "cities": 4663,
+      "tour": 1290319,
+      "bound": 1290319,
+      "gapPercent": 0,
+      "status": "Optimal",
+      "tourSource": "Concorde",
+      "source": "https://www.math.uwaterloo.ca/tsp/world/summary.html"
+    },
+    {
+      "instance": "ch71009",
+      "country": "China",
+      "cities": 71009,
+      "tour": 4566506,
+      "bound": 4565452,
+      "gapPercent": 0.024,
+      "status": "Best known",
+      "tourSource": "Yuichi Nagata",
+      "source": "https://www.math.uwaterloo.ca/tsp/world/summary.html"
+    },
+    {
+      "instance": "dj38",
+      "country": "Djibouti",
+      "cities": 38,
+      "tour": 6656,
+      "bound": 6656,
+      "gapPercent": 0,
+      "status": "Optimal",
+      "tourSource": "Concorde",
+      "source": "https://www.math.uwaterloo.ca/tsp/world/summary.html"
+    },
+    {
+      "instance": "eg7146",
+      "country": "Egypt",
+      "cities": 7146,
+      "tour": 172386,
+      "bound": 172386,
+      "gapPercent": 0,
+      "status": "Optimal",
+      "tourSource": "Keld Helsgaun",
+      "source": "https://www.math.uwaterloo.ca/tsp/world/summary.html"
+    },
+    {
+      "instance": "fi10639",
+      "country": "Finland",
+      "cities": 10639,
+      "tour": 520527,
+      "bound": 520527,
+      "gapPercent": 0,
+      "status": "Optimal",
+      "tourSource": "LKH + tmerge",
+      "source": "https://www.math.uwaterloo.ca/tsp/world/summary.html"
+    },
+    {
+      "instance": "gr9882",
+      "country": "Greece",
+      "cities": 9882,
+      "tour": 300899,
+      "bound": 300899,
+      "gapPercent": 0,
+      "status": "Optimal",
+      "tourSource": "LKH + tmerge",
+      "source": "https://www.math.uwaterloo.ca/tsp/world/summary.html"
+    },
+    {
+      "instance": "ho14473",
+      "country": "Honduras",
+      "cities": 14473,
+      "tour": 177092,
+      "bound": 177092,
+      "gapPercent": 0,
+      "status": "Optimal",
+      "tourSource": "Yuichi Nagata",
+      "source": "https://www.math.uwaterloo.ca/tsp/world/summary.html"
+    },
+    {
+      "instance": "ei8246",
+      "country": "Ireland",
+      "cities": 8246,
+      "tour": 206171,
+      "bound": 206171,
+      "gapPercent": 0,
+      "status": "Optimal",
+      "tourSource": "LKH",
+      "source": "https://www.math.uwaterloo.ca/tsp/world/summary.html"
+    },
+    {
+      "instance": "it16862",
+      "country": "Italy",
+      "cities": 16862,
+      "tour": 557315,
+      "bound": 557315,
+      "gapPercent": 0,
+      "status": "Optimal",
+      "tourSource": "LKH + tmerge",
+      "source": "https://www.math.uwaterloo.ca/tsp/world/summary.html"
+    },
+    {
+      "instance": "ja9847",
+      "country": "Japan",
+      "cities": 9847,
+      "tour": 491924,
+      "bound": 491924,
+      "gapPercent": 0,
+      "status": "Optimal",
+      "tourSource": "Keld Helsgaun",
+      "source": "https://www.math.uwaterloo.ca/tsp/world/summary.html"
+    },
+    {
+      "instance": "kz9976",
+      "country": "Kazakhstan",
+      "cities": 9976,
+      "tour": 1061881,
+      "bound": 1061881,
+      "gapPercent": 0,
+      "status": "Optimal",
+      "tourSource": "Keld Helsgaun",
+      "source": "https://www.math.uwaterloo.ca/tsp/world/summary.html"
+    },
+    {
+      "instance": "lu980",
+      "country": "Luxembourg",
+      "cities": 980,
+      "tour": 11340,
+      "bound": 11340,
+      "gapPercent": 0,
+      "status": "Optimal",
+      "tourSource": "Concorde",
+      "source": "https://www.math.uwaterloo.ca/tsp/world/summary.html"
+    },
+    {
+      "instance": "mo14185",
+      "country": "Morocco",
+      "cities": 14185,
+      "tour": 427377,
+      "bound": 427377,
+      "gapPercent": 0,
+      "status": "Optimal",
+      "tourSource": "Keld Helsgaun",
+      "source": "https://www.math.uwaterloo.ca/tsp/world/summary.html"
+    },
+    {
+      "instance": "nu3496",
+      "country": "Nicaragua",
+      "cities": 3496,
+      "tour": 96132,
+      "bound": 96132,
+      "gapPercent": 0,
+      "status": "Optimal",
+      "tourSource": "Concorde",
+      "source": "https://www.math.uwaterloo.ca/tsp/world/summary.html"
+    },
+    {
+      "instance": "mu1979",
+      "country": "Oman",
+      "cities": 1979,
+      "tour": 86891,
+      "bound": 86891,
+      "gapPercent": 0,
+      "status": "Optimal",
+      "tourSource": "Concorde",
+      "source": "https://www.math.uwaterloo.ca/tsp/world/summary.html"
+    },
+    {
+      "instance": "pm8079",
+      "country": "Panama",
+      "cities": 8079,
+      "tour": 114855,
+      "bound": 114855,
+      "gapPercent": 0,
+      "status": "Optimal",
+      "tourSource": "Yuichi Nagata",
+      "source": "https://www.math.uwaterloo.ca/tsp/world/summary.html"
+    },
+    {
+      "instance": "qa194",
+      "country": "Qatar",
+      "cities": 194,
+      "tour": 9352,
+      "bound": 9352,
+      "gapPercent": 0,
+      "status": "Optimal",
+      "tourSource": "Concorde",
+      "source": "https://www.math.uwaterloo.ca/tsp/world/summary.html",
+      "note": "The summary page prints the tour as \"9.352\"; the bound column (9,352) and the \"Optimal\" gap show the value is 9,352."
+    },
+    {
+      "instance": "rw1621",
+      "country": "Rwanda",
+      "cities": 1621,
+      "tour": 26051,
+      "bound": 26051,
+      "gapPercent": 0,
+      "status": "Optimal",
+      "tourSource": "Concorde",
+      "source": "https://www.math.uwaterloo.ca/tsp/world/summary.html"
+    },
+    {
+      "instance": "sw24978",
+      "country": "Sweden",
+      "cities": 24978,
+      "tour": 855597,
+      "bound": 855597,
+      "gapPercent": 0,
+      "status": "Optimal",
+      "tourSource": "Keld Helsgaun",
+      "source": "https://www.math.uwaterloo.ca/tsp/world/summary.html"
+    },
+    {
+      "instance": "tz6117",
+      "country": "Tanzania",
+      "cities": 6117,
+      "tour": 394718,
+      "bound": 394718,
+      "gapPercent": 0,
+      "status": "Optimal",
+      "tourSource": "LKH + tmerge",
+      "source": "https://www.math.uwaterloo.ca/tsp/world/summary.html"
+    },
+    {
+      "instance": "uy734",
+      "country": "Uruguay",
+      "cities": 734,
+      "tour": 79114,
+      "bound": 79114,
+      "gapPercent": 0,
+      "status": "Optimal",
+      "tourSource": "Concorde",
+      "source": "https://www.math.uwaterloo.ca/tsp/world/summary.html"
+    },
+    {
+      "instance": "vm22775",
+      "country": "Vietnam",
+      "cities": 22775,
+      "tour": 569288,
+      "bound": 569288,
+      "gapPercent": 0,
+      "status": "Optimal",
+      "tourSource": "Keld Helsgaun",
+      "source": "https://www.math.uwaterloo.ca/tsp/world/summary.html"
+    },
+    {
+      "instance": "wi29",
+      "country": "Western Sahara",
+      "cities": 29,
+      "tour": 27603,
+      "bound": 27603,
+      "gapPercent": 0,
+      "status": "Optimal",
+      "tourSource": "Concorde",
+      "source": "https://www.math.uwaterloo.ca/tsp/world/summary.html"
+    },
+    {
+      "instance": "ym7663",
+      "country": "Yemen",
+      "cities": 7663,
+      "tour": 238314,
+      "bound": 238314,
+      "gapPercent": 0,
+      "status": "Optimal",
+      "tourSource": "LKH + tmerge",
+      "source": "https://www.math.uwaterloo.ca/tsp/world/summary.html"
+    },
+    {
+      "instance": "zi929",
+      "country": "Zimbabwe",
+      "cities": 929,
+      "tour": 95345,
+      "bound": 95345,
+      "gapPercent": 0,
+      "status": "Optimal",
+      "tourSource": "Concorde",
+      "source": "https://www.math.uwaterloo.ca/tsp/world/summary.html"
+    }
+  ]
+}

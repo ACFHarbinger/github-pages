@@ -1,24 +1,116 @@
-/* Importing global styles directly into the Next.js App Router */
+/* Global styles for the App Router. Tokens live in src/styles/tokens.css. */
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
-/* Custom base styles */
-html {
-  scroll-behavior: smooth;
-}
-
 @layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: calc(var(--header-height) + 1rem);
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+  }
+
   body {
-    @apply bg-white dark:bg-black text-slate-900 dark:text-white;
-    background-image:
-      radial-gradient(circle at 72% 12%, rgb(59 130 246 / 0.08), transparent 32rem),
-      radial-gradient(circle at 30% 70%, rgb(168 85 247 / 0.06), transparent 34rem);
+    min-height: 100vh;
+    background-color: var(--color-bg);
+    color: var(--color-text);
+    font-family: var(--font-family-sans);
+    font-feature-settings: 'kern', 'liga', 'calt';
+    /* Archivo's word space is tight at small sizes. */
+    word-spacing: 0.03em;
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  /* A visually hidden table still sizes to its content; make it a box. */
+  table.sr-only {
+    display: block;
+  }
+
+  ::selection {
+    background-color: rgb(var(--rgb-accent) / 0.22);
   }
 
   :focus-visible {
-    outline: 2px solid rgb(56 189 248);
-    outline-offset: 4px;
+    outline: 2px solid var(--color-focus);
+    outline-offset: 3px;
+    border-radius: 2px;
+  }
+
+  code, kbd, samp, pre {
+    font-family: var(--font-family-mono);
+  }
+
+  /* Display headings: the expanded Archivo cut is the one bold typographic move. */
+  .font-display {
+    font-stretch: var(--display-stretch);
+    letter-spacing: -0.012em;
+  }
+}
+
+@layer components {
+  /* Skip link: invisible until focused, then pinned above the header. */
+  .skip-link {
+    position: fixed;
+    left: 0.75rem;
+    top: 0.75rem;
+    z-index: 100;
+    padding: 0.75rem 1rem;
+    border-radius: var(--radius-md);
+    background: var(--color-accent);
+    color: var(--color-accent-contrast);
+    font-weight: 600;
+    transform: translateY(-200%);
+    transition: transform 0.15s ease;
+  }
+  .skip-link:focus,
+  .skip-link:focus-visible {
+    transform: translateY(0);
+    outline-offset: 2px;
+  }
+
+  /* Keyboard hint chip, used by the search button and the palette footer. */
+  .kbd {
+    display: inline-flex;
+    align-items: center;
+    min-width: 1.5rem;
+    height: 1.4rem;
+    padding: 0 0.35rem;
+    border: 1px solid var(--color-border);
+    border-bottom-width: 2px;
+    border-radius: var(--radius-sm);
+    background: var(--color-surface);
+    color: var(--color-muted);
+    font-family: var(--font-family-mono);
+    font-size: 0.7rem;
+    line-height: 1;
+  }
+
+  /* Reserved space for a lazily hydrated island before it loads. */
+  .island-placeholder {
+    position: relative;
+    overflow: hidden;
+    border: 1px dashed var(--color-border);
+    border-radius: var(--radius-lg);
+    background:
+      linear-gradient(var(--color-border) 1px, transparent 1px) 0 0 / 28px 28px,
+      linear-gradient(90deg, var(--color-border) 1px, transparent 1px) 0 0 / 28px 28px,
+      var(--color-surface);
+    background-blend-mode: normal;
+    color: var(--color-muted);
+  }
+  .island-placeholder::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(180deg, rgb(var(--rgb-surface) / 0.55), rgb(var(--rgb-surface) / 0.92));
+    pointer-events: none;
+  }
+  .island-placeholder > * {
+    position: relative;
+    z-index: 1;
   }
 }
 
@@ -57,9 +149,9 @@ html {
 
 .hero-observatory__copy { display: flex; flex-direction: column; align-items: flex-start; gap: 1.3rem; }
 .status-pulse { display: inline-block; width: .45rem; height: .45rem; margin-right: .4rem; border-radius: 999px; background: #22c55e; box-shadow: 0 0 0 5px rgb(34 197 94 / .12); }
-.hero-kicker { color: #64748b; font-size: .72rem; font-weight: 800; letter-spacing: .18em; text-transform: uppercase; }
+.hero-kicker { color: #475569; font-size: .72rem; font-weight: 800; letter-spacing: .18em; text-transform: uppercase; }
 .dark .hero-kicker { color: #94a3b8; }
-.hero-title { max-width: 11ch; color: #0f172a; font-size: clamp(3.6rem, 7.4vw, 6.7rem); font-weight: 800; line-height: .92; letter-spacing: -.065em; }
+.hero-title { max-width: 11ch; color: #0f172a; font-family: var(--font-family-display); font-stretch: var(--display-stretch); font-size: clamp(3.2rem, 6.6vw, 6rem); font-weight: 800; line-height: .94; letter-spacing: -.045em; }
 .dark .hero-title { color: #f8fafc; }
 .hero-title span { color: transparent; background: linear-gradient(105deg, #0284c7 8%, #7c3aed 52%, #db2777); background-clip: text; -webkit-background-clip: text; }
 .dark .hero-title span { background-image: linear-gradient(105deg, #67e8f9 8%, #a78bfa 52%, #f9a8d4); }
@@ -144,11 +236,11 @@ html {
 @keyframes constellation-flow { to { stroke-dashoffset: -48; } }
 
 @media (max-width: 880px) {
-  .hero-observatory { grid-template-columns: 1fr; padding-top: 2rem; }
+  .hero-observatory { grid-template-columns: minmax(0, 1fr); padding-top: 2rem; }
   .hero-title { max-width: 12ch; }
   .hero-model { min-height: 390px; }
   .hero-model canvas, .hero-model__fallback { height: 390px; }
-  .constellation-panel { grid-template-columns: 1fr; }
+  .constellation-panel { grid-template-columns: minmax(0, 1fr); }
   .simulation-header, .simulation-footer { align-items: stretch; flex-direction: column; }
   .simulation-header label { flex-basis: auto; }
 }
@@ -169,20 +261,30 @@ html {
   *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
 }
 
-/* Custom Scrollbar (from previous Gatsby setup) */
+/* Scrollbars follow the theme tokens. */
 ::-webkit-scrollbar {
-    width: 8px;
+  width: 10px;
+  height: 10px;
 }
 ::-webkit-scrollbar-track {
-    background: transparent; 
+  background: transparent;
 }
 ::-webkit-scrollbar-thumb {
-    background: #cbd5e1; 
-    border-radius: 4px;
-}
-.dark ::-webkit-scrollbar-thumb {
-    background: #475569; 
+  background: var(--color-border);
+  border: 2px solid transparent;
+  border-radius: 999px;
+  background-clip: padding-box;
 }
 ::-webkit-scrollbar-thumb:hover {
-    background: #94a3b8; 
+  background: var(--color-border-strong);
+  background-clip: padding-box;
+}
+
+/* /lab/<id>: reserve one viewport of height for the full-mode demo. The
+   interactive demo replaces a short static fallback after hydration and is
+   often taller than the screen; without the reservation the copy below it is
+   pushed down while visible (CLS 0.2-0.65 on every demo page). */
+.lab-demo .demo-embed--full {
+  min-height: 100vh;
+  min-height: 100svh;
 }

@@ -1,0 +1,14 @@
+{
+  "notebooks": [
+    {
+      "name": "knowledge-graphs",
+      "source": "notebooks/knowledge_graphs.ipynb",
+      "title": "Research knowledge graph (notebook)",
+      "description": "A NetworkX knowledge graph of research fields and how they relate, drawn with matplotlib, with degree and betweenness centrality and GEXF/RDF export attempts.",
+      "draftReason": "Outputs pending author review. Some cells expect a local Neo4j server and failed when the notebook was run; their errors are shown as recorded.",
+      "imageAlt": {
+        "6-1": "Directed graph titled \"Research Knowledge Graph\": about 33 research-field nodes colored by domain (computer science and engineering, mathematics, biology, psychology, chemistry, multidisciplinary) and edges colored by relationship (subfield-of, integrates, related-field). Artificial Intelligence, Machine Learning and Neuroscience are the most connected hubs. The centrality values printed by the next cell describe the same graph in text."
+      }
+    }
+  ]
+}

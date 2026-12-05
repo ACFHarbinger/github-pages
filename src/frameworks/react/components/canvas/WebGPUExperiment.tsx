@@ -5,6 +5,9 @@ export function WebGPUExperiment() {
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const [status, setStatus] = useState<string>('Initializing...');
   const [limits, setLimits] = useState<string>('');
+  // Detected after mount: reading `navigator` during render made the server HTML
+  // (always the fallback) disagree with WebGPU-capable browsers (React #418/#423).
+  const [gpuAvailable, setGpuAvailable] = useState(false);
   
   useEffect(() => {
     let animationFrameId: number;
@@ -15,6 +18,7 @@ export function WebGPUExperiment() {
         setStatus('WebGPU is not supported by this browser. Falling back to static image.');
         return;
       }
+      setGpuAvailable(true);
       
       try {
         const adapter = await (navigator as any).gpu.requestAdapter();
@@ -149,7 +153,7 @@ export function WebGPUExperiment() {
       </div>
       
       <div className="relative w-full aspect-video rounded overflow-hidden bg-black border border-slate-800">
-        {!(typeof navigator !== 'undefined' && (navigator as any).gpu) && (
+        {!gpuAvailable && (
           <div className="absolute inset-0 flex items-center justify-center bg-slate-800">
             {/* Static fallback */}
             <p className="text-slate-400">Static Fallback: Triangle Image</p>

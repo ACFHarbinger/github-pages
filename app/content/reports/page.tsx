@@ -1,10 +1,10 @@
-'use client';
-
 import React from 'react';
 import Link from 'next/link';
 import { FileText, ExternalLink } from 'lucide-react';
 import SectionHeading from '@/src/frameworks/react/components/ui/SectionHeading';
 import GlassCard from '@/src/frameworks/react/components/ui/GlassCard';
+import ContentList from '@/src/frameworks/react/components/content/ContentList';
+import { getSectionCardItems } from '@/lib/content/listing';
 import pageImage from '@/assets/images/Jinx-League-of-Legends-League-of-Legends-arcane-Netflix-TV-Series-tv-series-video-game-characters-2233556.jpg';
 
 // Note: 'id' matches the keys in page.tsx 'REPORTS_DATA'
@@ -22,6 +22,8 @@ const REPORTS = [
 ];
 
 export default function ReportsIndexPage() {
+  // Markdown reports (app/content/reports/*.md, drafts with a Draft badge), newest first.
+  const markdownReports = getSectionCardItems('reports');
   return (
     <div className="space-y-10 animate-in fade-in duration-500">
       <div className="flex justify-center mb-8">
@@ -40,6 +42,13 @@ export default function ReportsIndexPage() {
         <p className="text-slate-600 dark:text-slate-400 mt-2">Detailed technical analysis and strategic documents.</p>
       </div>
 
+      {markdownReports.length > 0 ? (
+        <section>
+          <SectionHeading title="Written Reports" icon={<FileText className="text-emerald-500" />} />
+          <ContentList items={markdownReports} />
+        </section>
+      ) : null}
+
       <section>
         <SectionHeading title="Available Reports" icon={<FileText className="text-blue-500" />} />
         <div className="grid md:grid-cols-2 gap-6">
@@ -48,12 +57,12 @@ export default function ReportsIndexPage() {
               <GlassCard className="p-6 h-full hover:border-blue-500/50 transition-colors cursor-pointer">
                 <div className="flex justify-between items-start">
                   <div>
-                    <span className="text-xs font-bold text-blue-500 uppercase tracking-wider">{report.category}</span>
+                    <span className="text-xs font-bold text-blue-600 dark:text-blue-400 uppercase tracking-wider">{report.category}</span>
                     <h3 className="text-xl font-bold text-slate-900 dark:text-white mt-1 group-hover:text-blue-500 transition-colors">{report.title}</h3>
                   </div>
                   <ExternalLink size={18} className="text-slate-400 group-hover:text-blue-500" />
                 </div>
-                <p className="text-sm text-slate-500 mt-4">Click to view full HTML report.</p>
+                <p className="text-sm text-slate-500 dark:text-slate-400 mt-4">Click to view full HTML report.</p>
               </GlassCard>
             </Link>
           ))}

@@ -1,0 +1,237 @@
+{
+  "id": "tsplib-symmetric",
+  "title": "TSPLIB symmetric TSP: optimal tour lengths",
+  "description": "Proven-optimal tour lengths for a selection of classic symmetric TSPLIB instances, as listed on the official TSPLIB page (Heidelberg University). Node counts and edge-weight types come from each instance file header.",
+  "synthetic": false,
+  "verified": "2026-12-02",
+  "citation": {
+    "title": "Reinelt, G. TSPLIB: Optimal solutions for symmetric TSPs (Heidelberg University)",
+    "url": "https://comopt.ifi.uni-heidelberg.de/software/TSPLIB95/tsp/TSP-BEST.html"
+  },
+  "notes": [
+    "Tour lengths use each instance's own TSPLIB distance function (EDGE_WEIGHT_TYPE), so lengths are not comparable across instances.",
+    "Node counts and edge-weight types were read from the DIMENSION and EDGE_WEIGHT_TYPE header fields of the instance files linked from https://comopt.ifi.uni-heidelberg.de/software/TSPLIB95/tsp/tspindex.html."
+  ],
+  "columns": [
+    {
+      "key": "instance",
+      "label": "Instance",
+      "type": "text"
+    },
+    {
+      "key": "nodes",
+      "label": "Nodes",
+      "type": "number",
+      "decimals": 0
+    },
+    {
+      "key": "edgeWeightType",
+      "label": "Edge weight type",
+      "type": "text"
+    },
+    {
+      "key": "optimalLength",
+      "label": "Optimal tour length",
+      "type": "number",
+      "decimals": 0
+    }
+  ],
+  "rows": [
+    {
+      "instance": "burma14",
+      "nodes": 14,
+      "edgeWeightType": "GEO",
+      "optimalLength": 3323,
+      "source": "https://comopt.ifi.uni-heidelberg.de/software/TSPLIB95/tsp/TSP-BEST.html"
+    },
+    {
+      "instance": "ulysses22",
+      "nodes": 22,
+      "edgeWeightType": "GEO",
+      "optimalLength": 7013,
+      "source": "https://comopt.ifi.uni-heidelberg.de/software/TSPLIB95/tsp/TSP-BEST.html"
+    },
+    {
+      "instance": "bays29",
+      "nodes": 29,
+      "edgeWeightType": "EXPLICIT",
+      "optimalLength": 2020,
+      "source": "https://comopt.ifi.uni-heidelberg.de/software/TSPLIB95/tsp/TSP-BEST.html"
+    },
+    {
+      "instance": "dantzig42",
+      "nodes": 42,
+      "edgeWeightType": "EXPLICIT",
+      "optimalLength": 699,
+      "source": "https://comopt.ifi.uni-heidelberg.de/software/TSPLIB95/tsp/TSP-BEST.html"
+    },
+    {
+      "instance": "att48",
+      "nodes": 48,
+      "edgeWeightType": "ATT",
+      "optimalLength": 10628,
+      "source": "https://comopt.ifi.uni-heidelberg.de/software/TSPLIB95/tsp/TSP-BEST.html"
+    },
+    {
+      "instance": "eil51",
+      "nodes": 51,
+      "edgeWeightType": "EUC_2D",
+      "optimalLength": 426,
+      "source": "https://comopt.ifi.uni-heidelberg.de/software/TSPLIB95/tsp/TSP-BEST.html"
+    },
+    {
+      "instance": "berlin52",
+      "nodes": 52,
+      "edgeWeightType": "EUC_2D",
+      "optimalLength": 7542,
+      "source": "https://comopt.ifi.uni-heidelberg.de/software/TSPLIB95/tsp/TSP-BEST.html"
+    },
+    {
+      "instance": "st70",
+      "nodes": 70,
+      "edgeWeightType": "EUC_2D",
+      "optimalLength": 675,
+      "source": "https://comopt.ifi.uni-heidelberg.de/software/TSPLIB95/tsp/TSP-BEST.html"
+    },
+    {
+      "instance": "eil76",
+      "nodes": 76,
+      "edgeWeightType": "EUC_2D",
+      "optimalLength": 538,
+      "source": "https://comopt.ifi.uni-heidelberg.de/software/TSPLIB95/tsp/TSP-BEST.html"
+    },
+    {
+      "instance": "pr76",
+      "nodes": 76,
+      "edgeWeightType": "EUC_2D",
+      "optimalLength": 108159,
+      "source": "https://comopt.ifi.uni-heidelberg.de/software/TSPLIB95/tsp/TSP-BEST.html"
+    },
+    {
+      "instance": "kroA100",
+      "nodes": 100,
+      "edgeWeightType": "EUC_2D",
+      "optimalLength": 21282,
+      "source": "https://comopt.ifi.uni-heidelberg.de/software/TSPLIB95/tsp/TSP-BEST.html"
+    },
+    {
+      "instance": "rd100",
+      "nodes": 100,
+      "edgeWeightType": "EUC_2D",
+      "optimalLength": 7910,
+      "source": "https://comopt.ifi.uni-heidelberg.de/software/TSPLIB95/tsp/TSP-BEST.html"
+    },
+    {
+      "instance": "eil101",
+      "nodes": 101,
+      "edgeWeightType": "EUC_2D",
+      "optimalLength": 629,
+      "source": "https://comopt.ifi.uni-heidelberg.de/software/TSPLIB95/tsp/TSP-BEST.html"
+    },
+    {
+      "instance": "lin105",
+      "nodes": 105,
+      "edgeWeightType": "EUC_2D",
+      "optimalLength": 14379,
+      "source": "https://comopt.ifi.uni-heidelberg.de/software/TSPLIB95/tsp/TSP-BEST.html"
+    },
+    {
+      "instance": "ch130",
+      "nodes": 130,
+      "edgeWeightType": "EUC_2D",
+      "optimalLength": 6110,
+      "source": "https://comopt.ifi.uni-heidelberg.de/software/TSPLIB95/tsp/TSP-BEST.html"
+    },
+    {
+      "instance": "ch150",
+      "nodes": 150,
+      "edgeWeightType": "EUC_2D",
+      "optimalLength": 6528,
+      "source": "https://comopt.ifi.uni-heidelberg.de/software/TSPLIB95/tsp/TSP-BEST.html"
+    },
+    {
+      "instance": "kroA200",
+      "nodes": 200,
+      "edgeWeightType": "EUC_2D",
+      "optimalLength": 29368,
+      "source": "https://comopt.ifi.uni-heidelberg.de/software/TSPLIB95/tsp/TSP-BEST.html"
+    },
+    {
+      "instance": "a280",
+      "nodes": 280,
+      "edgeWeightType": "EUC_2D",
+      "optimalLength": 2579,
+      "source": "https://comopt.ifi.uni-heidelberg.de/software/TSPLIB95/tsp/TSP-BEST.html"
+    },
+    {
+      "instance": "lin318",
+      "nodes": 318,
+      "edgeWeightType": "EUC_2D",
+      "optimalLength": 42029,
+      "source": "https://comopt.ifi.uni-heidelberg.de/software/TSPLIB95/tsp/TSP-BEST.html"
+    },
+    {
+      "instance": "pcb442",
+      "nodes": 442,
+      "edgeWeightType": "EUC_2D",
+      "optimalLength": 50778,
+      "source": "https://comopt.ifi.uni-heidelberg.de/software/TSPLIB95/tsp/TSP-BEST.html"
+    },
+    {
+      "instance": "rat783",
+      "nodes": 783,
+      "edgeWeightType": "EUC_2D",
+      "optimalLength": 8806,
+      "source": "https://comopt.ifi.uni-heidelberg.de/software/TSPLIB95/tsp/TSP-BEST.html"
+    },
+    {
+      "instance": "pr1002",
+      "nodes": 1002,
+      "edgeWeightType": "EUC_2D",
+      "optimalLength": 259045,
+      "source": "https://comopt.ifi.uni-heidelberg.de/software/TSPLIB95/tsp/TSP-BEST.html"
+    },
+    {
+      "instance": "d2103",
+      "nodes": 2103,
+      "edgeWeightType": "EUC_2D",
+      "optimalLength": 80450,
+      "source": "https://comopt.ifi.uni-heidelberg.de/software/TSPLIB95/tsp/TSP-BEST.html"
+    },
+    {
+      "instance": "fnl4461",
+      "nodes": 4461,
+      "edgeWeightType": "EUC_2D",
+      "optimalLength": 182566,
+      "source": "https://comopt.ifi.uni-heidelberg.de/software/TSPLIB95/tsp/TSP-BEST.html"
+    },
+    {
+      "instance": "rl5915",
+      "nodes": 5915,
+      "edgeWeightType": "EUC_2D",
+      "optimalLength": 565530,
+      "source": "https://comopt.ifi.uni-heidelberg.de/software/TSPLIB95/tsp/TSP-BEST.html"
+    },
+    {
+      "instance": "usa13509",
+      "nodes": 13509,
+      "edgeWeightType": "EUC_2D",
+      "optimalLength": 19982859,
+      "source": "https://comopt.ifi.uni-heidelberg.de/software/TSPLIB95/tsp/TSP-BEST.html"
+    },
+    {
+      "instance": "d18512",
+      "nodes": 18512,
+      "edgeWeightType": "EUC_2D",
+      "optimalLength": 645238,
+      "source": "https://comopt.ifi.uni-heidelberg.de/software/TSPLIB95/tsp/TSP-BEST.html"
+    },
+    {
+      "instance": "pla33810",
+      "nodes": 33810,
+      "edgeWeightType": "CEIL_2D",
+      "optimalLength": 66048945,
+      "source": "https://comopt.ifi.uni-heidelberg.de/software/TSPLIB95/tsp/TSP-BEST.html"
+    }
+  ]
+}

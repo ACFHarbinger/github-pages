@@ -39,7 +39,10 @@ class MemoryStorage implements Storage {
 }
 
 const memoryStorage = new MemoryStorage();
-Object.defineProperty(window, 'localStorage', { value: memoryStorage, writable: true });
+// Node-environment test files (`// @vitest-environment node`) have no window.
+if (typeof window !== 'undefined') {
+    Object.defineProperty(window, 'localStorage', { value: memoryStorage, writable: true });
+}
 Object.defineProperty(globalThis, 'localStorage', { value: memoryStorage, writable: true });
 
 beforeEach(() => memoryStorage.clear());

@@ -30,12 +30,12 @@ export default function AboutPage() {
         <SectionHeading title="Current Work" icon={<Briefcase className="text-blue-500" />} />
         <GlassCard className="p-6">
           <p className="text-slate-700 dark:text-slate-300 leading-relaxed mb-4">
-            I&apos;m currently a <strong>Doctoral Researcher</strong> at <a href="https://www.inesc-id.pt/" className="text-blue-600 dark:text-blue-400 hover:underline">INESC-ID</a>
+            I&apos;m currently a <strong>Doctoral Researcher</strong> at <a href="https://www.inesc-id.pt/" className="text-blue-600 underline underline-offset-2 hover:decoration-2 dark:text-blue-400">INESC-ID</a>
             — where I&apos;m developing new Deep Reinforcement Learning and Operations Research methods to solve Combinatorial Optimization tasks — and an <strong>Invited Assistant Professor</strong> at the Computer Science and Engineering
-            department of <a href="https://tecnico.ulisboa.pt/en/" className="text-blue-600 dark:text-blue-400 hover:underline">IST</a>, where I teach courses
-            about <a href="https://fenix.tecnico.ulisboa.pt/cursos/leic-t/disciplina-curricular/1408903891910867" className="text-blue-600 dark:text-blue-400 hover:underline">Distributed Systems</a>
-            , <a href="https://fenix.tecnico.ulisboa.pt/cursos/meic-t/disciplina-curricular/1127428915200223" className="text-blue-600 dark:text-blue-400 hover:underline">Cloud Computing and Virtualization</a>
-            ,and <a href="https://fenix.tecnico.ulisboa.pt/cursos/leic-t/disciplina-curricular/1971853845332781" className="text-blue-600 dark:text-blue-400 hover:underline">Computer Organization</a>.
+            department of <a href="https://tecnico.ulisboa.pt/en/" className="text-blue-600 underline underline-offset-2 hover:decoration-2 dark:text-blue-400">IST</a>, where I teach courses
+            about <a href="https://fenix.tecnico.ulisboa.pt/cursos/leic-t/disciplina-curricular/1408903891910867" className="text-blue-600 underline underline-offset-2 hover:decoration-2 dark:text-blue-400">Distributed Systems</a>
+            , <a href="https://fenix.tecnico.ulisboa.pt/cursos/meic-t/disciplina-curricular/1127428915200223" className="text-blue-600 underline underline-offset-2 hover:decoration-2 dark:text-blue-400">Cloud Computing and Virtualization</a>
+            ,and <a href="https://fenix.tecnico.ulisboa.pt/cursos/leic-t/disciplina-curricular/1971853845332781" className="text-blue-600 underline underline-offset-2 hover:decoration-2 dark:text-blue-400">Computer Organization</a>.
           </p>
         </GlassCard>
       </section>
@@ -46,18 +46,18 @@ export default function AboutPage() {
         <GlassCard className="p-6 space-y-4">
           <ul className="list-disc list-inside space-y-2 text-slate-700 dark:text-slate-300">
             <li>
-              <strong>First Stage Research Grant Holder</strong> at <a href="https://www.inesc-id.pt/" className="text-blue-600 dark:text-blue-400 hover:underline">INESC-ID</a>: 
-              Upgraded a simulator that uses data from <a href="https://www.valorsul.pt/" className="text-blue-600 dark:text-blue-400 hover:underline">Valorsul</a>, 
-              and <a href="https://www.ersuc.pt/" className="text-blue-600 dark:text-blue-400 hover:underline">Ersuc</a>, and developed a combination of the Graph Neural Network and 
-              Transformer models for <a href="https://evox.pt/" className="text-blue-600 dark:text-blue-400 hover:underline">Evox Technologies</a> to use with the data simulator.
+              <strong>First Stage Research Grant Holder</strong> at <a href="https://www.inesc-id.pt/" className="text-blue-600 underline underline-offset-2 hover:decoration-2 dark:text-blue-400">INESC-ID</a>: 
+              Upgraded a simulator that uses data from <a href="https://www.valorsul.pt/" className="text-blue-600 underline underline-offset-2 hover:decoration-2 dark:text-blue-400">Valorsul</a>, 
+              and <a href="https://www.ersuc.pt/" className="text-blue-600 underline underline-offset-2 hover:decoration-2 dark:text-blue-400">Ersuc</a>, and developed a combination of the Graph Neural Network and 
+              Transformer models for <a href="https://evox.pt/" className="text-blue-600 underline underline-offset-2 hover:decoration-2 dark:text-blue-400">Evox Technologies</a> to use with the data simulator.
             </li>
             <li>
-              <strong>Computer Programmer Analyst</strong> at <a href="http://www.qub-it.com/" className="text-blue-600 dark:text-blue-400 hover:underline">Quorum Born IT</a>: 
+              <strong>Computer Programmer Analyst</strong> at <a href="http://www.qub-it.com/" className="text-blue-600 underline underline-offset-2 hover:decoration-2 dark:text-blue-400">Quorum Born IT</a>: 
               Refactored and further developed a Java application to integrate several Git version control services, as well as a microservice 
               and a set of cryptographic tools to allow clients to securely several keystore files spread across multiple servers.
             </li>
             <li>
-              <strong>Student Researcher</strong> at <a href="https://gaips.inesc-id.pt/" className="text-blue-600 dark:text-blue-400 hover:underline">GAIPS</a>: 
+              <strong>Student Researcher</strong> at <a href="https://gaips.inesc-id.pt/" className="text-blue-600 underline underline-offset-2 hover:decoration-2 dark:text-blue-400">GAIPS</a>: 
               Developed new Multimodal Deep Learning architectures and frameworks with a focus towards increased robustness against noisy data and adversarial attacks.
             </li>
           </ul>
@@ -73,21 +73,21 @@ export default function AboutPage() {
             <ul className="space-y-3 text-slate-700 dark:text-slate-300">
               <li>
                 <div className="font-semibold">PhD in Computer Science and Engineering</div>
-                <div className="text-sm text-slate-500">IST (2024 - Ongoing)</div>
+                <div className="text-sm text-slate-500 dark:text-slate-400">IST (2024 - Ongoing)</div>
               </li>
               <li>
                 <div className="font-semibold">MSc Exchange Program</div>
-                <div className="text-sm text-slate-500">POSTECH (2022 - 2023)</div>
+                <div className="text-sm text-slate-500 dark:text-slate-400">POSTECH (2022 - 2023)</div>
                 <div className="text-xs text-slate-400 mt-1">Specialization: AI & Mathematics</div>
               </li>
               <li>
                 <div className="font-semibold">MSc in Computer Science and Engineering</div>
-                <div className="text-sm text-slate-500">IST (2021 - 2023)</div>
+                <div className="text-sm text-slate-500 dark:text-slate-400">IST (2021 - 2023)</div>
                 <div className="text-xs text-slate-400 mt-1">Specialization: AI & Cybersecurity</div>
               </li>
               <li>
                 <div className="font-semibold">BSc in Computer Science and Engineering</div>
-                <div className="text-sm text-slate-500">IST (2018 - 2022)</div>
+                <div className="text-sm text-slate-500 dark:text-slate-400">IST (2018 - 2022)</div>
               </li>
             </ul>
           </GlassCard>
@@ -144,9 +144,9 @@ export default function AboutPage() {
         <SectionHeading title="Volunteering & Activities" icon={<MapPin className="text-yellow-500" />} />
         <GlassCard className="p-6">
             <p className="text-slate-700 dark:text-slate-300 mb-4">
-                I am a member of the <a href="https://partidochega.pt/" className="text-blue-600 dark:text-blue-400 hover:underline">Chega!</a> political party. Formerly, I was a member of 
-                the <a href="https://ps.pt/" className="text-blue-600 dark:text-blue-400 hover:underline">Partido Socialista</a> and 
-                its <a href="https://juventudesocialista.pt/" className="text-blue-600 dark:text-blue-400 hover:underline">Youth Wing</a>, 
+                I am a member of the <a href="https://partidochega.pt/" className="text-blue-600 underline underline-offset-2 hover:decoration-2 dark:text-blue-400">Chega!</a> political party. Formerly, I was a member of 
+                the <a href="https://ps.pt/" className="text-blue-600 underline underline-offset-2 hover:decoration-2 dark:text-blue-400">Partido Socialista</a> and 
+                its <a href="https://juventudesocialista.pt/" className="text-blue-600 underline underline-offset-2 hover:decoration-2 dark:text-blue-400">Youth Wing</a>, 
                 where I served as vice-president of my parish group, member of the secretariat of the Lisbon county, my university and the council for secondary and higher education, 
                 member of the political comission of the Lisbon county and federation, and national delegate to several congresses.
             </p>
@@ -154,18 +154,18 @@ export default function AboutPage() {
                 During my studies, I was involved with:
             </p>
             <ul className="list-disc list-inside space-y-2 text-slate-700 dark:text-slate-300 ml-4 mb-4">
-                <li><a href="https://hackerschool.tecnico.ulisboa.pt/" className="text-blue-600 dark:text-blue-400 hover:underline">HackerSchool</a> (Developer)</li>
-                <li><a href="https://labjogos.tecnico.ulisboa.pt/en" className="text-blue-600 dark:text-blue-400 hover:underline">LabJogos</a> (Marketing Assistant)</li>
-                <li><a href="https://best.tecnico.ulisboa.pt/" className="text-blue-600 dark:text-blue-400 hover:underline">BEST Lisbon</a> (IT Responsible)</li>
-                <li><a href="https://diferencial.tecnico.ulisboa.pt/" className="text-blue-600 dark:text-blue-400 hover:underline">Diferencial</a> (Newspaper Member)</li>
-                <li><a href="https://lage2.ist.utl.pt/" className="text-blue-600 dark:text-blue-400 hover:underline">Lage2</a> (Events Organizer)</li>
+                <li><a href="https://hackerschool.tecnico.ulisboa.pt/" className="text-blue-600 underline underline-offset-2 hover:decoration-2 dark:text-blue-400">HackerSchool</a> (Developer)</li>
+                <li><a href="https://labjogos.tecnico.ulisboa.pt/en" className="text-blue-600 underline underline-offset-2 hover:decoration-2 dark:text-blue-400">LabJogos</a> (Marketing Assistant)</li>
+                <li><a href="https://best.tecnico.ulisboa.pt/" className="text-blue-600 underline underline-offset-2 hover:decoration-2 dark:text-blue-400">BEST Lisbon</a> (IT Responsible)</li>
+                <li><a href="https://diferencial.tecnico.ulisboa.pt/" className="text-blue-600 underline underline-offset-2 hover:decoration-2 dark:text-blue-400">Diferencial</a> (Newspaper Member)</li>
+                <li><a href="https://lage2.ist.utl.pt/" className="text-blue-600 underline underline-offset-2 hover:decoration-2 dark:text-blue-400">Lage2</a> (Events Organizer)</li>
             </ul>
              <p className="text-slate-700 dark:text-slate-300">
-                I also volunteered as a Computer Science Instructor at <a href="https://www.treetree2.org/" className="text-blue-600 dark:text-blue-400 hover:underline">TreeTree2</a>, with 
-                the <a href="http://www.voxlisboa.pt/" className="text-blue-600 dark:text-blue-400 hover:underline">VOXLisboa Association</a> to help ensure the homeless had access to food and other resources, 
-                and as a staff member of the team of the TORNADU debate tournament organized by <a href="https://debates.pt/" className="text-blue-600 dark:text-blue-400 hover:underline">CNADU</a>.
+                I also volunteered as a Computer Science Instructor at <a href="https://www.treetree2.org/" className="text-blue-600 underline underline-offset-2 hover:decoration-2 dark:text-blue-400">TreeTree2</a>, with 
+                the <a href="http://www.voxlisboa.pt/" className="text-blue-600 underline underline-offset-2 hover:decoration-2 dark:text-blue-400">VOXLisboa Association</a> to help ensure the homeless had access to food and other resources, 
+                and as a staff member of the team of the TORNADU debate tournament organized by <a href="https://debates.pt/" className="text-blue-600 underline underline-offset-2 hover:decoration-2 dark:text-blue-400">CNADU</a>.
                 <br/>
-                Finally, I was a debater at <a href="http://sdal.weebly.com/" className="text-blue-600 dark:text-blue-400 hover:underline">SDAL</a>, where I participated in several debate tournaments: 
+                Finally, I was a debater at <a href="http://sdal.weebly.com/" className="text-blue-600 underline underline-offset-2 hover:decoration-2 dark:text-blue-400">SDAL</a>, where I participated in several debate tournaments: 
                 TORNADU 2019 (Initiate 2nd place), Open Lisbon V (Initiate 3rd place + Initiate Brake), CMDLP 2019 (Initiate 1st place + Initiate Brake), 
                 Open da Católica III (Finalist + Top 10 Speaker), Open do Tejo III (Finalist + Top 10 Speaker).
                 I was also part of the CA Team of the Open Centro Sul 2021, and worked as both a Member of the Board at IST and (later) as the Secretary General of SDAL.

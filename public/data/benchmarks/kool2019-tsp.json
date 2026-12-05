@@ -1,0 +1,328 @@
+{
+  "id": "kool2019-tsp",
+  "title": "Learned vs classical TSP heuristics (Kool et al., ICLR 2019, Table 1)",
+  "description": "Average tour length and optimality gap on random uniform Euclidean TSP instances with 20, 50 and 100 nodes, as reported in Table 1 of \"Attention, Learn to Solve Routing Problems!\" (Kool, van Hoof and Welling, ICLR 2019).",
+  "synthetic": false,
+  "verified": "2026-12-02",
+  "citation": {
+    "title": "Kool, W., van Hoof, H. and Welling, M. Attention, Learn to Solve Routing Problems! ICLR 2019 (arXiv:1803.08475v3)",
+    "url": "https://arxiv.org/abs/1803.08475"
+  },
+  "notes": [
+    "Values are averages over the paper's 10,000 test instances (node locations sampled uniformly at random in the unit square); the gap is relative to the best value across all methods, per the table caption.",
+    "Several baseline rows are results the paper quotes from the original publications. A missing value means the table reports none.",
+    "The \"Family\" column is this site's grouping, not the paper's.",
+    "Running times are omitted here: the paper does not report them for results taken from other publications, noting they are not directly comparable."
+  ],
+  "columns": [
+    {
+      "key": "method",
+      "label": "Method",
+      "type": "text"
+    },
+    {
+      "key": "family",
+      "label": "Family",
+      "type": "text"
+    },
+    {
+      "key": "obj20",
+      "label": "Tour length, n=20",
+      "type": "number",
+      "decimals": 2,
+      "best": "min"
+    },
+    {
+      "key": "gap20",
+      "label": "Gap, n=20",
+      "type": "number",
+      "decimals": 2,
+      "unit": "%",
+      "best": "min"
+    },
+    {
+      "key": "obj50",
+      "label": "Tour length, n=50",
+      "type": "number",
+      "decimals": 2,
+      "best": "min"
+    },
+    {
+      "key": "gap50",
+      "label": "Gap, n=50",
+      "type": "number",
+      "decimals": 2,
+      "unit": "%",
+      "best": "min"
+    },
+    {
+      "key": "obj100",
+      "label": "Tour length, n=100",
+      "type": "number",
+      "decimals": 2,
+      "best": "min"
+    },
+    {
+      "key": "gap100",
+      "label": "Gap, n=100",
+      "type": "number",
+      "decimals": 2,
+      "unit": "%",
+      "best": "min"
+    }
+  ],
+  "rows": [
+    {
+      "method": "Concorde",
+      "family": "Exact solver",
+      "obj20": 3.84,
+      "gap20": 0.0,
+      "obj50": 5.7,
+      "gap50": 0.0,
+      "obj100": 7.76,
+      "gap100": 0.0,
+      "source": "https://arxiv.org/abs/1803.08475",
+      "sourceNote": "Table 1 (TSP block)"
+    },
+    {
+      "method": "LKH3",
+      "family": "Heuristic solver",
+      "obj20": 3.84,
+      "gap20": 0.0,
+      "obj50": 5.7,
+      "gap50": 0.0,
+      "obj100": 7.76,
+      "gap100": 0.0,
+      "source": "https://arxiv.org/abs/1803.08475",
+      "sourceNote": "Table 1 (TSP block)"
+    },
+    {
+      "method": "Gurobi",
+      "family": "Exact solver",
+      "obj20": 3.84,
+      "gap20": 0.0,
+      "obj50": 5.7,
+      "gap50": 0.0,
+      "obj100": 7.76,
+      "gap100": 0.0,
+      "source": "https://arxiv.org/abs/1803.08475",
+      "sourceNote": "Table 1 (TSP block)"
+    },
+    {
+      "method": "Gurobi (1s)",
+      "family": "Exact solver",
+      "obj20": 3.84,
+      "gap20": 0.0,
+      "obj50": 5.7,
+      "gap50": 0.0,
+      "obj100": null,
+      "gap100": null,
+      "source": "https://arxiv.org/abs/1803.08475",
+      "sourceNote": "Table 1 (TSP block)"
+    },
+    {
+      "method": "Nearest Insertion",
+      "family": "Construction heuristic",
+      "obj20": 4.33,
+      "gap20": 12.91,
+      "obj50": 6.78,
+      "gap50": 19.03,
+      "obj100": 9.46,
+      "gap100": 21.82,
+      "source": "https://arxiv.org/abs/1803.08475",
+      "sourceNote": "Table 1 (TSP block)"
+    },
+    {
+      "method": "Random Insertion",
+      "family": "Construction heuristic",
+      "obj20": 4.0,
+      "gap20": 4.36,
+      "obj50": 6.13,
+      "gap50": 7.65,
+      "obj100": 8.52,
+      "gap100": 9.69,
+      "source": "https://arxiv.org/abs/1803.08475",
+      "sourceNote": "Table 1 (TSP block)"
+    },
+    {
+      "method": "Farthest Insertion",
+      "family": "Construction heuristic",
+      "obj20": 3.93,
+      "gap20": 2.36,
+      "obj50": 6.01,
+      "gap50": 5.53,
+      "obj100": 8.35,
+      "gap100": 7.59,
+      "source": "https://arxiv.org/abs/1803.08475",
+      "sourceNote": "Table 1 (TSP block)"
+    },
+    {
+      "method": "Nearest Neighbor",
+      "family": "Construction heuristic",
+      "obj20": 4.5,
+      "gap20": 17.23,
+      "obj50": 7.0,
+      "gap50": 22.94,
+      "obj100": 9.68,
+      "gap100": 24.73,
+      "source": "https://arxiv.org/abs/1803.08475",
+      "sourceNote": "Table 1 (TSP block)"
+    },
+    {
+      "method": "Vinyals et al. (gr.)",
+      "family": "Learned, greedy",
+      "obj20": 3.88,
+      "gap20": 1.15,
+      "obj50": 7.66,
+      "gap50": 34.48,
+      "obj100": null,
+      "gap100": null,
+      "source": "https://arxiv.org/abs/1803.08475",
+      "sourceNote": "Table 1 (TSP block)"
+    },
+    {
+      "method": "Bello et al. (gr.)",
+      "family": "Learned, greedy",
+      "obj20": 3.89,
+      "gap20": 1.42,
+      "obj50": 5.95,
+      "gap50": 4.46,
+      "obj100": 8.3,
+      "gap100": 6.9,
+      "source": "https://arxiv.org/abs/1803.08475",
+      "sourceNote": "Table 1 (TSP block)"
+    },
+    {
+      "method": "Dai et al.",
+      "family": "Learned, greedy",
+      "obj20": 3.89,
+      "gap20": 1.42,
+      "obj50": 5.99,
+      "gap50": 5.16,
+      "obj100": 8.31,
+      "gap100": 7.03,
+      "source": "https://arxiv.org/abs/1803.08475",
+      "sourceNote": "Table 1 (TSP block)"
+    },
+    {
+      "method": "Nowak et al.",
+      "family": "Learned, greedy",
+      "obj20": 3.93,
+      "gap20": 2.46,
+      "obj50": null,
+      "gap50": null,
+      "obj100": null,
+      "gap100": null,
+      "source": "https://arxiv.org/abs/1803.08475",
+      "sourceNote": "Table 1 (TSP block)"
+    },
+    {
+      "method": "EAN (greedy)",
+      "family": "Learned, greedy",
+      "obj20": 3.86,
+      "gap20": 0.66,
+      "obj50": 5.92,
+      "gap50": 3.98,
+      "obj100": 8.42,
+      "gap100": 8.41,
+      "source": "https://arxiv.org/abs/1803.08475",
+      "sourceNote": "Table 1 (TSP block)"
+    },
+    {
+      "method": "AM (greedy)",
+      "family": "Learned, greedy",
+      "obj20": 3.85,
+      "gap20": 0.34,
+      "obj50": 5.8,
+      "gap50": 1.76,
+      "obj100": 8.12,
+      "gap100": 4.53,
+      "source": "https://arxiv.org/abs/1803.08475",
+      "sourceNote": "Table 1 (TSP block)"
+    },
+    {
+      "method": "OR Tools",
+      "family": "Search / improvement",
+      "obj20": 3.85,
+      "gap20": 0.37,
+      "obj50": 5.8,
+      "gap50": 1.83,
+      "obj100": 7.99,
+      "gap100": 2.9,
+      "source": "https://arxiv.org/abs/1803.08475",
+      "sourceNote": "Table 1 (TSP block)"
+    },
+    {
+      "method": "Chr.f. + 2OPT",
+      "family": "Search / improvement",
+      "obj20": 3.85,
+      "gap20": 0.37,
+      "obj50": 5.79,
+      "gap50": 1.65,
+      "obj100": null,
+      "gap100": null,
+      "source": "https://arxiv.org/abs/1803.08475",
+      "sourceNote": "Table 1 (TSP block)"
+    },
+    {
+      "method": "Bello et al. (s.)",
+      "family": "Learned, search",
+      "obj20": null,
+      "gap20": null,
+      "obj50": 5.75,
+      "gap50": 0.95,
+      "obj100": 8.0,
+      "gap100": 3.03,
+      "source": "https://arxiv.org/abs/1803.08475",
+      "sourceNote": "Table 1 (TSP block)"
+    },
+    {
+      "method": "EAN (gr. + 2OPT)",
+      "family": "Learned, search",
+      "obj20": 3.85,
+      "gap20": 0.42,
+      "obj50": 5.85,
+      "gap50": 2.77,
+      "obj100": 8.17,
+      "gap100": 5.21,
+      "source": "https://arxiv.org/abs/1803.08475",
+      "sourceNote": "Table 1 (TSP block)"
+    },
+    {
+      "method": "EAN (sampling)",
+      "family": "Learned, search",
+      "obj20": 3.84,
+      "gap20": 0.11,
+      "obj50": 5.77,
+      "gap50": 1.28,
+      "obj100": 8.75,
+      "gap100": 12.7,
+      "source": "https://arxiv.org/abs/1803.08475",
+      "sourceNote": "Table 1 (TSP block)"
+    },
+    {
+      "method": "EAN (s. + 2OPT)",
+      "family": "Learned, search",
+      "obj20": 3.84,
+      "gap20": 0.09,
+      "obj50": 5.75,
+      "gap50": 1.0,
+      "obj100": 8.12,
+      "gap100": 4.64,
+      "source": "https://arxiv.org/abs/1803.08475",
+      "sourceNote": "Table 1 (TSP block)"
+    },
+    {
+      "method": "AM (sampling)",
+      "family": "Learned, search",
+      "obj20": 3.84,
+      "gap20": 0.08,
+      "obj50": 5.73,
+      "gap50": 0.52,
+      "obj100": 7.94,
+      "gap100": 2.26,
+      "source": "https://arxiv.org/abs/1803.08475",
+      "sourceNote": "Table 1 (TSP block)"
+    }
+  ]
+}

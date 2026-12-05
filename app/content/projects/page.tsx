@@ -4,12 +4,16 @@ import { Brain, Code, Cpu, Gamepad2, FileText, BookOpen } from 'lucide-react';
 import SectionHeading from '@/src/frameworks/react/components/ui/SectionHeading';
 import GlassCard from '@/src/frameworks/react/components/ui/GlassCard';
 import Badge from '@/src/frameworks/react/components/ui/Badge';
+import ContentList from '@/src/frameworks/react/components/content/ContentList';
+import { getSectionCardItems } from '@/lib/content/listing';
 import pageImage from '@/assets/images/Ella-Purnell-Jinx-Arcane-League-of-Legends.webp';
 
 // Common style for links
-const linkStyles = "inline-flex items-center text-sm font-medium text-purple-400 hover:text-purple-300 transition-colors";
+const linkStyles = "inline-flex items-center text-sm font-medium text-purple-700 hover:text-purple-600 dark:text-purple-400 dark:hover:text-purple-300 transition-colors";
 
 export default function ProjectsPage() {
+  // Markdown project write-ups (app/content/projects/*.md); always drafts per the contract.
+  const writeUps = getSectionCardItems('projects');
   return (
     <div className="space-y-10 animate-in fade-in duration-500 max-w-4xl mx-auto pb-16">
       
@@ -28,6 +32,13 @@ export default function ProjectsPage() {
         <h1 className="text-4xl font-display font-bold text-slate-900 dark:text-white">Projects</h1>
         <p className="text-slate-600 dark:text-slate-400 mt-2">A showcase of my research, development, and engineering work.</p>
       </div>
+
+      {writeUps.length > 0 ? (
+        <section>
+          <SectionHeading title="Project Write-ups" icon={<FileText className="text-amber-500" />} />
+          <ContentList items={writeUps} />
+        </section>
+      ) : null}
 
       {/* AI Research */}
       <section>
@@ -194,31 +205,31 @@ export default function ProjectsPage() {
             <ul className="space-y-3 text-sm text-slate-600 dark:text-slate-400 list-disc list-inside">
                 <li>
                     <strong className="text-slate-700 dark:text-slate-300">An Introduction to Deep Reinforcement Learning</strong> - François-Lavet, V., et al. (2018). 
-                    <Link href="http://doi.org/10.1561/2200000071" target="_blank" rel="noopener noreferrer" className="ml-2 inline-flex items-center text-sm font-medium text-purple-400 hover:text-purple-300 transition-colors">
+                    <Link href="http://doi.org/10.1561/2200000071" target="_blank" rel="noopener noreferrer" className="ml-2 inline-flex items-center text-sm font-medium text-purple-700 hover:text-purple-600 dark:text-purple-400 dark:hover:text-purple-300 transition-colors">
                         DOI
                     </Link>
                 </li>
                  <li>
                     <strong className="text-slate-700 dark:text-slate-300">Reinforcement Learning for Combinatorial Optimization: A Survey</strong> - Mazyavkina, N., et al. (2020). 
-                    <Link href="http://arxiv.org/abs/2003.03600" target="_blank" rel="noopener noreferrer" className="ml-2 inline-flex items-center text-sm font-medium text-purple-400 hover:text-purple-300 transition-colors">
+                    <Link href="http://arxiv.org/abs/2003.03600" target="_blank" rel="noopener noreferrer" className="ml-2 inline-flex items-center text-sm font-medium text-purple-700 hover:text-purple-600 dark:text-purple-400 dark:hover:text-purple-300 transition-colors">
                         arXiv
                     </Link>
                 </li>
                 <li>
                     <strong className="text-slate-700 dark:text-slate-300">Solving capacitated vehicle routing problem with demands as fuzzy random variable</strong> - Singh, V. P., et al. (2023). Soft Comput. 
-                    <Link href="http://doi.org/10.1007/s00500-023-08888-1" target="_blank" rel="noopener noreferrer" className="ml-2 inline-flex items-center text-sm font-medium text-purple-400 hover:text-purple-300 transition-colors">
+                    <Link href="http://doi.org/10.1007/s00500-023-08888-1" target="_blank" rel="noopener noreferrer" className="ml-2 inline-flex items-center text-sm font-medium text-purple-700 hover:text-purple-600 dark:text-purple-400 dark:hover:text-purple-300 transition-colors">
                         DOI
                     </Link>
                 </li>
                  <li>
                     <strong className="text-slate-700 dark:text-slate-300">Deep Reinforcement Learning for Solving the Heterogeneous Capacitated Vehicle Routing Problem</strong> - Li, J., et al. (2022). IEEE Transactions on Cybernetics. 
-                    <Link href="http://doi.org/10.1109/TCYB.2021.3111082" target="_blank" rel="noopener noreferrer" className="ml-2 inline-flex items-center text-sm font-medium text-purple-400 hover:text-purple-300 transition-colors">
+                    <Link href="http://doi.org/10.1109/TCYB.2021.3111082" target="_blank" rel="noopener noreferrer" className="ml-2 inline-flex items-center text-sm font-medium text-purple-700 hover:text-purple-600 dark:text-purple-400 dark:hover:text-purple-300 transition-colors">
                         DOI
                     </Link>
                 </li>
                  <li>
                     <strong className="text-slate-700 dark:text-slate-300">The orienteering problem</strong> - Golden, B., et al. (1987). Nav Res Logist. 
-                    <Link href="http://doi.org/10.1002/1520-6750(198706)34:3<307::AID-NAV3220340302>3.0.CO;2-D" target="_blank" rel="noopener noreferrer" className="ml-2 inline-flex items-center text-sm font-medium text-purple-400 hover:text-purple-300 transition-colors">
+                    <Link href="http://doi.org/10.1002/1520-6750(198706)34:3<307::AID-NAV3220340302>3.0.CO;2-D" target="_blank" rel="noopener noreferrer" className="ml-2 inline-flex items-center text-sm font-medium text-purple-700 hover:text-purple-600 dark:text-purple-400 dark:hover:text-purple-300 transition-colors">
                         DOI
                     </Link>
                 </li>
@@ -227,25 +238,25 @@ export default function ProjectsPage() {
             <ul className="space-y-3 text-sm text-slate-600 dark:text-slate-400 list-disc list-inside">
                  <li>
                     <strong className="text-slate-700 dark:text-slate-300">Autoencoders</strong> - Bank, D., et al. (2021). 
-                    <Link href="http://arxiv.org/abs/2003.05991" target="_blank" rel="noopener noreferrer" className="ml-2 inline-flex items-center text-sm font-medium text-purple-400 hover:text-purple-300 transition-colors">
+                    <Link href="http://arxiv.org/abs/2003.05991" target="_blank" rel="noopener noreferrer" className="ml-2 inline-flex items-center text-sm font-medium text-purple-700 hover:text-purple-600 dark:text-purple-400 dark:hover:text-purple-300 transition-colors">
                         arXiv
                     </Link>
                 </li>
                  <li>
                     <strong className="text-slate-700 dark:text-slate-300">Geometric Multimodal Contrastive Representation Learning</strong> - Poklukar, P., et al. (2022).
-                    <Link href="http://arxiv.org/abs/2202.03390" target="_blank" rel="noopener noreferrer" className="ml-2 inline-flex items-center text-sm font-medium text-purple-400 hover:text-purple-300 transition-colors">
+                    <Link href="http://arxiv.org/abs/2202.03390" target="_blank" rel="noopener noreferrer" className="ml-2 inline-flex items-center text-sm font-medium text-purple-700 hover:text-purple-600 dark:text-purple-400 dark:hover:text-purple-300 transition-colors">
                         arXiv
                     </Link>
                 </li>
                 <li>
                     <strong className="text-slate-700 dark:text-slate-300">Self-Supervised Video Representation Learning With Odd-One-Out Networks</strong> - Fernando, B., et al. (2017).
-                    <Link href="http://arxiv.org/abs/1611.06646" target="_blank" rel="noopener noreferrer" className="ml-2 inline-flex items-center text-sm font-medium text-purple-400 hover:text-purple-300 transition-colors">
+                    <Link href="http://arxiv.org/abs/1611.06646" target="_blank" rel="noopener noreferrer" className="ml-2 inline-flex items-center text-sm font-medium text-purple-700 hover:text-purple-600 dark:text-purple-400 dark:hover:text-purple-300 transition-colors">
                         arXiv
                     </Link>
                 </li>
                 <li>
                     <strong className="text-slate-700 dark:text-slate-300">Multimodal Generative Models for Scalable Weakly-Supervised Learning</strong> - Wu, M., & Goodman, N. (2018).
-                    <Link href="http://arxiv.org/abs/1802.05335" target="_blank" rel="noopener noreferrer" className="ml-2 inline-flex items-center text-sm font-medium text-purple-400 hover:text-purple-300 transition-colors">
+                    <Link href="http://arxiv.org/abs/1802.05335" target="_blank" rel="noopener noreferrer" className="ml-2 inline-flex items-center text-sm font-medium text-purple-700 hover:text-purple-600 dark:text-purple-400 dark:hover:text-purple-300 transition-colors">
                         arXiv
                     </Link>
                 </li>

@@ -1,0 +1,4 @@
+{
+  "$comment": "Pre-existing uncaught application errors that Cypress would otherwise fail on. support/e2e.js ignores an error only when BOTH the current pathname (basePath stripped, trailing slash removed) equals `path` AND the message matches the `message` regex. Every other uncaught error still fails the test. Fix the cause, then delete the entry. See docs/QUALITY.md.",
+  "entries": []
+}

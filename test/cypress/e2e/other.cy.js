@@ -1,7 +1,7 @@
 describe('Other Section', () => {
     it('should navigate to the Other section and load the Math Curriculum', () => {
         // Visit the Other section index with absolute URL
-        cy.visit('http://localhost:3000/github-pages/content/other');
+        cy.visit('/content/other');
 
         // Check if the "Mathematics Curriculum" card exists and click it
         cy.contains('Mathematics Curriculum').click();
@@ -27,7 +27,12 @@ describe('Other Section', () => {
     });
 
     it('should switch tabs to Course Explorer', () => {
-        cy.visit('http://localhost:3000/github-pages/content/other/math-curriculum');
+        cy.visit('/content/other/math-curriculum');
+
+        // The legacy page's inline onclick handlers call window.navigate, which
+        // only exists after ReportWrapper has loaded its CDN scripts (Chart.js,
+        // Tailwind, MathJax) and run the page script. Known issue: see docs/QUALITY.md.
+        cy.window({ timeout: 30000 }).its('navigate').should('be.a', 'function');
 
         // Switch to Explorer
         cy.get('#nav-explorer').click();
