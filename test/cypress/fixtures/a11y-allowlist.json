@@ -2,66 +2,11 @@
   "$comment": "Pre-existing serious/critical axe violations on agent/claude-quality, whose feature code equals agent/claude-baseline (b286655), so every entry here predates the swarm. Generated from a full `npm run quality:a11y` run and not trimmed. An entry matches { route, rule, target?, theme? } exactly; `route` may end in `*` for a prefix; `target` is the axe CSS selector and is omitted only where it is positional or hashed. Fix the cause, then delete the entry; the spec logs entries that matched nothing. See docs/QUALITY.md. Entries with \"phase\": \"B\" were added after integration (agent/claude-quality phase B). Each one is in legacy raw HTML whose markup and stylesheets are unchanged since baseline (`git diff agent/claude-baseline -- public/reports public/posts public/other` is empty), but which the phase A run did not report. They are documented as remaining failures in docs/QUALITY.md, not as fixed. New code must not be added here.",
   "entries": [
     {
-      "route": "/",
-      "rule": "aria-hidden-focus",
-      "target": ".vis-legend-items",
-      "justification": "Home visualization legend (src/frameworks/react/components/visualization/Legend.tsx) is aria-hidden but contains focusable items. Pre-existing on baseline; home islands belong to the design lane.",
-      "owner": "design"
-    },
-    {
       "route": "/content/other/math-curriculum",
       "rule": "color-contrast",
       "target": "#nav-explorer",
       "justification": "Inactive tab button of the math-curriculum page has insufficient contrast. Pre-existing on baseline (legacy section page). Reported intermittently (axe marks it 'incomplete' while the tab transition runs), so it may log as stale on some runs.",
       "owner": "design / integration"
-    },
-    {
-      "route": "/content/posts/Notes_on_RL_an_Introduction",
-      "rule": "scrollable-region-focusable",
-      "justification": "Legacy pre-rendered post (public/posts/Notes_on_RL_an_Introduction.html): horizontally scrollable <pre> code blocks have no tabindex. Positional targets (pre:nth-child(N)) are not stable, so keyed on route + rule. Fix is a content-engine wrapper change (tabindex=0 on overflowing pre).",
-      "owner": "content engine"
-    },
-    {
-      "route": "/content/reports/anime-gen",
-      "rule": "select-name",
-      "target": "#modelSelect",
-      "justification": "Legacy interactive report (raw HTML injected by the reports [slug] route): <select> without a <label> or aria-label. Pre-existing on baseline; legacy report content.",
-      "owner": "content engine / integration"
-    },
-    {
-      "route": "/content/reports/local-ai",
-      "rule": "select-name",
-      "target": "#modelSize",
-      "justification": "Legacy interactive report (raw HTML injected by the reports [slug] route): <select> without a <label> or aria-label. Pre-existing on baseline; legacy report content.",
-      "owner": "content engine / integration"
-    },
-    {
-      "route": "/content/reports/local-ai",
-      "rule": "select-name",
-      "target": "#quantLevel",
-      "justification": "Legacy interactive report (raw HTML injected by the reports [slug] route): <select> without a <label> or aria-label. Pre-existing on baseline; legacy report content.",
-      "owner": "content engine / integration"
-    },
-    {
-      "route": "/content/reports/semantic",
-      "rule": "select-name",
-      "target": "#inputModality",
-      "justification": "Legacy interactive report (raw HTML injected by the reports [slug] route): <select> without a <label> or aria-label. Pre-existing on baseline; legacy report content.",
-      "owner": "content engine / integration"
-    },
-    {
-      "route": "/content/reports/semantic",
-      "rule": "select-name",
-      "target": "#inputDomain",
-      "justification": "Legacy interactive report (raw HTML injected by the reports [slug] route): <select> without a <label> or aria-label. Pre-existing on baseline; legacy report content.",
-      "owner": "content engine / integration"
-    },
-    {
-      "route": "/content/reports/semantic",
-      "rule": "select-name",
-      "target": "#inputScale",
-      "justification": "Legacy interactive report (raw HTML injected by the reports [slug] route): <select> without a <label> or aria-label. Pre-existing on baseline; legacy report content.",
-      "owner": "content engine / integration"
     },
     {
       "route": "/content/reports/strategic",

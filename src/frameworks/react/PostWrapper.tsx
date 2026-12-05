@@ -1,6 +1,7 @@
 'use client';
 
 import React, { useEffect } from 'react';
+import { focusLegacyCodeBlocks } from '@/lib/content/legacyPostHtml';
 import '@/src/styles/content.css';
 import '@/src/styles/posts.css';
 
@@ -201,7 +202,7 @@ const PostWrapper: React.FC<PostWrapperProps> = ({ content }) => {
       <div 
         className="post-container"
         // This is where React renders the content, which both highlighter and MathJax rely on.
-        dangerouslySetInnerHTML={{ __html: content }} 
+        dangerouslySetInnerHTML={{ __html: focusLegacyCodeBlocks(content) }} 
       />
     </div>
   );
