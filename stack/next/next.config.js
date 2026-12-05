@@ -1,3 +1,5 @@
+const path = require('path');
+
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   // Sets the base path for deployment to a subdirectory (e.g., GitHub Pages)
@@ -15,6 +17,17 @@ const nextConfig = {
   // that the component can access the basePath on the client.
   env: {
     NEXT_PUBLIC_BASE_PATH: '/github-pages',
+  },
+
+  // @react-three/drei depends on stats-gl, which nests its own three@0.170.
+  // Alias every `three` import at the root copy so a 3D route does not ship
+  // two copies of the library.
+  webpack: (config) => {
+    config.resolve.alias = {
+      ...config.resolve.alias,
+      three: path.resolve(__dirname, '../../node_modules/three'),
+    };
+    return config;
   },
 };
 

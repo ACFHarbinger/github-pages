@@ -2,7 +2,7 @@
 
 import { createServer } from 'node:http';
 import { readFile, readdir, stat } from 'node:fs/promises';
-import { existsSync } from 'node:fs';
+import { existsSync, readFileSync } from 'node:fs';
 import { join, relative, extname } from 'node:path';
 
 const root = process.cwd();
@@ -12,14 +12,9 @@ const port = Number(process.env.BENCHMARK_PORT ?? 4317);
 const routes = ['/', '/content/about/', '/content/projects/', '/content/reports/', '/content/posts/'];
 const budgets = { initialJs: 200_000, initialCss: 80_000, homepage: 2_000_000, route: 3_000_000, largest: 1_000_000 };
 // Documented exceptions to the `largest` asset budget: still listed in the report
-// (flagged `exception`), but not counted as a regression. Keep each one justified.
-const assetExceptions = [
-  {
-    path: 'wasm/highs/highs.wasm',
-    reason: 'HiGHS LP/MIP solver (MIT) for the lp-solver-wasm demo; fetched only after the visitor clicks "Load solver and solve" on /lab/lp-solver-wasm, never on first load. Owner decision pending (see reports/or-tools.md).',
-  },
-];
-const isException = (path) => assetExceptions.some((item) => path.split('\\').join('/') === item.path);
+// (flagged `exception`), but not counted as a regression. See docs/PAYLOAD.md.
+const assetExceptions = JSON.parse(readFileSync(join(root, 'benchmark', 'asset-exceptions.json'), 'utf8')).exceptions;
+const isException = (filePath) => assetExceptions.some((item) => filePath.split('\\').join('/') === item.path);
 
 const formatBytes = (bytes) => `${(bytes / 1024).toFixed(1)} KiB`;
 
@@ -27,7 +22,7 @@ function markdown(result) {
   const check = (value) => value ? 'PASS' : 'WARN';
   const responseRows = result.responses.map((item) => `| \`${item.path}\` | ${item.status} | ${formatBytes(item.bytes)} | ${item.milliseconds} ms |`).join('\n');
   const assetRows = result.largest.slice(0, 5).map((item) => `| \`${item.path}\`${item.exception ? ' (documented exception)' : ''} | ${formatBytes(item.bytes)} |`).join('\n');
-  return `# Static export benchmark\n\nGenerated: ${result.generatedAt}  \nNode: ${result.node}  \nOverall: **${result.passed ? 'PASS' : 'WARNINGS'}** (use \`BENCHMARK_STRICT=1\` to fail CI on a warning)\n\n## Totals\n\n| Metric | Value | Budget | Check |\n| --- | ---: | ---: | --- |\n| JavaScript | ${formatBytes(result.totals.javascriptBytes)} | ${formatBytes(result.budgets.initialJs)} | ${check(result.checks.initialJs)} |\n| CSS | ${formatBytes(result.totals.cssBytes)} | ${formatBytes(result.budgets.initialCss)} | ${check(result.checks.initialCss)} |\n| Export files | ${result.totals.files} | — | — |\n| Export bytes | ${formatBytes(result.totals.exportBytes)} | — | — |\n\n## Representative routes\n\n| Route | Status | Response | Time |\n| --- | ---: | ---: | ---: |\n${responseRows}\n\n## Largest assets\n\n| Path | Bytes |\n| --- | ---: |\n${assetRows}\n\n## Interpretation\n\nBudget warnings are optimization inputs, not evidence that content should be removed. Investigate eager dependencies, media derivatives, route-level chunks, and static fallback duplication. Record intentional exceptions in the infrastructure roadmap and the associated GitHub issue.\n`;
+  return `# Static export benchmark\n\nGenerated: ${result.generatedAt}  \nNode: ${result.node}  \nOverall: **${result.passed ? 'PASS' : 'WARNINGS'}** (use \`BENCHMARK_STRICT=1\` to fail CI on a warning)\n\n## Totals\n\n| Metric | Value | Budget | Check |\n| --- | ---: | ---: | --- |\n| JavaScript | ${formatBytes(result.totals.javascriptBytes)} | ${formatBytes(result.budgets.initialJs)} | ${check(result.checks.initialJs)} |\n| CSS | ${formatBytes(result.totals.cssBytes)} | ${formatBytes(result.budgets.initialCss)} | ${check(result.checks.initialCss)} |\n| Export files | ${result.totals.files} | — | — |\n| Export bytes | ${formatBytes(result.totals.exportBytes)} | — | — |\n\n## Representative routes\n\n| Route | Status | Response | Time |\n| --- | ---: | ---: | ---: |\n${responseRows}\n\n## Largest assets\n\n| Path | Bytes |\n| --- | ---: |\n${assetRows}\n\n## Interpretation\n\nBudget warnings are optimization inputs, not evidence that content should be removed. Investigate eager dependencies, media derivatives, route-level chunks, and static fallback duplication. Assets that must stay large are listed in benchmark/asset-exceptions.json (see docs/PAYLOAD.md).\n`;
 }
 
 async function filesIn(directory) {

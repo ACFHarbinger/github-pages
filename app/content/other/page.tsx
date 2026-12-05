@@ -5,7 +5,8 @@ import Link from 'next/link';
 import { FileText, ExternalLink } from 'lucide-react';
 import SectionHeading from '@/src/frameworks/react/components/ui/SectionHeading';
 import GlassCard from '@/src/frameworks/react/components/ui/GlassCard';
-import pageImage from '@/assets/images/GcxP4GkXMAAX7az.jpeg';
+import ResponsiveImage from '@/src/frameworks/react/components/image/ResponsiveImage';
+import { otherHeroImage } from '@/src/media/catalog';
 
 const OTHER_ITEMS = [
     { id: 'math-curriculum', title: 'Mathematics Curriculum', category: 'Education' },
@@ -16,10 +17,8 @@ export default function OtherIndexPage() {
         <div className="space-y-10 animate-in fade-in duration-500">
             <div className="flex justify-center mb-8">
                 <div className="relative w-full max-w-2xl aspect-video rounded-2xl overflow-hidden shadow-2xl border border-white/20">
-                    {/* Note: Ensure this image path is correct in your public folder */}
-                    <img
-                        src={pageImage.src}
-                        alt="Jinx from Arcane"
+                    <ResponsiveImage
+                        image={otherHeroImage}
                         className="object-cover w-full h-full hover:scale-105 transition-transform duration-700"
                     />
                 </div>

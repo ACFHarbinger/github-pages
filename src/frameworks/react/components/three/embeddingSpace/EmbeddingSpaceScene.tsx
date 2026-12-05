@@ -5,7 +5,7 @@
  * `<Canvas>`; imported only by `EmbeddingSpace3D`, which is itself code-split.
  */
 
-import { Html } from '@react-three/drei';
+import { Html } from '@react-three/drei/web/Html';
 import { useFrame } from '@react-three/fiber';
 import type { ThreeEvent } from '@react-three/fiber';
 import { useEffect, useRef } from 'react';

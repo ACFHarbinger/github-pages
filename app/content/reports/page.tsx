@@ -5,7 +5,8 @@ import SectionHeading from '@/src/frameworks/react/components/ui/SectionHeading'
 import GlassCard from '@/src/frameworks/react/components/ui/GlassCard';
 import ContentList from '@/src/frameworks/react/components/content/ContentList';
 import { getSectionCardItems } from '@/lib/content/listing';
-import pageImage from '@/assets/images/Jinx-League-of-Legends-League-of-Legends-arcane-Netflix-TV-Series-tv-series-video-game-characters-2233556.jpg';
+import ResponsiveImage from '@/src/frameworks/react/components/image/ResponsiveImage';
+import { mediaCatalog } from '@/src/media/catalog';
 
 // Note: 'id' matches the keys in page.tsx 'REPORTS_DATA'
 const REPORTS = [
@@ -28,10 +29,8 @@ export default function ReportsIndexPage() {
     <div className="space-y-10 animate-in fade-in duration-500">
       <div className="flex justify-center mb-8">
         <div className="relative w-full max-w-2xl aspect-video rounded-2xl overflow-hidden shadow-2xl border border-white/20">
-          {/* Note: Ensure this image path is correct in your public folder */}
-          <img
-            src={pageImage.src}
-            alt="Jinx from Arcane"
+          <ResponsiveImage
+            image={mediaCatalog['reports-hero']}
             className="object-cover w-full h-full hover:scale-105 transition-transform duration-700"
           />
         </div>

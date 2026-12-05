@@ -4,7 +4,8 @@ import SectionHeading from '@/src/frameworks/react/components/ui/SectionHeading'
 import ContentList from '@/src/frameworks/react/components/content/ContentList';
 import type { ContentCardItem } from '@/lib/content/listing';
 import { compareCardItems, getLegacyCardItems, getSectionCardItems } from '@/lib/content/listing';
-import pageImage from '@/assets/images/G7HNekqXUAAueb6.jpg';
+import ResponsiveImage from '@/src/frameworks/react/components/image/ResponsiveImage';
+import { mediaCatalog } from '@/src/media/catalog';
 
 
 // Legacy HTML posts (lib/content/legacy.ts) and Markdown posts
@@ -21,9 +22,8 @@ export default function NotesIndexPage() {
     <div className="space-y-10 animate-in fade-in duration-500">
       <div className="flex justify-center mb-8">
         <div className="relative w-full max-w-2xl aspect-square rounded-2xl overflow-hidden shadow-2xl border border-white/20">
-          <img 
-            src={pageImage.src}
-            alt="Jinx from Arcane"
+          <ResponsiveImage
+            image={mediaCatalog['posts-hero']}
             className="object-cover w-full h-full hover:scale-105 transition-transform duration-700"
           />
         </div>

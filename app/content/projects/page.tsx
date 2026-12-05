@@ -6,7 +6,8 @@ import GlassCard from '@/src/frameworks/react/components/ui/GlassCard';
 import Badge from '@/src/frameworks/react/components/ui/Badge';
 import ContentList from '@/src/frameworks/react/components/content/ContentList';
 import { getSectionCardItems } from '@/lib/content/listing';
-import pageImage from '@/assets/images/Ella-Purnell-Jinx-Arcane-League-of-Legends.webp';
+import ResponsiveImage from '@/src/frameworks/react/components/image/ResponsiveImage';
+import { mediaCatalog } from '@/src/media/catalog';
 
 // Common style for links
 const linkStyles = "inline-flex items-center text-sm font-medium text-purple-700 hover:text-purple-600 dark:text-purple-400 dark:hover:text-purple-300 transition-colors";
@@ -20,9 +21,9 @@ export default function ProjectsPage() {
        {/* Hero Image */}
        <div className="flex justify-center mb-8">
         <div className="relative w-full aspect-[21/9] rounded-2xl overflow-hidden shadow-2xl border border-white/20 dark:border-slate-700/50">
-          <img 
-            src={pageImage.src}
-            alt="Jinx Arcane"
+          <ResponsiveImage
+            image={mediaCatalog['projects-hero']}
+            sizes="(min-width: 56rem) 56rem, 100vw"
             className="object-cover w-full h-full hover:scale-105 transition-transform duration-700"
           />
         </div>

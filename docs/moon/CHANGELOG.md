@@ -7,8 +7,15 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+
+- Route-level payload report (`npm run quality:payload`) comparing aggregate JavaScript, CSS, and the largest asset with the 2026-08-08 baseline (1.560 MB / 120.0 kB / 20.800 MB) and the pre-change export (3.093 MB / 212.9 kB / 20.800 MB). This change measures 3.090 MB / 185.4 kB / 5.860 MB.
+- Responsive WebP derivatives for section heroes and the sidebar avatar. Licensed originals in `assets/images` are never rewritten; pages lazy-load the derivatives.
+- A short exception list (`benchmark/asset-exceptions.json`, `docs/PAYLOAD.md`) for exports that must stay large: the dissertation PDF, the HiGHS wasm, and the workshop poster.
+
 ### Changed
 
+- Section heroes no longer statically import multi-megabyte originals into `_next/static/media`. One `three` copy is aliased for 3D routes, drei's `Html` is imported directly, KaTeX ships woff2 only, and the app stylesheet no longer scans legacy report HTML.
 - Flattened the documentation dashboard from `docs/website/react/` into `docs/website/` (PMF-style package root), retargeted Docusaurus/TypeDoc/Storybook paths, and pointed Storybook at `src/frameworks/react/components/`.
 - Moved Astro island routes from `src/pages/` into `src/frameworks/astro/pages/` and pointed `astro.config.mjs` `srcDir` at `./src/frameworks/astro` so Astro sources (pages, components, SFCs) live under one framework tree.
 

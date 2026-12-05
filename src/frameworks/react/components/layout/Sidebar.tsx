@@ -6,7 +6,8 @@ import { ChevronLeft, Github } from 'lucide-react';
 import SidebarItem from './SidebarItem';
 import SearchButton from '../command/SearchButton';
 import { NAV_GROUPS, ariaCurrentFor, getActiveHref } from './navigation';
-import profilePic from '@/assets/images/23041868.jpeg';
+import ResponsiveImage from '../image/ResponsiveImage';
+import { profileImage } from '@/src/media/profile';
 
 interface SidebarProps {
   /** Current route (without basePath); drives aria-current. */
@@ -30,9 +31,10 @@ const Sidebar: React.FC<SidebarProps> = ({ pathname = null, isCollapsed, toggleC
       }`}
     >
       <div className={`flex items-center gap-3 pt-6 ${isCollapsed ? 'justify-center' : ''}`}>
-        {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img
-          src={profilePic.src}
+        <ResponsiveImage
+          image={profileImage}
+          priority
+          sizes="48px"
           width={isCollapsed ? 40 : 48}
           height={isCollapsed ? 40 : 48}
           alt={isCollapsed ? 'ACFHarbinger' : ''}
