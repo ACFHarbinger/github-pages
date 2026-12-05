@@ -42,6 +42,19 @@ jobs:
       - name: Add .nojekyll
         run: touch out/.nojekyll
 
+      # A full checkout already has a local gh-pages branch. The deploy
+      # action's orphan checkout fails with "a branch named 'gh-pages'
+      # already exists" until that local branch is removed.
+      - name: Drop local gh-pages branch
+        run: sh scripts/ci/drop-local-gh-pages.sh
+
+      # postbuild links out/github-pages at the export root so `serve out`
+      # answers /github-pages locally. Publishing that symlink makes the
+      # deploy copy walk out/github-pages/github-pages/... until ELOOP.
+      # GitHub Pages already serves this project site under /github-pages.
+      - name: Remove the local basePath symlink
+        run: rm -f out/github-pages
+
       # 6. Deploy the static content to the gh-pages branch
       - name: Deploy to GitHub Pages
         uses: peaceiris/actions-gh-pages@v4

@@ -67,9 +67,9 @@ describe('tag pages', () => {
     expect(screen.getByRole('link', { name: /^VRP \d+ items?$/ })).toHaveAttribute('href', '/tags/vrp');
   });
 
-  it('tag page mixes Markdown, drafts and legacy items, newest first', () => {
+  it('tag page mixes Markdown, drafts and legacy items, newest first', async () => {
     expect(tagParams().map((p) => p.tag)).toContain('optimization');
-    render(<TagPage params={{ tag: 'optimization' }} />);
+    render(await TagPage({ params: Promise.resolve({ tag: 'optimization' }) }));
     expect(screen.getByRole('heading', { level: 1, name: 'Optimization' })).toBeInTheDocument();
     expect(screen.getByText(/are drafts pending author review/)).toBeInTheDocument();
     const cards = document.querySelectorAll('[data-content-card]');
@@ -81,11 +81,11 @@ describe('tag pages', () => {
     expect(screen.getByRole('link', { name: 'All tags' })).toHaveAttribute('href', '/tags');
   });
 
-  it('metadata has an absolute canonical; unknown and placeholder tags 404', () => {
-    expect(tagMetadata({ params: { tag: 'optimization' } }).alternates?.canonical).toBe('https://acfharbinger.github.io/github-pages/tags/optimization');
-    expect(() => TagPage({ params: { tag: '__empty__' } })).toThrow('NEXT_NOT_FOUND');
-    expect(() => TagPage({ params: { tag: 'no-such-tag' } })).toThrow('NEXT_NOT_FOUND');
-    expect(tagMetadata({ params: { tag: '__empty__' } }).robots).toEqual({ index: false, follow: true });
+  it('metadata has an absolute canonical; unknown and placeholder tags 404', async () => {
+    expect((await tagMetadata({ params: Promise.resolve({ tag: 'optimization' }) })).alternates?.canonical).toBe('https://acfharbinger.github.io/github-pages/tags/optimization');
+    await expect(TagPage({ params: Promise.resolve({ tag: '__empty__' }) })).rejects.toThrow('NEXT_NOT_FOUND');
+    await expect(TagPage({ params: Promise.resolve({ tag: 'no-such-tag' }) })).rejects.toThrow('NEXT_NOT_FOUND');
+    expect((await tagMetadata({ params: Promise.resolve({ tag: '__empty__' }) })).robots).toEqual({ index: false, follow: true });
   });
 });
 
@@ -99,20 +99,20 @@ describe('series pages', () => {
     expect(parts[1]).toMatch(/LP Relaxations/);
   });
 
-  it('series page shows ordered parts as numbered stops', () => {
+  it('series page shows ordered parts as numbered stops', async () => {
     expect(seriesParams()).toEqual([{ series: 'fixture-series' }]);
-    render(<SeriesPage params={{ series: 'fixture-series' }} />);
+    render(await SeriesPage({ params: Promise.resolve({ series: 'fixture-series' }) }));
     expect(screen.getByRole('heading', { level: 1, name: 'Fixture Series' })).toBeInTheDocument();
     const route = screen.getByRole('list', { name: 'Parts in reading order' });
     const headings = within(route).getAllByRole('heading', { level: 2 }).map((h) => h.textContent);
     expect(headings).toEqual(['Part 1: Fixture: Linear Programs and Their Vertices', 'Part 2: Fixture: Bounds from LP Relaxations']);
     expect(screen.getByRole('link', { name: 'Start with part 1' })).toHaveAttribute('href', '/content/posts/fixture-linear-programs');
-    expect(seriesMetadata({ params: { series: 'fixture-series' } }).alternates?.canonical).toBe('https://acfharbinger.github.io/github-pages/series/fixture-series');
+    expect((await seriesMetadata({ params: Promise.resolve({ series: 'fixture-series' }) })).alternates?.canonical).toBe('https://acfharbinger.github.io/github-pages/series/fixture-series');
   });
 
-  it('placeholder and unknown series 404', () => {
-    expect(() => SeriesPage({ params: { series: '__empty__' } })).toThrow('NEXT_NOT_FOUND');
-    expect(() => SeriesPage({ params: { series: 'nope' } })).toThrow('NEXT_NOT_FOUND');
+  it('placeholder and unknown series 404', async () => {
+    await expect(SeriesPage({ params: Promise.resolve({ series: '__empty__' }) })).rejects.toThrow('NEXT_NOT_FOUND');
+    await expect(SeriesPage({ params: Promise.resolve({ series: 'nope' }) })).rejects.toThrow('NEXT_NOT_FOUND');
   });
 });
 

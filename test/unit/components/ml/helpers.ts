@@ -85,6 +85,9 @@ export function mockCanvasContext(available = true): { ctx: MockContext2D; resto
   const ctx = new Proxy(target, {
     get(obj, key) {
       if (key in obj) return obj[key];
+      // jsdom's tryWrapperForImpl reads a symbol. A function here would be
+      // treated as the wrapper and the caller would never see this proxy.
+      if (typeof key === 'symbol') return undefined;
       const fn = vi.fn((..._args: unknown[]) => {
         calls.push(String(key));
         return undefined;
@@ -97,10 +100,38 @@ export function mockCanvasContext(available = true): { ctx: MockContext2D; resto
       return true;
     },
   }) as unknown as MockContext2D;
-  const spy = vi
-    .spyOn(HTMLCanvasElement.prototype, 'getContext')
-    .mockImplementation((() => (available ? ctx : null)) as unknown as HTMLCanvasElement['getContext']);
-  return { ctx, restore: () => spy.mockRestore() };
+
+  const answer = (type?: string) => {
+    if (!available || type !== '2d') return null;
+    return ctx;
+  };
+
+  const proto = HTMLCanvasElement.prototype;
+  const originalProto = proto.getContext;
+  proto.getContext = function getContext(this: HTMLCanvasElement, type?: string) {
+    target.canvas = this;
+    return answer(type);
+  } as typeof proto.getContext;
+
+  // jsdom's generated wrapper calls the impl directly. A spy on the prototype
+  // method does not intercept that path, so getContext throws
+  // "Not implemented" and CanvasLayer never paints.
+  const sample = document.createElement('canvas');
+  const implSymbol = Object.getOwnPropertySymbols(sample).find((symbol) => String(symbol).includes('impl'));
+  const impl = implSymbol ? (sample as unknown as Record<symbol, object>)[implSymbol] : undefined;
+  const implProto = impl ? (Object.getPrototypeOf(impl) as { getContext?: (type?: string) => unknown }) : null;
+  const originalImpl = implProto?.getContext;
+  if (implProto && originalImpl) {
+    implProto.getContext = (type?: string) => answer(type);
+  }
+
+  return {
+    ctx,
+    restore: () => {
+      proto.getContext = originalProto;
+      if (implProto && originalImpl) implProto.getContext = originalImpl;
+    },
+  };
 }
 
 /** Install a ResizeObserver that immediately reports a fixed size. */

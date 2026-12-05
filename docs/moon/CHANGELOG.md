@@ -7,8 +7,16 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Fixed
+
+- Home visualization legend buttons are focusable and exposed to assistive tech. The visible title is `aria-hidden` because the fieldset legend already names the group.
+- Legacy report selects on the local-AI and semantic-search pages are tied to their visible labels with `for`. The anime model list, created in script, is named with `aria-labelledby` on the existing "Select Model" text.
+- Legacy post code blocks are keyboard-scrollable (`tabindex="0"` applied when `PostWrapper` injects the HTML). The RL notes chapter 8 link points at the tabular-methods heading.
+
 ### Added
 
+- Searchable project explorer on `/content/projects` (UI9, issue #12): build-generated catalog (`src/projects/catalog.ts`, `lib/content/projectCatalog.ts`), URL-backed search, category and technology filters, bento/list/table layouts, and a comparison table. Filter state is plain query parameters. The command palette indexes each category and technology (`page:project-filter-*`). FLIP runs when the View Transitions API is missing; both are skipped under `prefers-reduced-motion`. The explorer does not import WebGL, WebGPU, or splat code. `next build` reports this route at 4.64 kB of page JS and 103 kB first-load JS (shared 89.2 kB), against the previous baseline first-load of 104,473 bytes. Project articles stay at 102 kB first-load.
+- Case-study template (UI10) on project write-ups that define chapters: problem, constraints, approach, architecture, experiment, outcome, limitations, and related work, plus sticky metrics and a text architecture list. Copy stays descriptive unless a metric or visualization point names its source (DOC5, `docs/PROJECTS.md`).
 - WebGPU, WebXR, and Gaussian-splat islands moved off the home page to `/experiments`, mounted only when `NEXT_PUBLIC_GRAPHICS_EXPERIMENTS=1` (`docs/GRAPHICS_EXPERIMENTS.md`). The default home bundle does not import those modules. `next build` reports `/` at 8.69 kB page JS and 99.5 kB first-load JS, down from 9.03 kB and 99.9 kB before the move. `/experiments` is 2 kB and 91.2 kB first-load, and with the flag unset its HTML does not load the renderer chunks.
 - Route-level payload report (`npm run quality:payload`) comparing aggregate JavaScript, CSS, and the largest asset with the 2026-08-08 baseline (1.560 MB / 120.0 kB / 20.800 MB) and the pre-change export (3.093 MB / 212.9 kB / 20.800 MB). This change measures 3.090 MB / 185.4 kB / 5.860 MB.
 - Responsive WebP derivatives for section heroes and the sidebar avatar. Licensed originals in `assets/images` are never rewritten; pages lazy-load the derivatives.

@@ -6,7 +6,7 @@ import { NotebookDocument } from '@/src/frameworks/react/components/analysis/not
 import { listNotebooks, loadNotebook } from '@/src/frameworks/react/components/analysis/notebooks/load';
 
 interface NotebookPageProps {
-  params: { name: string };
+  params: Promise<{ name: string }>;
 }
 
 /** Placeholder param so the static export still builds when no notebook has been exported. */
@@ -19,8 +19,9 @@ export function generateStaticParams() {
   return names.length > 0 ? names : [{ name: NONE }];
 }
 
-export function generateMetadata({ params }: NotebookPageProps): Metadata {
-  const doc = loadNotebook(params.name);
+export async function generateMetadata({ params }: NotebookPageProps): Promise<Metadata> {
+  const { name } = await params;
+  const doc = loadNotebook(name);
   return {
     title: doc ? `${doc.title} | Notebooks | Lab` : 'Notebooks | Lab',
     description: doc?.description,
@@ -30,10 +31,11 @@ export function generateMetadata({ params }: NotebookPageProps): Metadata {
 }
 
 /** `/lab/notebooks/<name>`: a static, notebook-style page from public/data/notebooks/<name>.json. */
-export default function NotebookPage({ params }: NotebookPageProps) {
-  const doc = loadNotebook(params.name);
+export default async function NotebookPage({ params }: NotebookPageProps) {
+  const { name } = await params;
+  const doc = loadNotebook(name);
   if (!doc) {
-    if (params.name !== NONE) notFound();
+    if (name !== NONE) notFound();
     return (
       <article className="space-y-6">
         <p>

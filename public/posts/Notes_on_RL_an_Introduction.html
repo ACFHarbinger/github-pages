@@ -722,7 +722,7 @@
     <p><em>Asynchronous</em> DP algorithm: in-place iterative DP algorithm that is not organized in terms of systematic sweeps of the state set, i.e., the values of some states may be updated several times before the values of others are updated even once.</p>
     <ul>
         <li>To convergence correctly, such an algorithm must continue to update the values of all the state, i.e., it can't ignore any state after some point in the computation;</li>
-        <li>Doesn't need to get locked into any hopelessly long sweep before making progress improving a policy, allowing one to order the updates s.t. value information efficiently propagates from state to state (some ideas for this are introduced in <a href="#chapter-8-planning-and-learning-with-tabula-methods">Chapter 8</a>);</li>
+        <li>Doesn't need to get locked into any hopelessly long sweep before making progress improving a policy, allowing one to order the updates s.t. value information efficiently propagates from state to state (some ideas for this are introduced in <a href="#chapter-8-planning-and-learning-with-tabular-methods">Chapter 8</a>);</li>
         <li>Can be run <em>at the same time that an agent is actually experience the MDP</em>, meaning that the agent's experience can be used to determine which states to update and the value and policy information can guide the agent's decision making.
             <ul>
                 <li>Ex: apply updates to states as the agents visits them, thus focusing the algorithm's updates onto the parts state set parts most relevant to the agent.</li>

@@ -58,13 +58,10 @@ jobs:
       - run: npm ci
       - run: npm run build
       - name: Run Cypress against the static export
-        uses: cypress-io/github-action@v6
-        with:
-          working-directory: test/cypress
-          start: npm start --prefix ../..
-          wait-on: "http://localhost:3000/github-pages"
-          # cypress.config.js's specPattern already covers both e2e/ and
-          # smoke/, so this one run covers both suites.
+        # cypress-io/github-action looks for a lockfile in test/cypress and
+        # its URL ping fails closed on the current runner. The repo runner
+        # serves out/ under /github-pages and runs the same spec set.
+        run: node scripts/quality/run-cypress.mjs --suite all
 
   notebooks:
     name: Lint notebooks workspace

@@ -27,7 +27,7 @@ describe('OG image route', () => {
 
   it('renders a 1200x630 PNG for a record and for a draft', async () => {
     for (const file of ['fixture-linear-programs.png', 'fixture-draft-note.png']) {
-      const res = GET(new Request('http://localhost/og'), { params: { section: 'posts', file } });
+      const res = await GET(new Request('http://localhost/og'), { params: Promise.resolve({ section: 'posts', file }) });
       expect(res.headers.get('content-type')).toBe('image/png');
       const bytes = new Uint8Array(await res.arrayBuffer());
       expect([...bytes.slice(0, 8)]).toEqual(PNG_SIGNATURE);

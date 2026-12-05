@@ -12,7 +12,7 @@ export function AudioExhibit() {
   const audioContextRef = useRef<AudioContext | null>(null);
   const analyserRef = useRef<AnalyserNode | null>(null);
   const sourceNodeRef = useRef<MediaElementAudioSourceNode | null>(null);
-  const requestRef = useRef<number>();
+  const requestRef = useRef<number | undefined>(undefined);
   
   // Clean up function to fully release AudioContext resources
   const cleanupAudio = useCallback(() => {

@@ -224,7 +224,9 @@ Best practices is 96 everywhere because of `errors-in-console`: the 404 from Nex
 - **Baseline-era issues still standing:**
   - `benchmark/measure.mjs` whole-export budgets
   - the 20.8 MB JPG on `/content/reports`
-  - the home legend `aria-hidden-focus`
-  - unlabelled legacy `<select>`s
-  - unfocusable legacy `<pre>` blocks
   - the math-curriculum tab contrast, which is intermittent
+- **Fixed after phase B (mechanical, no palette restyle):**
+  - Home legend `aria-hidden-focus`: legend buttons are no longer inside `aria-hidden`. The visible title stays hidden from assistive tech because the fieldset legend already names the group.
+  - Legacy report `<select>`s on `local-ai` and `semantic` now have a `<label for>` matching their id. The anime model list, created in script, uses `aria-labelledby` on the existing "Select Model" text.
+  - Legacy post code blocks get `tabindex="0"` in `PostWrapper` before injection, matching the Markdown rehype path.
+  - The RL notes chapter 8 link now targets `#chapter-8-planning-and-learning-with-tabular-methods`.

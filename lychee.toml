@@ -1,0 +1,34 @@
+# Docs link check (see .github/workflows/docs.yml).
+#
+# Dead links are corrected in the markdown. The excludes below are hosts that
+# reject or throttle this checker (403, 429, timeout, or a brief 503) while
+# the pages themselves are real, plus localhost URLs that are dev instructions.
+
+exclude = [
+  '^https?://localhost([:/]|$)',
+  'reddit\.com',
+  'medium\.com',
+  'stackoverflow\.com',
+  'researchgate\.net',
+  'npmjs\.com',
+  'plainenglish\.io',
+  'towardsdatascience\.com',
+  'preprints\.org',
+  'mdpi\.com',
+  'lib\.rs',
+  'deepwiki\.com',
+  'audioeye\.com',
+  'webgpu\.com',
+  'ideafueled\.com',
+  'awwwards\.com',
+  'lri\.fr',
+  'journalijar\.com',
+  'wasmer\.io',
+  'devwithawais\.com',
+  'itnext\.io',
+  'dokumen\.pub',
+  'api\.github\.com/graphql',
+]
+
+timeout = 20
+max_retries = 2

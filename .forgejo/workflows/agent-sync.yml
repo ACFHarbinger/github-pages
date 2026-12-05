@@ -55,14 +55,15 @@ jobs:
           GITHUB_TOKEN: ${{ secrets.PROJECT_AUTOMATION_TOKEN }}
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           PROJECT_ID: ${{ vars.PROJECT_ID }}
+          REPO_OWNER: ${{ github.repository_owner }}
+          REPO_NAME: ${{ github.event.repository.name }}
         run: |
-          ARGS="--repo-owner ${{ github.repository_owner }} \
-                --repo-name $(basename ${{ github.repository }}) \
-                --project-id ${PROJECT_ID}"
+          args=
           if [ "${{ inputs.dry_run }}" = "true" ]; then
-            ARGS="$ARGS --dry-run"
+            args=--dry-run
           fi
-          uv run --project git python -m git.scripts.sync_backlog $ARGS
+          # shellcheck disable=SC2086
+          sh scripts/ci/run-backlog-sync.sh $args
 
       - name: Summarize run
         if: always()
