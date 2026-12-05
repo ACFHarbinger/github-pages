@@ -1,11 +1,26 @@
 import React from 'react';
 import { describe, expect, it } from 'vitest';
-import { render } from '@testing-library/react';
+import { render, screen, waitFor } from '@testing-library/react';
 import PostWrapper from '@/src/frameworks/react/PostWrapper';
 
 describe('PostWrapper', () => {
+  const content = '<pre><code>def test(): pass</code></pre>';
+
+  it('renders content', () => {
+    render(<PostWrapper content={content} title="Test Post" />);
+    expect(document.querySelector('.post-container')).toBeInTheDocument();
+  });
+
+  it('attempts to highlight code', async () => {
+    render(<PostWrapper content={content} title="Test Post" />);
+
+    await waitFor(() => {
+      expect(screen.getByText(/def/)).toBeInTheDocument();
+    });
+  });
+
   it('renders a legacy code block as a keyboard-scrollable region', () => {
-    const { container } = render(<PostWrapper content={'<pre><code>def f():\n    return 1</code></pre>'} />);
+    const { container } = render(<PostWrapper content={content} />);
     expect(container.querySelector('pre')).toHaveAttribute('tabindex', '0');
   });
 
