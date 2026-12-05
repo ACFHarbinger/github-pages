@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useEffect, useRef, useState, type CanvasHTMLAttributes, type ReactNode } from 'react';
+import React, { useLayoutEffect, useRef, useState, type CanvasHTMLAttributes, type ReactNode } from 'react';
 
 export interface CanvasSize {
   /** CSS pixels. Draw in these units; the context is already scaled by `dpr`. */
@@ -34,7 +34,9 @@ export default function CanvasLayer({ width, height, draw, label, fallback = nul
   const ref = useRef<HTMLCanvasElement>(null);
   const [unsupported, setUnsupported] = useState(false);
 
-  useEffect(() => {
+  // Layout, not a passive effect: a missing 2D context must swap in the
+  // fallback before paint so the empty canvas does not flash.
+  useLayoutEffect(() => {
     const canvas = ref.current;
     if (!canvas) return;
     let ctx: CanvasRenderingContext2D | null = null;

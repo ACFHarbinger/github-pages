@@ -13,7 +13,7 @@ export interface ContainerSize {
  * one-off measurement (or `initialWidth` when layout reports 0, as in jsdom).
  * The observer is disconnected on unmount.
  */
-export function useElementWidth(ref: RefObject<HTMLElement>, initialWidth = 640): number {
+export function useElementWidth(ref: RefObject<HTMLElement | null>, initialWidth = 640): number {
   const [width, setWidth] = useState(initialWidth);
 
   useEffect(() => {

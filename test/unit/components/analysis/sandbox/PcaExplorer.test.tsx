@@ -1,6 +1,6 @@
 import React from 'react';
 import { describe, expect, it } from 'vitest';
-import { fireEvent, render, screen, within } from '@testing-library/react';
+import { fireEvent, render, screen, waitFor, within } from '@testing-library/react';
 import PcaExplorer from '@/src/frameworks/react/components/analysis/sandbox/PcaExplorer';
 import { loadingScale } from '@/src/frameworks/react/components/analysis/sandbox/PcaBiplot';
 import { pca } from '@/src/utils/stats/pca';
@@ -48,7 +48,10 @@ describe('pca-explorer demo', () => {
     render(<PcaExplorer mode="embed" />);
     fireEvent.change(screen.getByLabelText('Dataset'), { target: { value: 'penguins' } });
     expect(await screen.findByText(/rows have a missing measurement/)).toBeInTheDocument();
-    expect(screen.getByRole('status')).toHaveTextContent(/Showing Palmer Penguins.*PC1 explains/);
+    // The live announcement is scheduled after the projection commits.
+    await waitFor(() => {
+      expect(screen.getByRole('status')).toHaveTextContent(/Showing Palmer Penguins.*PC1 explains/);
+    });
   });
 
   it('scales loading arrows inside the score cloud', () => {

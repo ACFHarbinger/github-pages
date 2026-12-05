@@ -24,12 +24,13 @@ export async function generateStaticParams() {
   return getSectionStaticParams('other', Object.keys(OTHER_DATA));
 }
 
-export function generateMetadata({ params }: { params: { slug: string } }): Metadata {
-  return getContentMetadata('other', params.slug);
+interface PageProps {
+    params: Promise<{ slug: string }>;
 }
 
-interface PageProps {
-    params: { slug: string };
+export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
+  const { slug } = await params;
+  return getContentMetadata('other', slug);
 }
 
 /**
@@ -126,8 +127,8 @@ function loadOtherAssets(baseName: string) {
     return { bodyContent, styleContent, inlineScriptContent };
 }
 
-export default function OtherPage({ params }: PageProps) {
-    const { slug } = params;
+export default async function OtherPage({ params }: PageProps) {
+    const { slug } = await params;
     // Markdown records (app/content/other/*.md) use the shared article layout.
     if (getRecord('other', slug)) return <ContentArticlePage section="other" slug={slug} />;
     const projectConfig = OTHER_DATA[slug];

@@ -150,15 +150,15 @@ describe('notebook routes and loaders', () => {
     expect(loadNotebook('knowledge-graphs')?.status).toBe('draft');
   });
 
-  it('prerenders each notebook page with a draft banner and noindex', () => {
+  it('prerenders each notebook page with a draft banner and noindex', async () => {
     expect(generateStaticParams()).toContainEqual({ name: 'knowledge-graphs' });
-    const meta = generateMetadata({ params: { name: 'knowledge-graphs' } });
+    const meta = await generateMetadata({ params: Promise.resolve({ name: 'knowledge-graphs' }) });
     expect(meta.robots).toEqual({ index: false, follow: true });
-    render(NotebookPage({ params: { name: 'knowledge-graphs' } }));
+    render(await NotebookPage({ params: Promise.resolve({ name: 'knowledge-graphs' }) }));
     expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent('Research knowledge graph');
     expect(screen.getByRole('note')).toHaveTextContent(/^Draft:.*pending author review/);
     expect(screen.getAllByRole('img').length).toBeGreaterThan(0);
-    expect(() => NotebookPage({ params: { name: 'unknown' } })).toThrow('NEXT_NOT_FOUND');
+    await expect(NotebookPage({ params: Promise.resolve({ name: 'unknown' }) })).rejects.toThrow('NEXT_NOT_FOUND');
   });
 
   it('lists notebooks on the noindex index page', () => {
