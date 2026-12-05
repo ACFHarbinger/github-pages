@@ -84,7 +84,7 @@ docs-link-check:
       changes:
         - "docs/**/*"
   script:
-    - lychee --verbose --no-progress --include-verbatim 'docs/**/*.md'
+    - lychee --verbose --no-progress --config lychee.toml --include-verbatim 'docs/**/*.md'
 
 # ==========================================
 # STAGE: BENCHMARK (benchmark.yml)
