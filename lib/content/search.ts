@@ -10,6 +10,8 @@ import { EMPTY_SECTION_SLUG } from './routes';
 import { seriesTitle } from './series';
 import { getAllSeriesOverviews, getAllTags } from './taxonomy';
 import { markdownToPlainText } from './text';
+import { assembleProjectCatalog } from '@/src/projects/catalog';
+import { withProjectDiscovery } from '@/src/projects/searchDocs';
 
 /**
  * Builds the client-side search index (`/search-index.json`, shape
@@ -17,7 +19,9 @@ import { markdownToPlainText } from './text';
  *
  * Contents: section pages, legacy HTML items, every Markdown record (drafts
  * included with `status: 'draft'`) with a plain-text body, tag and series
- * pages, and the demos that are registered (have a loader).
+ * pages, the demos that are registered (have a loader), showcase projects
+ * that have no Markdown file, and one page per project category and technology
+ * so the command palette can open a filtered explorer.
  */
 
 /** Max characters of plain-text body per Markdown record. */
@@ -163,5 +167,6 @@ export function buildSearchIndex(options: BuildSearchIndexOptions = {}): SearchI
     seen.add(doc.id);
     return true;
   });
-  return { version: SEARCH_INDEX_VERSION, docs };
+  const projectSlugs = new Set(entries.filter((entry) => entry.section === 'projects').map((entry) => entry.slug));
+  return { version: SEARCH_INDEX_VERSION, docs: withProjectDiscovery(docs, assembleProjectCatalog(projectSlugs)) };
 }

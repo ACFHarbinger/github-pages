@@ -143,14 +143,14 @@ React host remains authoritative; Vue/Astro/Aurelia islands load client-only wit
 
 | Workstream | IDs | Detail | Current state |
 | --- | --- | --- | --- |
-| Visual design and UX | UI1–UI14 | [user_interface.md](roadmaps/user_interface.md) | 🔄 UI3–UI5/UI13–UI14 partial |
+| Visual design and UX | UI1–UI14 | [user_interface.md](roadmaps/user_interface.md) | 🔄 UI3–UI5/UI7–UI8/UI13–UI14 partial; UI9–UI10 done |
 | Interactive graphics | IF1–IF13 | [interactive_features.md](roadmaps/interactive_features.md) | ✅ IF1–IF13 (catalogue + experiments shipped) |
 | Simulations and Aurelia | SIM1–SIM10 | [simulations_and_aurelia.md](roadmaps/simulations_and_aurelia.md) | 🔄 SIM1–SIM4 partial |
 | Multi-framework platform | MFP1–MFP16 | [multi_framework_platform.md](roadmaps/multi_framework_platform.md) | 🔄 React/Astro/Aurelia seeds; Vue/Apollo/WASM ⬜ |
 | Mathematical optimization | MO1–MO8 | [mathematical_optimization.md](roadmaps/mathematical_optimization.md) | ✅ MO1; ⬜ MO2+ |
 | Machine learning | ML1–ML8 | [machine_learning.md](roadmaps/machine_learning.md) | ✅ ML1; ⬜ ML2+ |
 | Infrastructure and quality | IT1–IT14 | [infrastructure_and_testing.md](roadmaps/infrastructure_and_testing.md) | ✅ IT1–IT5; ⬜ IT6+ |
-| Documentation/content | DOC1–DOC11 | [documentation.md](roadmaps/documentation.md) | 🔄 DOC3; ⬜ DOC4+ |
+| Documentation/content | DOC1–DOC11 | [documentation.md](roadmaps/documentation.md) | 🔄 DOC3; ✅ DOC5; ⬜ DOC4, DOC6+ |
 | Research-derived interaction | RR1–RR10 | [research report](research/Interactive%20Features%20and%20Visual%20Storytelling%20Research.md) | 🔬 research captured |
 
 ### R3 implementation slices

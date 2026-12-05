@@ -8,7 +8,7 @@ Goal: make every visual experiment maintainable, reproducible and understandable
 | DOC2 | Architecture Decision Record system under `docs/adr` | S | — | ✅ |
 | DOC3 | Keep development, testing, dependency and troubleshooting guides current | S | — | 🚧 |
 | DOC4 | Publish an edited research report on accessible progressive immersion | M | DOC1 | 📋 |
-| DOC5 | Typed content schema for projects/case studies: outcomes, technologies, metrics, media, visualization data and related work | L | UI9 | 📋 |
+| DOC5 | Typed content schema for projects/case studies: outcomes, technologies, metrics, media, visualization data and related work | L | UI9 | ✅ |
 | DOC6 | Interactive embed authoring guide with accessibility summaries, loading/fallback slots and asset budgets | M | IF3 | 📋 |
 | DOC7 | 3D/360 asset handbook covering capture/export, axes/scale, compression, thumbnails, licensing and annotations | M | IT8 | 📋 |
 | DOC8 | Visualization style guide: encodings, palettes, legends, uncertainty, responsive behaviour and data-table equivalence | M | IF3 | 📋 |
