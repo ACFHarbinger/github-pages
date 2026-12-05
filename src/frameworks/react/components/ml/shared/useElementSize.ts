@@ -11,7 +11,7 @@ export interface ElementSize {
  * Content-box size of `ref`, tracked with ResizeObserver. Returns `fallback`
  * until measured, and keeps it where ResizeObserver is missing (jsdom).
  */
-export function useElementSize<T extends HTMLElement>(ref: RefObject<T>, fallback: ElementSize = { width: 480, height: 300 }): ElementSize {
+export function useElementSize(ref: RefObject<HTMLElement | null>, fallback: ElementSize = { width: 480, height: 300 }): ElementSize {
   const [size, setSize] = useState<ElementSize>(fallback);
 
   useEffect(() => {

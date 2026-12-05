@@ -319,6 +319,10 @@
       "file": "content/tools/__empty__.html"
     },
     {
+      "path": "/experiments",
+      "file": "experiments.html"
+    },
+    {
       "path": "/lab",
       "file": "lab.html"
     },
